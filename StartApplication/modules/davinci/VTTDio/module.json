@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/VTT/VTTDio",
+  "files": [
+    "config/VTTDio.arxml",
+    "config/VTTDio_Pre.arxml",
+    "config/VTTDio_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttDio/Implementation",
+  "implementation_path": "/MICROSAR/VTT/VTTDio_Impl",
+  "module": "VTTDio",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/VTTDio_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTDio_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTDio_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VTTDio_Impl",
+      "sw_version": "2.05.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttDio/BSWMD/VTTDio_bswmd.arxml"
+    ],
+    "sw_version": "2.05.00"
+  },
+  "pre": [
+    "/MICROSAR/VTT/VTTDio_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/VTT/VTTDio_Rec"
+  ],
+  "schema": 1,
+  "version": "2.05.00"
+}

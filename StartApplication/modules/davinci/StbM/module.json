@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/StbM",
+  "files": [
+    "config/StbM.arxml",
+    "config/StbM_Pre.arxml",
+    "config/StbM_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/StbM/Implementation",
+  "implementation_path": "/MICROSAR/StbM_Impl",
+  "module": "StbM",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/StbM_Impl",
+      "ar_release_version": "4.07.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/StbM_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/StbM_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "StbM_Impl",
+      "sw_version": "9.07.02",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/StbM/BSWMD/StbM_bswmd.arxml"
+    ],
+    "sw_version": "9.07.02"
+  },
+  "pre": [
+    "/MICROSAR/StbM_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/StbM_Rec"
+  ],
+  "schema": 1,
+  "version": "9.07.02"
+}

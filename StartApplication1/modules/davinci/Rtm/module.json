@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/Rtm",
+  "files": [
+    "config/Rtm.arxml",
+    "config/Rtm_Pre.arxml",
+    "config/Rtm_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Rtm/Implementation",
+  "implementation_path": "/MICROSAR/Rtm_Impl",
+  "module": "Rtm",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Rtm_Impl",
+      "ar_release_version": "4.02.02",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/Rtm_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Rtm_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Rtm_Impl",
+      "sw_version": "12.00.01",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Rtm/BSWMD/Rtm_bswmd.arxml"
+    ],
+    "sw_version": "12.00.01"
+  },
+  "pre": [
+    "/MICROSAR/Rtm_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Rtm_Rec"
+  ],
+  "schema": 1,
+  "version": "12.00.01"
+}

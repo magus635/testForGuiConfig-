@@ -1,0 +1,103 @@
+{
+  "definition": "/MICROSAR/LinTp",
+  "files": [
+    "config/LinTp.arxml",
+    "config/LinTp_Pre.arxml",
+    "config/LinTp_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/LinIf/Implementation",
+  "implementation_path": "/MICROSAR/LinTp_Impl",
+  "module": "LinTp",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/LinTp_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "LINTP_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "LINTP_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_PBCFG"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "LINTP_CONST_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "LINTP_CONST_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "LINTP_CONST_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "LINTP_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "LINTP_VAR_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_PBCFG"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "LINTP_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "LINTP_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "LINTP_VAR_CLEARED_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/LinTp_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/LinTp_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "LinTp_Impl",
+      "sw_version": "14.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/LinIf/BSWMD/LinIf_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/LinIf/BSWMD/LinIf_bswmd.arxml"
+    ],
+    "sw_version": "14.00.00"
+  },
+  "pre": [
+    "/MICROSAR/LinTp_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/LinTp_Rec"
+  ],
+  "schema": 1,
+  "version": "14.00.00"
+}

@@ -1,0 +1,34 @@
+{
+  "definition": "/MICROSAR/VTT/VTTCntrl",
+  "files": [
+    "config/VTTCntrl.arxml",
+    "config/VTTCntrl_Pre.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttCntrl/Implementation",
+  "implementation_path": "/MICROSAR/VTT/VTTCntrl_Impl",
+  "module": "VTTCntrl",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/VTTCntrl_Impl",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTCntrl_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTCntrl_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VTTCntrl_Impl",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttCntrl/BSWMD/VTT_bswmd.arxml"
+    ]
+  },
+  "pre": [
+    "/MICROSAR/VTT/VTTCntrl_Pre"
+  ],
+  "rec": [],
+  "schema": 1
+}

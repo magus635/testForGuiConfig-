@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/IoHwAb",
+  "files": [
+    "config/IoHwAb.arxml",
+    "config/IoHwAb_Pre.arxml",
+    "config/IoHwAb_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/IoHwAb/Implementation",
+  "implementation_path": "/MICROSAR/IoHwAb_Impl",
+  "module": "IoHwAb",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/IoHwAb_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/IoHwAb_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/IoHwAb_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "IoHwAb_Impl",
+      "sw_version": "9.00.01",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/IoHwAb/BSWMD/IoHwAb_bswmd.arxml"
+    ],
+    "sw_version": "9.00.01"
+  },
+  "pre": [
+    "/MICROSAR/IoHwAb_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/IoHwAb_Rec"
+  ],
+  "schema": 1,
+  "version": "9.00.01"
+}

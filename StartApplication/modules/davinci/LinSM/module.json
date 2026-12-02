@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/LinSM",
+  "files": [
+    "config/LinSM.arxml",
+    "config/LinSM_Pre.arxml",
+    "config/LinSM_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/LinSM/Implementation",
+  "implementation_path": "/MICROSAR/LinSM_Impl",
+  "module": "LinSM",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/LinSM_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/LinSM_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/LinSM_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "LinSM_Impl",
+      "sw_version": "8.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/LinSM/BSWMD/LinSM_bswmd.arxml"
+    ],
+    "sw_version": "8.00.00"
+  },
+  "pre": [
+    "/MICROSAR/LinSM_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/LinSM_Rec"
+  ],
+  "schema": 1,
+  "version": "8.00.00"
+}

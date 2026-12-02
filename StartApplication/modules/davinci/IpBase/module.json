@@ -1,0 +1,87 @@
+{
+  "definition": "/MICROSAR/IpBase",
+  "files": [
+    "config/IpBase.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/IpBase/Implementation",
+  "implementation_path": "/MICROSAR/IpBase_Impl",
+  "module": "IpBase",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/IpBase_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "IPBASE_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "IPBASE_CONST_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "IPBASE_CONST_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "IPBASE_CONST_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "IPBASE_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "IPBASE_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "IPBASE_VAR_NO_INIT_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "IPBASE_VAR_NO_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "IPBASE_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        }
+      ],
+      "preconfigured_refs": [],
+      "recommended_refs": [],
+      "required_artifacts": [],
+      "short_name": "IpBase_Impl",
+      "sw_version": "4.02.01",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/IpBase/BSWMD/IpBase_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/IpBase/BSWMD/IpBase_bswmd.arxml"
+    ],
+    "sw_version": "4.02.01"
+  },
+  "pre": [],
+  "rec": [],
+  "schema": 1,
+  "version": "4.02.01"
+}

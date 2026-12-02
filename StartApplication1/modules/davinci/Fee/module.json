@@ -1,0 +1,160 @@
+{
+  "definition": "/MICROSAR/Fee_30_FlexNor/Fee",
+  "files": [
+    "config/Fee.arxml",
+    "config/Fee_Pre.arxml",
+    "config/Fee_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Fee_30_FlexNor/Implementation",
+  "implementation_path": "/MICROSAR/Fee_30_FlexNor/Fee_Impl",
+  "module": "Fee",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Fee_30_FlexNor/Fee_Impl",
+      "ar_release_version": "4.08.00",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "FEE_30_FLEXNOR_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "FEE_30_FLEXNOR_CONST_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "FEE_30_FLEXNOR_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "FEE_30_FLEXNOR_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "FEE_30_FLEXNOR_VAR_NO_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "FEE_30_FLEXNOR_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "FEE_30_FLEXNOR_VAR_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "FEE_30_FLEXNOR_VAR_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "FEE_30_FLEXNOR_VAR_CLEARED_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "FEE_30_FLEXNOR_VAR_CLEARED_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "FEE_CODE_ASIL_D_GLOBAL",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE_ASIL_D"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "FEE_VAR_CLEARED_ASIL_D_CORE0_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "FEE_VAR_CLEARED_ASIL_D_CORE0_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "FEE_VAR_CLEARED_ASIL_D_CORE1_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "FEE_VAR_CLEARED_ASIL_D_CORE1_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "FEE_VAR_CLEARED_ASIL_D_CORE2_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "FEE_VAR_CLEARED_ASIL_D_CORE2_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "FEE_VAR_CLEARED_ASIL_D_CORE3_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "FEE_VAR_CLEARED_ASIL_D_CORE3_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/Fee_30_FlexNor/Fee_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Fee_30_FlexNor/Fee_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Fee_Impl",
+      "sw_version": "4.01.01",
+      "vendor_api_infix": "FlexNor",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Fee_30_FlexNor/BSWMD/Fee_30_FlexNor_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Fee_30_FlexNor/BSWMD/Fee_30_FlexNor_bswmd.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/MSR_Vector_SLP4/BSWMD/Fee_preo.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Fee_MemMap.arxml"
+    ],
+    "sw_version": "4.01.01"
+  },
+  "pre": [
+    "/MICROSAR/Fee_30_FlexNor/Fee_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Fee_30_FlexNor/Fee_Rec"
+  ],
+  "schema": 1,
+  "version": "4.01.01"
+}

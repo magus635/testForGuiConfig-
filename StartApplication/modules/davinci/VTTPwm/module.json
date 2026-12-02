@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/VTT/VTTPwm",
+  "files": [
+    "config/VTTPwm.arxml",
+    "config/VTTPwm_Pre.arxml",
+    "config/VTTPwm_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttPwm/Implementation",
+  "implementation_path": "/MICROSAR/VTT/VTTPwm_Impl",
+  "module": "VTTPwm",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/VTTPwm_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTPwm_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTPwm_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VTTPwm_Impl",
+      "sw_version": "2.07.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttPwm/BSWMD/VTTPwm_bswmd.arxml"
+    ],
+    "sw_version": "2.07.00"
+  },
+  "pre": [
+    "/MICROSAR/VTT/VTTPwm_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/VTT/VTTPwm_Rec"
+  ],
+  "schema": 1,
+  "version": "2.07.00"
+}

@@ -1,0 +1,37 @@
+{
+  "definition": "/MICROSAR/Cdd_AsrCdd/Cdd",
+  "files": [
+    "config/Cdd.arxml",
+    "config/Cdd_Pre.arxml",
+    "config/Cdd_Rec.arxml"
+  ],
+  "implementation_path": "/MICROSAR/Cdd_AsrCdd/Cdd_Impl",
+  "module": "Cdd",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Cdd_AsrCdd/Cdd_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/Cdd_AsrCdd/Cdd_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Cdd_AsrCdd/Cdd_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Cdd_Impl",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Cdd/BSWMD/Cdd_bswmd.arxml"
+    ]
+  },
+  "pre": [
+    "/MICROSAR/Cdd_AsrCdd/Cdd_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Cdd_AsrCdd/Cdd_Rec"
+  ],
+  "schema": 1
+}

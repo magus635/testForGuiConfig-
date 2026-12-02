@@ -1,0 +1,33 @@
+{
+  "definition": "/MICROSAR/Ecrc",
+  "files": [
+    "config/Ecrc.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/Implementation",
+  "implementation_path": "/THA6_AS440_FuSa/Ecrc_Impl",
+  "module": "Ecrc",
+  "origin": {
+    "implementation": {
+      "ar_path": "/THA6_AS440_FuSa/Ecrc_Impl",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "ECRC_CODE_ASIL_D_GLOBAL",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE_ASIL_D"
+        }
+      ],
+      "preconfigured_refs": [],
+      "recommended_refs": [],
+      "required_artifacts": [],
+      "short_name": "Ecrc_Impl"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Ecrc_MemMap.arxml"
+    ]
+  },
+  "pre": [],
+  "rec": [],
+  "schema": 1
+}

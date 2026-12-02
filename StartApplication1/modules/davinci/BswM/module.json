@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/BswM",
+  "files": [
+    "config/BswM.arxml",
+    "config/BswM_Pre.arxml",
+    "config/BswM_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/BswM/Implementation",
+  "implementation_path": "/MICROSAR/BswM_Impl",
+  "module": "BswM",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/BswM_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/BswM_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/BswM_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "BswM_Impl",
+      "sw_version": "19.02.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/BswM/BSWMD/BswM_bswmd.arxml"
+    ],
+    "sw_version": "19.02.00"
+  },
+  "pre": [
+    "/MICROSAR/BswM_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/BswM_Rec"
+  ],
+  "schema": 1,
+  "version": "19.02.00"
+}

@@ -1,0 +1,34 @@
+{
+  "definition": "/MICROSAR/E2E",
+  "files": [
+    "config/E2E.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/E2E/Implementation",
+  "implementation_path": "/MICROSAR/E2E_Impl",
+  "module": "E2E",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/E2E_Impl",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "E2E_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        }
+      ],
+      "preconfigured_refs": [],
+      "recommended_refs": [],
+      "required_artifacts": [],
+      "short_name": "E2E_Impl"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/E2E/BSWMD/E2E_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/E2E/BSWMD/E2E_bswmd.arxml"
+    ]
+  },
+  "pre": [],
+  "rec": [],
+  "schema": 1
+}

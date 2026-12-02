@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/Dbg",
+  "files": [
+    "config/Dbg.arxml",
+    "config/Dbg_Pre.arxml",
+    "config/Dbg_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Dbg/Implementation",
+  "implementation_path": "/MICROSAR/Dbg_Impl",
+  "module": "Dbg",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Dbg_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/Dbg_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Dbg_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Dbg_Impl",
+      "sw_version": "2.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Dbg/BSWMD/Dbg_bswmd.arxml"
+    ],
+    "sw_version": "2.00.00"
+  },
+  "pre": [
+    "/MICROSAR/Dbg_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Dbg_Rec"
+  ],
+  "schema": 1,
+  "version": "2.00.00"
+}

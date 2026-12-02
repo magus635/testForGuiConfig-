@@ -1,0 +1,111 @@
+{
+  "definition": "/MICROSAR/Etm",
+  "files": [
+    "config/Etm.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Etm/Implementation",
+  "implementation_path": "/MICROSAR/Etm_Impl",
+  "module": "Etm",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Etm_Impl",
+      "ar_release_version": "4.02.01",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "ETM_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "ETM_CONST_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "ETM_CONST_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "ETM_CONST_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ETM_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "ETM_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "ETM_VAR_NO_INIT_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "ETM_VAR_NO_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ETM_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "ETM_VAR_CLEARED_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "ETM_VAR_CLEARED_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "ETM_VAR_CLEARED_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ETM_VAR_CLEARED_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        }
+      ],
+      "preconfigured_refs": [],
+      "recommended_refs": [],
+      "required_artifacts": [],
+      "short_name": "Etm_Impl",
+      "sw_version": "10.01.02",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Etm/BSWMD/Etm_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Etm/BSWMD/Etm_bswmd.arxml"
+    ],
+    "sw_version": "10.01.02"
+  },
+  "pre": [],
+  "rec": [],
+  "schema": 1,
+  "version": "10.01.02"
+}

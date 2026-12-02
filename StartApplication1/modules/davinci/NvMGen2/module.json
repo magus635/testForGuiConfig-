@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/NvMGen2/NvM",
+  "files": [
+    "config/NvM.arxml",
+    "config/NvM_Pre.arxml",
+    "config/NvM_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/NvMGen2/Implementation",
+  "implementation_path": "/MICROSAR/NvMGen2/NvM_Impl",
+  "module": "NvM",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/NvMGen2/NvM_Impl",
+      "ar_release_version": "4.06.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/NvMGen2/NvM_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/NvMGen2/NvM_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "NvM_Impl",
+      "sw_version": "1.07.01",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/NvMGen2/BSWMD/NvM_bswmd.arxml"
+    ],
+    "sw_version": "1.07.01"
+  },
+  "pre": [
+    "/MICROSAR/NvMGen2/NvM_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/NvMGen2/NvM_Rec"
+  ],
+  "schema": 1,
+  "version": "1.07.01"
+}

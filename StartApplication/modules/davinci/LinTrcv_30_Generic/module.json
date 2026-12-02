@@ -1,0 +1,42 @@
+{
+  "definition": "/MICROSAR/LinTrcv_30_Generic/LinTrcv",
+  "files": [
+    "config/LinTrcv.arxml",
+    "config/LinTrcv_Pre.arxml",
+    "config/LinTrcv_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/LinTrcv_30_Generic/Implementation",
+  "implementation_path": "/MICROSAR/LinTrcv_30_Generic/LinTrcv_Impl",
+  "module": "LinTrcv",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/LinTrcv_30_Generic/LinTrcv_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/LinTrcv_30_Generic/LinTrcv_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/LinTrcv_30_Generic/LinTrcv_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "LinTrcv_Impl",
+      "sw_version": "5.01.00",
+      "vendor_api_infix": "Generic",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/LinTrcv_30_Generic/BSWMD/LinTrcv_30_Generic_bswmd.arxml"
+    ],
+    "sw_version": "5.01.00"
+  },
+  "pre": [
+    "/MICROSAR/LinTrcv_30_Generic/LinTrcv_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/LinTrcv_30_Generic/LinTrcv_Rec"
+  ],
+  "schema": 1,
+  "version": "5.01.00"
+}

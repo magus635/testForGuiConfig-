@@ -1,0 +1,40 @@
+{
+  "definition": "/MICROSAR/SomeIpXf",
+  "files": [
+    "config/SomeIpXf.arxml",
+    "config/SomeIpXf_Pre.arxml",
+    "config/SomeIpXf_Rec.arxml"
+  ],
+  "implementation_path": "/MICROSAR/SomeIpXf_Impl",
+  "module": "SomeIpXf",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/SomeIpXf_Impl",
+      "ar_release_version": "4.03.01",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/SomeIpXf_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/SomeIpXf_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "SomeIpXf_Impl",
+      "sw_version": "4.38.02",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/SomeIpXf/BSWMD/SomeIpXf_bswmd.arxml"
+    ],
+    "sw_version": "4.38.02"
+  },
+  "pre": [
+    "/MICROSAR/SomeIpXf_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/SomeIpXf_Rec"
+  ],
+  "schema": 1,
+  "version": "4.38.02"
+}

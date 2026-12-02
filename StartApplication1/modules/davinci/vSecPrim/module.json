@@ -1,0 +1,72 @@
+{
+  "definition": "/MICROSAR/vSecPrim",
+  "files": [
+    "config/vSecPrim.arxml",
+    "config/vSecPrim_Pre.arxml",
+    "config/vSecPrim_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/vSecPrim/Implementation",
+  "implementation_path": "/MICROSAR/vSecPrim_Impl",
+  "module": "vSecPrim",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/vSecPrim_Impl",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "VSECPRIM_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "VSECPRIM_CONST_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "VSECPRIM_CONST_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "64",
+          "options": [],
+          "short_name": "VSECPRIM_CONST_64",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "VSECPRIM_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/vSecPrim_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/vSecPrim_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "vSecPrim_Impl",
+      "sw_version": "10.03.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/vSecPrim/BSWMD/vSecPrim_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/vSecPrim/BSWMD/vSecPrim_bswmd.arxml"
+    ],
+    "sw_version": "10.03.00"
+  },
+  "pre": [
+    "/MICROSAR/vSecPrim_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/vSecPrim_Rec"
+  ],
+  "schema": 1,
+  "version": "10.03.00"
+}

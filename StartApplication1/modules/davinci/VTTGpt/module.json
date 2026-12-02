@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/VTT/VTTGpt",
+  "files": [
+    "config/VTTGpt.arxml",
+    "config/VTTGpt_Pre.arxml",
+    "config/VTTGpt_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttGpt/Implementation",
+  "implementation_path": "/MICROSAR/VTT/VTTGpt_Impl",
+  "module": "VTTGpt",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/VTTGpt_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTGpt_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTGpt_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VTTGpt_Impl",
+      "sw_version": "2.07.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttGpt/BSWMD/VTTGpt_bswmd.arxml"
+    ],
+    "sw_version": "2.07.00"
+  },
+  "pre": [
+    "/MICROSAR/VTT/VTTGpt_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/VTT/VTTGpt_Rec"
+  ],
+  "schema": 1,
+  "version": "2.07.00"
+}

@@ -1,0 +1,217 @@
+{
+  "definition": "/MICROSAR/TcpIp",
+  "files": [
+    "config/TcpIp.arxml",
+    "config/TcpIp_Pre.arxml",
+    "config/TcpIp_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/TcpIp/Implementation",
+  "implementation_path": "/MICROSAR/TcpIp_Impl",
+  "module": "TcpIp",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/TcpIp_Impl",
+      "ar_release_version": "4.02.01",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "TCPIP_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "TCPIP_CODE_ISR",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE_ISR"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "TCPIP_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_PBCFG"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "TCPIP_CONST_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_PBCFG"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "TCPIP_PBCFG_GLOBALROOT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/PBCFG_GLOBALROOT"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "TCPIP_CONFIG_DATA",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONFIG_DATA"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "TCPIP_CONST_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "TCPIP_CONST_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "TCPIP_CONST_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "TCPIP_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "TCPIP_VAR_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_PBCFG"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "TCPIP_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "TCPIP_REASSEMBLYBUFFER_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "TCPIP_TCPRXBUFFER_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "TCPIP_TCPTXBUFFER_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "TCPIP_TLSBUFFERRX_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "TCPIP_TLSBUFFERTX_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "TCPIP_IPV6FRAGMENTTXDATABUFFER_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "TCPIP_IPV6REASSEMBLYDATABUFFER_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "TCPIP_RXPROCESSBUFFER_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "TCPIP_VAR_NO_INIT_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "TCPIP_VAR_NO_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "TCPIP_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "TCPIP_SOCKETTCPDYN_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "TCPIP_TCPOOOQELEMENT_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "TCPIP_TCPRETRYQELEMENT_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "TCPIP_SAENTRY_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "TCPIP_VAR_CLEARED_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "TCPIP_VAR_CLEARED_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/TcpIp_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/TcpIp_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "TcpIp_Impl",
+      "sw_version": "17.08.01",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/TcpIp/BSWMD/TcpIp_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/TcpIp/BSWMD/TcpIp_bswmd.arxml"
+    ],
+    "sw_version": "17.08.01"
+  },
+  "pre": [
+    "/MICROSAR/TcpIp_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/TcpIp_Rec"
+  ],
+  "schema": 1,
+  "version": "17.08.01"
+}

@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/VTT/VTTPort",
+  "files": [
+    "config/VTTPort.arxml",
+    "config/VTTPort_Pre.arxml",
+    "config/VTTPort_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttPort/Implementation",
+  "implementation_path": "/MICROSAR/VTT/VTTPort_Impl",
+  "module": "VTTPort",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/VTTPort_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTPort_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTPort_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VTTPort_Impl",
+      "sw_version": "2.05.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttPort/BSWMD/VTTPort_bswmd.arxml"
+    ],
+    "sw_version": "2.05.00"
+  },
+  "pre": [
+    "/MICROSAR/VTT/VTTPort_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/VTT/VTTPort_Rec"
+  ],
+  "schema": 1,
+  "version": "2.05.00"
+}

@@ -1,0 +1,42 @@
+{
+  "definition": "/MICROSAR/Wdg_30_Sbc/Wdg",
+  "files": [
+    "config/Wdg.arxml",
+    "config/Wdg_Pre.arxml",
+    "config/Wdg_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Wdg_30_Sbc/Implementation",
+  "implementation_path": "/MICROSAR/Wdg_30_Sbc/Wdg_Impl",
+  "module": "Wdg",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Wdg_30_Sbc/Wdg_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/Wdg_30_Sbc/Wdg_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Wdg_30_Sbc/Wdg_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Wdg_Impl",
+      "sw_version": "4.00.04",
+      "vendor_api_infix": "Sbc",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Wdg_30_Sbc/BSWMD/Wdg_30_Sbc_bswmd.arxml"
+    ],
+    "sw_version": "4.00.04"
+  },
+  "pre": [
+    "/MICROSAR/Wdg_30_Sbc/Wdg_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Wdg_30_Sbc/Wdg_Rec"
+  ],
+  "schema": 1,
+  "version": "4.00.04"
+}

@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/SoAd",
+  "files": [
+    "config/SoAd.arxml",
+    "config/SoAd_Pre.arxml",
+    "config/SoAd_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/SoAd/Implementation",
+  "implementation_path": "/MICROSAR/SoAd_Impl",
+  "module": "SoAd",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/SoAd_Impl",
+      "ar_release_version": "4.10.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/SoAd_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/SoAd_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "SoAd_Impl",
+      "sw_version": "23.04.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/SoAd/BSWMD/SoAd_bswmd.arxml"
+    ],
+    "sw_version": "23.04.00"
+  },
+  "pre": [
+    "/MICROSAR/SoAd_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/SoAd_Rec"
+  ],
+  "schema": 1,
+  "version": "23.04.00"
+}

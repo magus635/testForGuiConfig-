@@ -1,0 +1,42 @@
+{
+  "definition": "/MICROSAR/Sbc/Sbc",
+  "files": [
+    "config/Sbc.arxml",
+    "config/Sbc_Pre.arxml",
+    "config/Sbc_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Sbc_30_Tlf35584/Implementation",
+  "implementation_path": "/MICROSAR/Sbc/Sbc_Impl",
+  "module": "Sbc",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Sbc/Sbc_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/Sbc/Sbc_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Sbc/Sbc_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Sbc_Impl",
+      "sw_version": "3.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Sbc_30_Tlf35584/BSWMD/Sbc_SafeBsw_Pre_bswmd.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Sbc_30_Tlf35584/BSWMD/Sbc_bswmd.arxml"
+    ],
+    "sw_version": "3.00.00"
+  },
+  "pre": [
+    "/MICROSAR/Sbc/Sbc_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Sbc/Sbc_Rec"
+  ],
+  "schema": 1,
+  "version": "3.00.00"
+}

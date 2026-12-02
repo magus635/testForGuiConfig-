@@ -1,0 +1,46 @@
+{
+  "definition": "/THA6_AS440_FuSa/Mcu",
+  "files": [
+    "config/Mcu.arxml",
+    "config/Mcu_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/Implementation",
+  "implementation_path": "/THA6_AS440_FuSa/Mcu_Impl",
+  "module": "Mcu",
+  "origin": {
+    "implementation": {
+      "ar_path": "/THA6_AS440_FuSa/Mcu_Impl",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "MCU_CODE_ASIL_D_GLOBAL",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "MCU_VAR_CLEARED_ASIL_D_GLOBAL_UNSPECIFIED_NO_CACHEABLE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        }
+      ],
+      "preconfigured_refs": [],
+      "recommended_refs": [
+        "/THA6_AS440/Mcu_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Mcu_Impl"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Copy_Mcu_THA6206_LFBGA292.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Mcu_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Mcu_bswmd_rec.arxml"
+    ]
+  },
+  "pre": [],
+  "rec": [
+    "/THA6_AS440/Mcu_Rec"
+  ],
+  "schema": 1
+}

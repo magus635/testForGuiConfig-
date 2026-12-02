@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/VTT/VTTEep",
+  "files": [
+    "config/VTTEep.arxml",
+    "config/VTTEep_Pre.arxml",
+    "config/VTTEep_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttEep/Implementation",
+  "implementation_path": "/MICROSAR/VTT/VTTEep_Impl",
+  "module": "VTTEep",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/VTTEep_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTEep_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTEep_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VTTEep_Impl",
+      "sw_version": "2.06.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttEep/BSWMD/VTTEep_bswmd.arxml"
+    ],
+    "sw_version": "2.06.00"
+  },
+  "pre": [
+    "/MICROSAR/VTT/VTTEep_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/VTT/VTTEep_Rec"
+  ],
+  "schema": 1,
+  "version": "2.06.00"
+}

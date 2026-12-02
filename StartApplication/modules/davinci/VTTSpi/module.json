@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/VTT/VTTSpi",
+  "files": [
+    "config/VTTSpi.arxml",
+    "config/VTTSpi_Pre.arxml",
+    "config/VTTSpi_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttSpi/Implementation",
+  "implementation_path": "/MICROSAR/VTT/VTTSpi_Impl",
+  "module": "VTTSpi",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/VTTSpi_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTSpi_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTSpi_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VTTSpi_Impl",
+      "sw_version": "3.06.02",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttSpi/BSWMD/VTTSpi_bswmd.arxml"
+    ],
+    "sw_version": "3.06.02"
+  },
+  "pre": [
+    "/MICROSAR/VTT/VTTSpi_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/VTT/VTTSpi_Rec"
+  ],
+  "schema": 1,
+  "version": "3.06.02"
+}

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AUTOSAR xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://autosar.org/schema/r4.0">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>MICROSAR</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>CanTrcv_Tja1040</SHORT-NAME>
+          <ELEMENTS>
+            <ECUC-MODULE-CONFIGURATION-VALUES UUID="3477d8d5-4d80-492a-bf3f-9b75eddf8237">
+							<SHORT-NAME>CanTrcv_Pre</SHORT-NAME>
+							<ADMIN-DATA>
+								<SDGS>
+									<SDG GID="DV:ClassConfiguration">
+										<SD>/MICROSAR/CanTrcv_Tja1040/CanTrcv_Pre_Class1/CanTrcvConfigSet/CanTrcvChannel</SD>
+									</SDG>
+								</SDGS>
+							</ADMIN-DATA>
+							<DEFINITION-REF DEST="ECUC-MODULE-DEF">/MICROSAR/CanTrcv_Tja1040/CanTrcv</DEFINITION-REF>
+							<CONTAINERS>
+								<ECUC-CONTAINER-VALUE UUID="8c07b959-cb07-4f1e-9283-ebfe10570a32">
+									<SHORT-NAME>CanTrcvConfigSet</SHORT-NAME>
+									<DEFINITION-REF DEST="ECUC-PARAM-CONF-CONTAINER-DEF">/MICROSAR/CanTrcv_Tja1040/CanTrcv/CanTrcvConfigSet</DEFINITION-REF>
+								</ECUC-CONTAINER-VALUE>
+							</CONTAINERS>
+						</ECUC-MODULE-CONFIGURATION-VALUES>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

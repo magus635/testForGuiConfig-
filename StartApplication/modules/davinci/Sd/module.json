@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/Sd",
+  "files": [
+    "config/Sd.arxml",
+    "config/Sd_Pre.arxml",
+    "config/Sd_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Sd/Implementation",
+  "implementation_path": "/MICROSAR/Sd_Impl",
+  "module": "Sd",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Sd_Impl",
+      "ar_release_version": "4.02.01",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/Sd_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Sd_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Sd_Impl",
+      "sw_version": "17.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Sd/BSWMD/Sd_bswmd.arxml"
+    ],
+    "sw_version": "17.00.00"
+  },
+  "pre": [
+    "/MICROSAR/Sd_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Sd_Rec"
+  ],
+  "schema": 1,
+  "version": "17.00.00"
+}

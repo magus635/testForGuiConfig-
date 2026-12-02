@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/FvM",
+  "files": [
+    "config/FvM.arxml",
+    "config/FvM_Pre.arxml",
+    "config/FvM_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/FvM/Implementation",
+  "implementation_path": "/MICROSAR/FvM_Impl",
+  "module": "FvM",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/FvM_Impl",
+      "ar_release_version": "4.03.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/FvM_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/FvM_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "FvM_Impl",
+      "sw_version": "11.04.01",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/FvM/BSWMD/FvM_bswmd.arxml"
+    ],
+    "sw_version": "11.04.01"
+  },
+  "pre": [
+    "/MICROSAR/FvM_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/FvM_Rec"
+  ],
+  "schema": 1,
+  "version": "11.04.01"
+}

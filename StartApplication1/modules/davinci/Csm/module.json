@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/Csm",
+  "files": [
+    "config/Csm.arxml",
+    "config/Csm_Pre.arxml",
+    "config/Csm_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Csm/Implementation",
+  "implementation_path": "/MICROSAR/Csm_Impl",
+  "module": "Csm",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Csm_Impl",
+      "ar_release_version": "4.07.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/Csm_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Csm_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Csm_Impl",
+      "sw_version": "8.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Csm/BSWMD/Csm_bswmd.arxml"
+    ],
+    "sw_version": "8.00.00"
+  },
+  "pre": [
+    "/MICROSAR/Csm_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Csm_Rec"
+  ],
+  "schema": 1,
+  "version": "8.00.00"
+}

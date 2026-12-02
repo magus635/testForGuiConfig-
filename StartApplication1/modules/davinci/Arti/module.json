@@ -1,0 +1,49 @@
+{
+  "definition": "/MICROSAR/Arti",
+  "files": [
+    "config/Arti.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Arti/Implementation",
+  "implementation_path": "/MICROSAR/Arti_Impl",
+  "module": "Arti",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Arti_Impl",
+      "ar_release_version": "4.06.00",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "ARTI_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "ARTI_VAR_NO_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/Arti_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Arti_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Arti_Impl",
+      "sw_version": "1.02.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Arti/BSWMD/Arti_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Arti/BSWMD/Arti_bswmd.arxml"
+    ],
+    "sw_version": "1.02.00"
+  },
+  "pre": [],
+  "rec": [],
+  "schema": 1,
+  "version": "1.02.00"
+}

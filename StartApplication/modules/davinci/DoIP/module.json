@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/DoIP",
+  "files": [
+    "config/DoIP.arxml",
+    "config/DoIP_Pre.arxml",
+    "config/DoIP_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/DoIP/Implementation",
+  "implementation_path": "/MICROSAR/DoIP_Impl",
+  "module": "DoIP",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/DoIP_Impl",
+      "ar_release_version": "4.05.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/DoIP_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/DoIP_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "DoIP_Impl",
+      "sw_version": "17.06.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/DoIP/BSWMD/DoIP_bswmd.arxml"
+    ],
+    "sw_version": "17.06.00"
+  },
+  "pre": [
+    "/MICROSAR/DoIP_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/DoIP_Rec"
+  ],
+  "schema": 1,
+  "version": "17.06.00"
+}

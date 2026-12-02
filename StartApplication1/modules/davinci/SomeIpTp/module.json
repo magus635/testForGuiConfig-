@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/SomeIpTp",
+  "files": [
+    "config/SomeIpTp.arxml",
+    "config/SomeIpTp_Pre.arxml",
+    "config/SomeIpTp_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/SomeIpTp/Implementation",
+  "implementation_path": "/MICROSAR/SomeIpTp_Impl",
+  "module": "SomeIpTp",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/SomeIpTp_Impl",
+      "ar_release_version": "4.03.01",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/SomeIpTp_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/SomeIpTp_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "SomeIpTp_Impl",
+      "sw_version": "6.00.01",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/SomeIpTp/BSWMD/SomeIpTp_bswmd.arxml"
+    ],
+    "sw_version": "6.00.01"
+  },
+  "pre": [
+    "/MICROSAR/SomeIpTp_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/SomeIpTp_Rec"
+  ],
+  "schema": 1,
+  "version": "6.00.01"
+}

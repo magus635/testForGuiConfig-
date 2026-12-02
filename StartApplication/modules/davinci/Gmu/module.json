@@ -1,0 +1,33 @@
+{
+  "definition": "/MICROSAR/Gmu",
+  "files": [
+    "config/Gmu.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/Implementation",
+  "implementation_path": "/THA6_AS440_FuSa/Gmu_Impl",
+  "module": "Gmu",
+  "origin": {
+    "implementation": {
+      "ar_path": "/THA6_AS440_FuSa/Gmu_Impl",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "GMU_CODE_ASIL_D_GLOBAL",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE_ASIL_D"
+        }
+      ],
+      "preconfigured_refs": [],
+      "recommended_refs": [],
+      "required_artifacts": [],
+      "short_name": "Gmu_Impl"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Gmu_MemMap.arxml"
+    ]
+  },
+  "pre": [],
+  "rec": [],
+  "schema": 1
+}

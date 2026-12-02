@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/CanTSyn",
+  "files": [
+    "config/CanTSyn.arxml",
+    "config/CanTSyn_Pre.arxml",
+    "config/CanTSyn_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/CanTSyn/Implementation",
+  "implementation_path": "/MICROSAR/CanTSyn_Impl",
+  "module": "CanTSyn",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/CanTSyn_Impl",
+      "ar_release_version": "4.05.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/CanTSyn_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/CanTSyn_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "CanTSyn_Impl",
+      "sw_version": "6.05.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/CanTSyn/BSWMD/CanTSyn_bswmd.arxml"
+    ],
+    "sw_version": "6.05.00"
+  },
+  "pre": [
+    "/MICROSAR/CanTSyn_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/CanTSyn_Rec"
+  ],
+  "schema": 1,
+  "version": "6.05.00"
+}

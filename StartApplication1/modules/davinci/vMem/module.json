@@ -1,0 +1,40 @@
+{
+  "definition": "/MICROSAR/vMem/vMem",
+  "files": [
+    "config/vMem.arxml",
+    "config/vMem_Pre.arxml",
+    "config/vMem_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/vMemAccM/Implementation",
+  "implementation_path": "/MICROSAR/vMem/vMem_Impl",
+  "module": "vMem",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/vMem/vMem_Impl",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/vMem/vMem_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/vMem/vMem_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "vMem_Impl",
+      "sw_version": "2.00.02",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/vMemAccM/BSWMD/vMem_Base_bswmd.arxml"
+    ],
+    "sw_version": "2.00.02"
+  },
+  "pre": [
+    "/MICROSAR/vMem/vMem_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/vMem/vMem_Rec"
+  ],
+  "schema": 1,
+  "version": "2.00.02"
+}

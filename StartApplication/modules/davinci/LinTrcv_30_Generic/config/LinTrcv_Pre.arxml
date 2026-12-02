@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AUTOSAR xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://autosar.org/schema/r4.0">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>MICROSAR</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>LinTrcv_30_Generic</SHORT-NAME>
+          <ELEMENTS>
+            <ECUC-MODULE-CONFIGURATION-VALUES UUID="355cfbf1-afe2-484a-8d58-446ceca864ab">
+							<SHORT-NAME>LinTrcv_Pre</SHORT-NAME>
+							<ADMIN-DATA>
+								<SDGS>
+									<SDG GID="DV:ClassConfiguration">
+										<SD>/MICROSAR/LinTrcv_30_Generic/LinTrcv_Pre_Class1/LinTrcvChannel</SD>
+									</SDG>
+								</SDGS>
+							</ADMIN-DATA>
+							<DEFINITION-REF DEST="ECUC-MODULE-DEF">/MICROSAR/LinTrcv_30_Generic/LinTrcv</DEFINITION-REF>
+							<CONTAINERS>
+								<ECUC-CONTAINER-VALUE UUID="f6fd71b4-0311-48ed-be75-8397cb159532">
+									<SHORT-NAME>LinTrcvGeneral</SHORT-NAME>
+									<DEFINITION-REF DEST="ECUC-PARAM-CONF-CONTAINER-DEF">/MICROSAR/LinTrcv_30_Generic/LinTrcv/LinTrcvGeneral</DEFINITION-REF>
+									<PARAMETER-VALUES>
+										<ECUC-NUMERICAL-PARAM-VALUE>
+											<DEFINITION-REF DEST="ECUC-BOOLEAN-PARAM-DEF">/MICROSAR/LinTrcv_30_Generic/LinTrcv/LinTrcvGeneral/LinTrcvSafeBswChecks</DEFINITION-REF>
+											<VALUE>0</VALUE>
+										</ECUC-NUMERICAL-PARAM-VALUE>
+									</PARAMETER-VALUES>
+								</ECUC-CONTAINER-VALUE>
+							</CONTAINERS>
+						</ECUC-MODULE-CONFIGURATION-VALUES>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

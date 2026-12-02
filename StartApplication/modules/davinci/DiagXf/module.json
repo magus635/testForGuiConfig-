@@ -1,0 +1,40 @@
+{
+  "definition": "/MICROSAR/DiagXf",
+  "files": [
+    "config/DiagXf.arxml",
+    "config/DiagXf_Pre.arxml",
+    "config/DiagXf_Rec.arxml"
+  ],
+  "implementation_path": "/MICROSAR/DiagXf_Impl",
+  "module": "DiagXf",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/DiagXf_Impl",
+      "ar_release_version": "4.03.01",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/DiagXf_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/DiagXf_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "DiagXf_Impl",
+      "sw_version": "4.38.02",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/DiagXf/BSWMD/DiagXf_bswmd.arxml"
+    ],
+    "sw_version": "4.38.02"
+  },
+  "pre": [
+    "/MICROSAR/DiagXf_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/DiagXf_Rec"
+  ],
+  "schema": 1,
+  "version": "4.38.02"
+}

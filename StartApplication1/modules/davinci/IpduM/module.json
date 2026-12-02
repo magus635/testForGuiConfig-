@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/IpduM",
+  "files": [
+    "config/IpduM.arxml",
+    "config/IpduM_Pre.arxml",
+    "config/IpduM_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/IpduM/Implementation",
+  "implementation_path": "/MICROSAR/IpduM_Impl",
+  "module": "IpduM",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/IpduM_Impl",
+      "ar_release_version": "4.03.01",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/IpduM_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/IpduM_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "IpduM_Impl",
+      "sw_version": "14.01.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/IpduM/BSWMD/IpduM_bswmd.arxml"
+    ],
+    "sw_version": "14.01.00"
+  },
+  "pre": [
+    "/MICROSAR/IpduM_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/IpduM_Rec"
+  ],
+  "schema": 1,
+  "version": "14.01.00"
+}

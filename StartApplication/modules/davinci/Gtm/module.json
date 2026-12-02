@@ -1,0 +1,33 @@
+{
+  "definition": "/MICROSAR/Gtm",
+  "files": [
+    "config/Gtm.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/Implementation",
+  "implementation_path": "/THA6_AS440_FuSa/Gtm_Impl",
+  "module": "Gtm",
+  "origin": {
+    "implementation": {
+      "ar_path": "/THA6_AS440_FuSa/Gtm_Impl",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "GTM_CODE_ASIL_D_GLOBAL",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE_ASIL_D"
+        }
+      ],
+      "preconfigured_refs": [],
+      "recommended_refs": [],
+      "required_artifacts": [],
+      "short_name": "Gtm_Impl"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Gtm_MemMap.arxml"
+    ]
+  },
+  "pre": [],
+  "rec": [],
+  "schema": 1
+}

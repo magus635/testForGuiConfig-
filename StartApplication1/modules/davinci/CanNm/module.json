@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/CanNm",
+  "files": [
+    "config/CanNm.arxml",
+    "config/CanNm_Pre.arxml",
+    "config/CanNm_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/CanNm/Implementation",
+  "implementation_path": "/MICROSAR/CanNm_Impl",
+  "module": "CanNm",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/CanNm_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/CanNm_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/CanNm_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "CanNm_Impl",
+      "sw_version": "12.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/CanNm/BSWMD/CanNm_bswmd.arxml"
+    ],
+    "sw_version": "12.00.00"
+  },
+  "pre": [
+    "/MICROSAR/CanNm_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/CanNm_Rec"
+  ],
+  "schema": 1,
+  "version": "12.00.00"
+}

@@ -1,0 +1,211 @@
+{
+  "definition": "/MICROSAR/EthIf",
+  "files": [
+    "config/EthIf.arxml",
+    "config/EthIf_Pre.arxml",
+    "config/EthIf_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/EthIf/Implementation",
+  "implementation_path": "/MICROSAR/EthIf_Impl",
+  "module": "EthIf",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/EthIf_Impl",
+      "ar_release_version": "4.10.00",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "ETHIF_CALLOUT_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CALLOUT_CODE"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "ETHIF_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "ETHIF_CODE_ISR",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE_ISR"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "ETHIF_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_PBCFG"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "ETHIF_CONST_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_PBCFG"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "ETHIF_PBCFG_GLOBALROOT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/PBCFG_GLOBALROOT"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "ETHIF_CONFIG_DATA",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONFIG_DATA"
+        },
+        {
+          "alignment": "BOOLEAN",
+          "options": [],
+          "short_name": "ETHIF_CONST_BOOLEAN",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "ETHIF_CONST_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "ETHIF_CONST_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "ETHIF_CONST_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ETHIF_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "ETHIF_VAR_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_PBCFG"
+        },
+        {
+          "alignment": "BOOLEAN",
+          "options": [],
+          "short_name": "ETHIF_VAR_NO_INIT_BOOLEAN",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "ETHIF_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "ETHIF_VAR_NO_INIT_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "ETHIF_VAR_NO_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ETHIF_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "BOOLEAN",
+          "options": [],
+          "short_name": "ETHIF_VAR_INIT_BOOLEAN",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "ETHIF_VAR_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "ETHIF_VAR_INIT_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "ETHIF_VAR_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ETHIF_VAR_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "BOOLEAN",
+          "options": [],
+          "short_name": "ETHIF_VAR_CLEARED_BOOLEAN",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "ETHIF_VAR_CLEARED_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "ETHIF_VAR_CLEARED_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "ETHIF_VAR_CLEARED_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ETHIF_VAR_CLEARED_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/EthIf_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/EthIf_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "EthIf_Impl",
+      "sw_version": "18.07.03",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/EthIf/BSWMD/EthIf_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/EthIf/BSWMD/EthIf_bswmd.arxml"
+    ],
+    "sw_version": "18.07.03"
+  },
+  "pre": [
+    "/MICROSAR/EthIf_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/EthIf_Rec"
+  ],
+  "schema": 1,
+  "version": "18.07.03"
+}

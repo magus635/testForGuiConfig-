@@ -1,0 +1,43 @@
+{
+  "definition": "/MICROSAR/vBRS",
+  "files": [
+    "config/vBRS.arxml",
+    "config/vBRS_Pre.arxml",
+    "config/vBRS_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vBRS/Implementation",
+  "implementation_path": "/MICROSAR/vBRS_Impl",
+  "module": "vBRS",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/vBRS_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/vBRS_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/vBRS_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "vBRS_Impl",
+      "sw_version": "2.22.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vBRS/BSWMD/vBRS_bswmd.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vBaseEnv/BSWMD/vBRS_General_pre.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vBaseEnv/BSWMD/vBaseEnv/Tongxin_THA6/vBRS_THA6_pre.arxml"
+    ],
+    "sw_version": "2.22.00"
+  },
+  "pre": [
+    "/MICROSAR/vBRS_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/vBRS_Rec"
+  ],
+  "schema": 1,
+  "version": "2.22.00"
+}

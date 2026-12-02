@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AUTOSAR xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://autosar.org/schema/r4.0">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>MICROSAR</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>Fls_30_vMemAccM</SHORT-NAME>
+          <ELEMENTS>
+            <ECUC-MODULE-CONFIGURATION-VALUES UUID="9606d6c0-c17e-4fe0-946d-686965398020">
+							<SHORT-NAME>Fls_Rec</SHORT-NAME>
+							<DEFINITION-REF DEST="ECUC-MODULE-DEF">/MICROSAR/Fls_30_vMemAccM/Fls</DEFINITION-REF>
+							<CONTAINERS>
+								<ECUC-CONTAINER-VALUE UUID="6cc66efd-7082-4da9-a48e-12ee8b5b0e00">
+									<SHORT-NAME>Fls_30_vMemAccMGeneral</SHORT-NAME>
+									<DEFINITION-REF DEST="ECUC-PARAM-CONF-CONTAINER-DEF">/MICROSAR/Fls_30_vMemAccM/Fls/FlsGeneral</DEFINITION-REF>
+								</ECUC-CONTAINER-VALUE>
+								<ECUC-CONTAINER-VALUE UUID="9e474eb4-1f4a-4a0a-8b29-8b9676f614a0">
+									<SHORT-NAME>Fls_30_vMemAccMConfigSet</SHORT-NAME>
+									<DEFINITION-REF DEST="ECUC-PARAM-CONF-CONTAINER-DEF">/MICROSAR/Fls_30_vMemAccM/Fls/FlsConfigSet</DEFINITION-REF>
+								</ECUC-CONTAINER-VALUE>
+								<ECUC-CONTAINER-VALUE UUID="2d54b3c0-c373-4de9-89d9-e1a94ecfd6dd">
+									<SHORT-NAME>Fls_30_vMemAccMPublishedInformation</SHORT-NAME>
+									<DEFINITION-REF DEST="ECUC-PARAM-CONF-CONTAINER-DEF">/MICROSAR/Fls_30_vMemAccM/Fls/FlsPublishedInformation</DEFINITION-REF>
+								</ECUC-CONTAINER-VALUE>
+							</CONTAINERS>
+						</ECUC-MODULE-CONFIGURATION-VALUES>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

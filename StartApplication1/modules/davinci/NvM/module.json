@@ -1,0 +1,243 @@
+{
+  "definition": "/MICROSAR/NvM",
+  "files": [
+    "config/NvM.arxml",
+    "config/NvM_Pre.arxml",
+    "config/NvM_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/NvM/Implementation",
+  "implementation_path": "/MICROSAR/NvM_Impl",
+  "module": "NvM",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/NvM_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "NVM_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "NVM_CONST_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_16"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "NVM_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_UNSPECIFIED"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "NVM_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT_8"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "NVM_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT_UNSPECIFIED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "NVM_VAR_CLEARED_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_UNSPECIFIED"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "NVM_VAR_FAST_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_FAST_NO_INIT_8"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "NVM_VAR_INTERNAL_BUFFER",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOCACHE_NO_INIT_8"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "NVM_VAR_SHARED_DATA",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOCACHE_CLEARED_UNSPECIFIED"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "NvM_SWC_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "NvM_SWC_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_UNSPECIFIED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "NvM_SWC_VAR_NOINIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOINIT_UNSPECIFIED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "NvM_SWC_VAR_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT_UNSPECIFIED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "NvM_SWC_VAR_ZERO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_ZERO_INIT_UNSPECIFIED"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "NVM_APPL_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "NVM_CONST_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_PBCFG"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "NVM_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_PBCFG"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "NVM_CONST_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "NVM_CONST_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "64",
+          "options": [],
+          "short_name": "NVM_CONST_64",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "NVM_VAR_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_PBCFG"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "NVM_VAR_NO_INIT_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "NVM_VAR_NO_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "64",
+          "options": [],
+          "short_name": "NVM_VAR_NO_INIT_64",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "NVM_VAR_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "NVM_VAR_INIT_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "NVM_VAR_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "64",
+          "options": [],
+          "short_name": "NVM_VAR_INIT_64",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "NVM_VAR_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "NVM_VAR_CLEARED_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "NVM_VAR_CLEARED_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "NVM_VAR_CLEARED_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "64",
+          "options": [],
+          "short_name": "NVM_VAR_CLEARED_64",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/NvM_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/NvM_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "NvM_Impl",
+      "sw_version": "11.03.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/MSR_Vector_SLP4/BSWMD/NvM_preo.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/NvM/BSWMD/NvM_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/NvM/BSWMD/NvM_bswmd.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/NvMGen2/BSWMD/NvM_MemMap.arxml"
+    ],
+    "sw_version": "11.03.00"
+  },
+  "pre": [
+    "/MICROSAR/NvM_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/NvM_Rec"
+  ],
+  "schema": 1,
+  "version": "11.03.00"
+}

@@ -1,0 +1,58 @@
+{
+  "definition": "/THA6_AS440_FuSa/Sent",
+  "files": [
+    "config/Sent.arxml",
+    "config/Sent_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/Implementation",
+  "implementation_path": "/THA6_AS440_FuSa/Sent_Impl",
+  "module": "Sent",
+  "origin": {
+    "implementation": {
+      "ar_path": "/THA6_AS440_FuSa/Sent_Impl",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "SENT_CODE_ASIL_D_GLOBAL",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "SENT_CONST_ASIL_D_GLOBAL_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_ASIL_D"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "SENT_VAR_CLEARED_ASIL_D_GLOBAL_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "SENT_VAR_CLEARED_ASIL_D_GLOBAL_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        }
+      ],
+      "preconfigured_refs": [],
+      "recommended_refs": [
+        "/THA6_AS440_FuSa/Sent_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Sent_Impl"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/McalTha62x_CDD_Sent_THA6_AS440/BSWMD/Copy_Sent_THA6206_LFBGA292.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/McalTha62x_CDD_Sent_THA6_AS440/BSWMD/Sent_THA6_AS440_bswmd_rec.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Sent_MemMap.arxml"
+    ]
+  },
+  "pre": [],
+  "rec": [
+    "/THA6_AS440_FuSa/Sent_Rec"
+  ],
+  "schema": 1
+}

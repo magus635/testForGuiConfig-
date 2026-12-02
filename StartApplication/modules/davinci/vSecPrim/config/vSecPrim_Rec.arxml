@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AUTOSAR xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://autosar.org/schema/r4.0">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>MICROSAR</SHORT-NAME>
+      <ELEMENTS>
+        <ECUC-MODULE-CONFIGURATION-VALUES UUID="854cfbf3-de54-4594-a693-43e96fb89d0a">
+					<SHORT-NAME>vSecPrim_Rec</SHORT-NAME>
+					<DESC>
+						<L-2 L="EN">Software Crypto Library rec-configuration</L-2>
+					</DESC>
+					<DEFINITION-REF DEST="ECUC-MODULE-DEF">/MICROSAR/vSecPrim</DEFINITION-REF>
+					<CONTAINERS/>
+				</ECUC-MODULE-CONFIGURATION-VALUES>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

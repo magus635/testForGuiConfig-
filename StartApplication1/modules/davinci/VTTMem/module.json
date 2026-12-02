@@ -1,0 +1,67 @@
+{
+  "definition": "/MICROSAR/VTT/VTTMem",
+  "files": [
+    "config/VTTMem.arxml",
+    "config/VTTMem_Pre.arxml",
+    "config/VTTMem_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttMem/Implementation",
+  "implementation_path": "/MICROSAR/VTT/VTTMem_Impl",
+  "module": "VTTMem",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/VTTMem_Impl",
+      "ar_release_version": "4.08.00",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "MEM_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "MEM_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "MEM_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "MEM_VAR_CLEARED_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTMem_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTMem_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VTTMem_Impl",
+      "sw_version": "1.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttMem/BSWMD/VTTMem_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttMem/BSWMD/VTTMem_bswmd.arxml"
+    ],
+    "sw_version": "1.00.00"
+  },
+  "pre": [
+    "/MICROSAR/VTT/VTTMem_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/VTT/VTTMem_Rec"
+  ],
+  "schema": 1,
+  "version": "1.00.00"
+}

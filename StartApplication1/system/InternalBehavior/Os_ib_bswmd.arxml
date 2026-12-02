@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00049.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="ff55d029-386d-43a2-b3c2-dfef4c7a5e36">
+      <SHORT-NAME>MICROSAR</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE UUID="1eb163cf-f97c-42a7-813b-99af48b0d293">
+          <SHORT-NAME>Os_ib_bswmd</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE UUID="ec91c8c7-7b1b-4131-b60c-358eea37ab22">
+              <SHORT-NAME>SwAddrMethods</SHORT-NAME>
+              <ELEMENTS>
+                <SW-ADDR-METHOD UUID="15e0c209-4642-4539-9cc2-ef8fd6cf00b6">
+                  <SHORT-NAME>GLOBALSHARED_CONST</SHORT-NAME>
+                  <SECTION-TYPE>CONST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="ff3a1add-b77e-487c-b4cc-2d0a69818340">
+                  <SHORT-NAME>GLOBALSHARED_CONST_FAST</SHORT-NAME>
+                  <SECTION-TYPE>CONST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="265101a3-c906-4ea3-b089-c0c557279f66">
+                  <SHORT-NAME>GLOBALSHARED_CONFIG_DATA_PREBUILD</SHORT-NAME>
+                  <OPTIONS>
+                    <OPTION>configClassPreBuild</OPTION>
+                  </OPTIONS>
+                  <SECTION-TYPE>CONFIG-DATA</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="32dcdbbb-2910-46f4-87ee-ee59146d9026">
+                  <SHORT-NAME>GLOBALSHARED_CONFIG_DATA_POSTBUILD</SHORT-NAME>
+                  <OPTIONS>
+                    <OPTION>configClassPreBuild</OPTION>
+                  </OPTIONS>
+                  <SECTION-TYPE>CONFIG-DATA</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="609fdaca-3fbe-455d-85a0-80ac52f9e6d3">
+                  <SHORT-NAME>GLOBALSHARED_VAR_SAVED_ZONE</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="37d308ee-0e72-41ce-bd78-f7c01a1b780e">
+                  <SHORT-NAME>GLOBALSHARED_VAR_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="b7db4bf5-14f8-4875-962a-cc652f8c5949">
+                  <SHORT-NAME>GLOBALSHARED_VAR_FAST_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="cad183dc-e3b8-420c-b8fa-7cbb295b7352">
+                  <SHORT-NAME>GLOBALSHARED_VAR_NOCACHE_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="820dfacd-cca4-4700-a5f9-57934679fc94">
+                  <SHORT-NAME>GLOBALSHARED_VAR_SLOW_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="27f3fbbd-a18a-463b-95fe-b550d8006f15">
+                  <SHORT-NAME>GLOBALSHARED_VAR_NO_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="28909d97-98a6-430b-92f4-a878ca4dc123">
+                  <SHORT-NAME>GLOBALSHARED_VAR_FAST_NO_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="0d511de7-7f42-4166-9c37-9a83fe441408">
+                  <SHORT-NAME>GLOBALSHARED_VAR_NOCACHE_NO_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="6bee7608-0e57-4be3-b9b7-a99820b33602">
+                  <SHORT-NAME>GLOBALSHARED_VAR_SLOW_NO_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="6accd25e-4b7b-4d30-94ef-6d526e13ae54">
+                  <SHORT-NAME>GLOBALSHARED_VAR_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="c7e1d4f6-bee7-412c-bb66-64b2f00982a2">
+                  <SHORT-NAME>GLOBALSHARED_VAR_FAST_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="dda24d8c-307a-4439-875d-9132e9e94fdb">
+                  <SHORT-NAME>GLOBALSHARED_VAR_NOCACHE_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="4ef81336-29d1-46c3-ac25-4d5c25c0784d">
+                  <SHORT-NAME>GLOBALSHARED_VAR_SLOW_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="42a9292d-b58f-4d8d-9616-879bcb0d5c60">
+                  <SHORT-NAME>GLOBALSHARED_VAR_POWER_ON_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="cf13a5db-09d7-4bfc-9d4d-ceb70295be2c">
+                  <SHORT-NAME>GLOBALSHARED_VAR_FAST_POWER_ON_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="fe9ef2ac-779d-4c0e-bf57-6ec42d206878">
+                  <SHORT-NAME>GLOBALSHARED_VAR_NOCACHE_POWER_ON_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="14308d58-c8e8-462d-87af-9bd582c395bb">
+                  <SHORT-NAME>GLOBALSHARED_VAR_SLOW_POWER_ON_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="89d3b35a-bbf7-4aea-823d-e2a6e33e7b3a">
+                  <SHORT-NAME>GLOBALSHARED_VAR_POWER_ON_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="947605f5-466d-4b99-9dc4-774185060bf4">
+                  <SHORT-NAME>GLOBALSHARED_VAR_FAST_POWER_ON_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="11b69bda-e048-42ac-b1c5-7b91abb0bd70">
+                  <SHORT-NAME>GLOBALSHARED_VAR_NOCACHE_POWER_ON_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="821013f3-bc60-4b56-897b-35e1bb634a7c">
+                  <SHORT-NAME>GLOBALSHARED_VAR_SLOW_POWER_ON_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="724f835f-64eb-4150-9d7f-9d6f17729806">
+                  <SHORT-NAME>SystemApplication_OsCore0_CONST</SHORT-NAME>
+                  <SECTION-TYPE>CONST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="7914c4e5-bc8b-450e-b8a9-fc86fad95cc5">
+                  <SHORT-NAME>SystemApplication_OsCore0_CONST_FAST</SHORT-NAME>
+                  <SECTION-TYPE>CONST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="ffbd0e6e-7e1c-4235-b2e7-350e0a5ad5c0">
+                  <SHORT-NAME>SystemApplication_OsCore0_CONFIG_DATA_PREBUILD</SHORT-NAME>
+                  <OPTIONS>
+                    <OPTION>configClassPreBuild</OPTION>
+                  </OPTIONS>
+                  <SECTION-TYPE>CONFIG-DATA</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="b5e85a72-9d1b-4473-a27e-5ff26397ddc2">
+                  <SHORT-NAME>SystemApplication_OsCore0_CONFIG_DATA_POSTBUILD</SHORT-NAME>
+                  <OPTIONS>
+                    <OPTION>configClassPreBuild</OPTION>
+                  </OPTIONS>
+                  <SECTION-TYPE>CONFIG-DATA</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="962a7581-2394-403a-93cd-64a4dc92f33d">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_SAVED_ZONE</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="c5ac38e0-5b1e-408e-851e-0de0fb9be8fc">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="5c906cae-f82a-4d83-9302-d72f27fdc136">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_FAST_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="78d2e6b8-7c7c-4fb9-a78d-dd27e7fb87d4">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_NOCACHE_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="68c1a193-b25e-4dec-88f7-e6f845bc2be3">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_SLOW_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="d9caf81f-5b8b-4cc2-a4ba-47f987852668">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_NO_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="0a557588-1f0e-4aeb-adae-10d602364904">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_FAST_NO_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="40034ffa-6d02-486d-9de4-27b71863e352">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_NOCACHE_NO_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="505274ba-d2ad-4563-a1d5-7c72b5040a8f">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_SLOW_NO_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="15915020-e799-4abc-a64d-969f506586a7">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="6ee17894-b36a-4103-9765-9c8a7d149e11">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_FAST_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="10d25804-b3ea-49c2-bdaa-8bd15657508f">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_NOCACHE_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="eff352fd-139c-4255-848a-eabc9a87b4dd">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_SLOW_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="1a8f73d9-9484-419d-afa4-276b0b3c85ad">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_POWER_ON_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="ae188295-5ea8-40f0-9499-6dff7fb58b1a">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_FAST_POWER_ON_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="1697040e-7a87-41fd-b28c-ad0e45f8f4b4">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_NOCACHE_POWER_ON_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="2a160796-08d1-4352-9f87-f3cf48054f58">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_SLOW_POWER_ON_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="71767e08-adb7-49ba-9a32-a1912343fdd4">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_POWER_ON_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="eb8eff52-da4c-4491-b471-ab08ab74677d">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_FAST_POWER_ON_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="21bc2b57-67a2-4a95-9df2-081b08074639">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_NOCACHE_POWER_ON_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="7dfd50f5-1f17-457b-983d-a8d441388283">
+                  <SHORT-NAME>SystemApplication_OsCore0_VAR_SLOW_POWER_ON_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="9c25f9f9-1b9f-4f3d-ae6b-c59c091d6976">
+                  <SHORT-NAME>SystemApplication_OsCore1_CONST</SHORT-NAME>
+                  <SECTION-TYPE>CONST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="45aed181-51b1-4fa6-bf2c-b1c68fd2f7dd">
+                  <SHORT-NAME>SystemApplication_OsCore1_CONST_FAST</SHORT-NAME>
+                  <SECTION-TYPE>CONST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="b178ebea-3527-4dd7-b981-84e795239601">
+                  <SHORT-NAME>SystemApplication_OsCore1_CONFIG_DATA_PREBUILD</SHORT-NAME>
+                  <OPTIONS>
+                    <OPTION>configClassPreBuild</OPTION>
+                  </OPTIONS>
+                  <SECTION-TYPE>CONFIG-DATA</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="ad7befd6-3618-48d4-b515-f8b44700bdd3">
+                  <SHORT-NAME>SystemApplication_OsCore1_CONFIG_DATA_POSTBUILD</SHORT-NAME>
+                  <OPTIONS>
+                    <OPTION>configClassPreBuild</OPTION>
+                  </OPTIONS>
+                  <SECTION-TYPE>CONFIG-DATA</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="11f52c8d-8e81-43dd-9437-6e4119e4d3a4">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_SAVED_ZONE</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="a47c0e04-932f-4c77-a93c-f4ea5cc54951">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="ed747610-8604-4464-875e-541ea8595679">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_FAST_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="b16b8f42-a387-4658-a4bf-a3a9acaec698">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_NOCACHE_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="bca18ad3-28e8-456d-95f3-7d89db20c658">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_SLOW_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="c841c49b-85a8-44d4-a63c-c220391004d6">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_NO_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="bce36b39-2049-4063-a575-b1ed0d97b1aa">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_FAST_NO_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="586b95a7-f417-4e21-a916-ae0e49ca21d2">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_NOCACHE_NO_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="1517f001-fde6-4b51-9948-4258a6d7c71c">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_SLOW_NO_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>NO_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="c91b02f0-ae41-4cd1-a773-dc53daa00cbc">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="ff3f0007-19c8-47ed-bc4c-11844eaa05b2">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_FAST_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="c2e9ad03-82ae-433f-9919-efc0b1404788">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_NOCACHE_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="69bcc3c5-8d5b-48ee-87e1-2d94f1bac5ab">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_SLOW_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="0dfd7dc2-9015-4a04-ae92-3980d5ed0489">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_POWER_ON_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="e9646a72-686b-4533-9cb7-da640084d910">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_FAST_POWER_ON_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="2df23567-275d-46d0-9e63-5024cbf70dd9">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_NOCACHE_POWER_ON_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="761f1b34-280e-4b08-bc51-77f25a2ca1da">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_SLOW_POWER_ON_INIT</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_INIT</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="a9a3a2ca-57c0-4d69-a4d8-7b4faf2c7525">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_POWER_ON_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="48d3cc67-c484-4217-9099-6509d6e90477">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_FAST_POWER_ON_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR-FAST</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="e682f06d-04ae-4e25-8bf2-26b6fc1c49cf">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_NOCACHE_POWER_ON_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+                <SW-ADDR-METHOD UUID="7291166a-2a01-48d6-884d-42e9cf7a13d4">
+                  <SHORT-NAME>SystemApplication_OsCore1_VAR_SLOW_POWER_ON_CLEARED</SHORT-NAME>
+                  <SECTION-INITIALIZATION-POLICY>POWER_ON_CLEARED</SECTION-INITIALIZATION-POLICY>
+                  <SECTION-TYPE>VAR</SECTION-TYPE>
+                </SW-ADDR-METHOD>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

@@ -1,0 +1,265 @@
+{
+  "definition": "/MICROSAR/CanIf",
+  "files": [
+    "config/CanIf.arxml",
+    "config/CanIf_Pre.arxml",
+    "config/CanIf_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/CanIf/Implementation",
+  "implementation_path": "/MICROSAR/CanIf_Impl",
+  "module": "CanIf",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/CanIf_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "CANIF_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "CANIF_APPL_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "CANIF_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_PBCFG"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "CANIF_CONST_8BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_8"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "CANIF_CONST_16BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_16"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "CANIF_CONST_32BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_32"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "CANIF_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_UNSPECIFIED"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "CANIF_CONST_FAST_8BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_FAST_8"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "CANIF_CONST_FAST_16BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_FAST_16"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "CANIF_CONST_FAST_32BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_FAST_32"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "CANIF_CONST_FAST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_FAST_UNSPECIFIED"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "CANIF_VAR_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_PBCFG"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "CANIF_VAR_NOINIT_8BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT_8"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "CANIF_VAR_NOINIT_16BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT_16"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "CANIF_VAR_NOINIT_32BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT_32"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "CANIF_VAR_NOINIT_64BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT_UNSPECIFIED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "CANIF_VAR_NOINIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT_UNSPECIFIED"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "CANIF_VAR_INIT_8BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT_8"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "CANIF_VAR_INIT_16BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT_16"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "CANIF_VAR_INIT_32BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT_32"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "CANIF_VAR_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT_UNSPECIFIED"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "CANIF_VAR_ZERO_INIT_8BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_8"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "CANIF_VAR_ZERO_INIT_16BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_16"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "CANIF_VAR_ZERO_INIT_32BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_32"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "CANIF_VAR_ZERO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_UNSPECIFIED"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "CANIF_VAR_FAST_NOINIT_8BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_FAST_NO_INIT_8"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "CANIF_VAR_FAST_NOINIT_16BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_FAST_NO_INIT_16"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "CANIF_VAR_FAST_NOINIT_32BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_FAST_NO_INIT_32"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "CANIF_VAR_FAST_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_FAST_NO_INIT_UNSPECIFIED"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "CANIF_VAR_FAST_INIT_8BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_FAST_INIT_8"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "CANIF_VAR_FAST_INIT_16BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_FAST_INIT_16"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "CANIF_VAR_FAST_INIT_32BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_FAST_INIT_32"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "CANIF_VAR_FAST_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_FAST_INIT_UNSPECIFIED"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "CANIF_VAR_FAST_ZERO_INIT_8BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_FAST_CLEARED_8"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "CANIF_VAR_FAST_ZERO_INIT_16BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_FAST_CLEARED_16"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "CANIF_VAR_FAST_ZERO_INIT_32BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_FAST_CLEARED_32"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "CANIF_VAR_FAST_ZERO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_FAST_CLEARED_UNSPECIFIED"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/CanIf_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/CanIf_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "CanIf_Impl",
+      "sw_version": "12.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/CanIf/BSWMD/CanIf_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/CanIf/BSWMD/CanIf_bswmd.arxml"
+    ],
+    "sw_version": "12.00.00"
+  },
+  "pre": [
+    "/MICROSAR/CanIf_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/CanIf_Rec"
+  ],
+  "schema": 1,
+  "version": "12.00.00"
+}

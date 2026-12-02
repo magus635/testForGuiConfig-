@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AUTOSAR xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://autosar.org/schema/r4.0">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>MICROSAR</SHORT-NAME>
+      <ELEMENTS>
+        <ECUC-MODULE-CONFIGURATION-VALUES UUID="d4f0c305-9e8e-4b1d-a795-9450e352662e">
+					<SHORT-NAME>Csm_Rec</SHORT-NAME>
+					<DESC>
+						<L-2 L="EN">Csm recommended configuration</L-2>
+					</DESC>
+					<DEFINITION-REF DEST="ECUC-MODULE-DEF">/MICROSAR/Csm</DEFINITION-REF>
+					<CONTAINERS/>
+				</ECUC-MODULE-CONFIGURATION-VALUES>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

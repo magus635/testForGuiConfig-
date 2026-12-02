@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/VTT/VTTWdg",
+  "files": [
+    "config/VTTWdg.arxml",
+    "config/VTTWdg_Pre.arxml",
+    "config/VTTWdg_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttWdg/Implementation",
+  "implementation_path": "/MICROSAR/VTT/VTTWdg_Impl",
+  "module": "VTTWdg",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/VTTWdg_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTWdg_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTWdg_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VTTWdg_Impl",
+      "sw_version": "3.04.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttWdg/BSWMD/VTTWdg_Bswmd.arxml"
+    ],
+    "sw_version": "3.04.00"
+  },
+  "pre": [
+    "/MICROSAR/VTT/VTTWdg_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/VTT/VTTWdg_Rec"
+  ],
+  "schema": 1,
+  "version": "3.04.00"
+}

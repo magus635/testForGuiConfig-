@@ -1,0 +1,67 @@
+{
+  "definition": "/MICROSAR/MemAcc",
+  "files": [
+    "config/MemAcc.arxml",
+    "config/MemAcc_Pre.arxml",
+    "config/MemAcc_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/MemAcc/Implementation",
+  "implementation_path": "/MICROSAR/MemAcc_Impl",
+  "module": "MemAcc",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/MemAcc_Impl",
+      "ar_release_version": "4.09.00",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "MEMACC_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "MEMACC_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "MEMACC_VAR_CLEARED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "MEMACC_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/MemAcc_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/MemAcc_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "MemAcc_Impl",
+      "sw_version": "2.01.01",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/MemAcc/BSWMD/MemAcc_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/MemAcc/BSWMD/MemAcc_bswmd.arxml"
+    ],
+    "sw_version": "2.01.01"
+  },
+  "pre": [
+    "/MICROSAR/MemAcc_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/MemAcc_Rec"
+  ],
+  "schema": 1,
+  "version": "2.01.01"
+}

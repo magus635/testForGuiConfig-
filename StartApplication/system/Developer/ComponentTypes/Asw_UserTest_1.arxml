@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--This file was saved with a tool from Vector Informatik GmbH-->
+<AUTOSAR xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd" xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="3E913156-AC10-415D-8FB8-475C4BC1F5FC">
+      <SHORT-NAME>ComponentTypes</SHORT-NAME>
+      <ELEMENTS>
+        <APPLICATION-SW-COMPONENT-TYPE UUID="2C931163-67D9-424B-889B-D5DCBDE3DB5D">
+          <SHORT-NAME>Asw_UserTest</SHORT-NAME>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR UUID="0989DAA9-B69E-449E-8748-ABE975763EBF">
+              <SHORT-NAME>Asw_UserTest_InternalBehavior</SHORT-NAME>
+              <EVENTS>
+                <TIMING-EVENT UUID="2599BBBC-F1AC-4A36-9331-F432CA298F80">
+                  <SHORT-NAME>TMT_UserTestRunnable_10ms</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/ComponentTypes/Asw_UserTest/Asw_UserTest_InternalBehavior/UserTestRunnable_10ms</START-ON-EVENT-REF>
+                  <PERIOD>0.01</PERIOD>
+                </TIMING-EVENT>
+                <TIMING-EVENT UUID="D7B827BE-68FF-4EB7-8DBE-010764A0B8D9">
+                  <SHORT-NAME>ScheduleTable_UserTestRunnable_100ms</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/ComponentTypes/Asw_UserTest/Asw_UserTest_InternalBehavior/UserTestRunnable_100ms</START-ON-EVENT-REF>
+                  <PERIOD>0.1</PERIOD>
+                </TIMING-EVENT>
+                <TIMING-EVENT UUID="637E1C2E-2400-4ADA-B38D-E82F1D0B2977">
+                  <SHORT-NAME>ScheduleTable_UserTestRunnable_1000ms</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/ComponentTypes/Asw_UserTest/Asw_UserTest_InternalBehavior/UserTestRunnable_1000ms</START-ON-EVENT-REF>
+                  <PERIOD>1</PERIOD>
+                </TIMING-EVENT>
+              </EVENTS>
+              <HANDLE-TERMINATION-AND-RESTART>NO-SUPPORT</HANDLE-TERMINATION-AND-RESTART>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY UUID="6B6DC1C9-5FF6-42B0-BF38-2E0DD16CCE1C">
+                  <SHORT-NAME>UserTestRunnable_10ms</SHORT-NAME>
+                </RUNNABLE-ENTITY>
+                <RUNNABLE-ENTITY UUID="E2C518E2-23E4-4F25-8729-D05F52E0BB7D">
+                  <SHORT-NAME>UserTestRunnable_100ms</SHORT-NAME>
+                </RUNNABLE-ENTITY>
+                <RUNNABLE-ENTITY UUID="97F83E3A-5753-4FB3-8AEB-C0E4A6B88C31">
+                  <SHORT-NAME>UserTestRunnable_1000ms</SHORT-NAME>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+              <SUPPORTS-MULTIPLE-INSTANTIATION>false</SUPPORTS-MULTIPLE-INSTANTIATION>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+        <SWC-IMPLEMENTATION UUID="414DE05B-2FEF-4D58-9499-5CB91FB17717">
+          <SHORT-NAME>Asw_UserTest_Implementation</SHORT-NAME>
+          <BEHAVIOR-REF DEST="SWC-INTERNAL-BEHAVIOR">/ComponentTypes/Asw_UserTest/Asw_UserTest_InternalBehavior</BEHAVIOR-REF>
+        </SWC-IMPLEMENTATION>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

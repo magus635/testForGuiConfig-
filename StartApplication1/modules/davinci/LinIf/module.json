@@ -1,0 +1,103 @@
+{
+  "definition": "/MICROSAR/LinIf",
+  "files": [
+    "config/LinIf.arxml",
+    "config/LinIf_Pre.arxml",
+    "config/LinIf_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/LinIf/Implementation",
+  "implementation_path": "/MICROSAR/LinIf_Impl",
+  "module": "LinIf",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/LinIf_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "LINIF_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "LINIF_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_PBCFG"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "LINIF_CONST_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "LINIF_CONST_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "LINIF_CONST_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "LINIF_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "LINIF_VAR_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_PBCFG"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "LINIF_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "LINIF_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "LINIF_VAR_CLEARED_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/LinIf_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/LinIf_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "LinIf_Impl",
+      "sw_version": "14.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/LinIf/BSWMD/LinIf_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/LinIf/BSWMD/LinIf_bswmd.arxml"
+    ],
+    "sw_version": "14.00.00"
+  },
+  "pre": [
+    "/MICROSAR/LinIf_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/LinIf_Rec"
+  ],
+  "schema": 1,
+  "version": "14.00.00"
+}

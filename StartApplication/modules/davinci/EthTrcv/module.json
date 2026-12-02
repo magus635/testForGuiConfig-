@@ -1,0 +1,42 @@
+{
+  "definition": "/MICROSAR/EthTrcv_Tja1100/EthTrcv",
+  "files": [
+    "config/EthTrcv.arxml",
+    "config/EthTrcv_Pre.arxml",
+    "config/EthTrcv_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/EthTrcv_30_Tja1100/Implementation",
+  "implementation_path": "/MICROSAR/EthTrcv_Tja1100/EthTrcv_Impl",
+  "module": "EthTrcv",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/EthTrcv_Tja1100/EthTrcv_Impl",
+      "ar_release_version": "4.01.01",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/EthTrcv_Tja1100/EthTrcv_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/EthTrcv_Tja1100/EthTrcv_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "EthTrcv_Impl",
+      "sw_version": "5.00.01",
+      "vendor_api_infix": "Tja1100",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/EthTrcv_30_Tja1100/BSWMD/EthTrcv_Tja1100_bswmd.arxml"
+    ],
+    "sw_version": "5.00.01"
+  },
+  "pre": [
+    "/MICROSAR/EthTrcv_Tja1100/EthTrcv_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/EthTrcv_Tja1100/EthTrcv_Rec"
+  ],
+  "schema": 1,
+  "version": "5.00.01"
+}

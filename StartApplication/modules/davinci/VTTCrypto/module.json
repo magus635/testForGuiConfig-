@@ -1,0 +1,42 @@
+{
+  "definition": "/MICROSAR/VTT/VTTCrypto",
+  "files": [
+    "config/VTTCrypto.arxml",
+    "config/VTTCrypto_Pre.arxml",
+    "config/VTTCrypto_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttCrypto_30_Vtt/Implementation",
+  "implementation_path": "/MICROSAR/VTT/VTTCrypto_Impl",
+  "module": "VTTCrypto",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/VTTCrypto_Impl",
+      "ar_release_version": "4.03.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTCrypto_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTCrypto_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VTTCrypto_Impl",
+      "sw_version": "1.00.01",
+      "vendor_api_infix": "Vtt",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttCrypto_30_Vtt/BSWMD/VTTCrypto_bswmd.arxml"
+    ],
+    "sw_version": "1.00.01"
+  },
+  "pre": [
+    "/MICROSAR/VTT/VTTCrypto_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/VTT/VTTCrypto_Rec"
+  ],
+  "schema": 1,
+  "version": "1.00.01"
+}

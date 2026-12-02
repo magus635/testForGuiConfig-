@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "module": "Mcu",
+  "layers": {
+    "C:/Mcu/McuGeneralConfiguration": "rec",
+    "P:/Mcu/McuGeneralConfiguration.McuClearColdResetStatusApi": "default",
+    "P:/Mcu/McuGeneralConfiguration.McuDevErrorDetect": "default",
+    "P:/Mcu/McuGeneralConfiguration.McuGetRamStateApi": "default",
+    "P:/Mcu/McuGeneralConfiguration.McuInitClock": "default",
+    "P:/Mcu/McuGeneralConfiguration.McuNoPll": "rec",
+    "P:/Mcu/McuGeneralConfiguration.McuPerformResetApi": "default",
+    "P:/Mcu/McuGeneralConfiguration.McuSafetyErrorDetect": "default",
+    "P:/Mcu/McuGeneralConfiguration.McuVersionInfoApi": "default"
+  },
+  "pre_keys": [],
+  "has_layers": true,
+  "snapshot_hash": "sha256:e37e167a2ca9c072007a46b24cc4b5c9f274f6b1156f55f8468556442397a7f1"
+}

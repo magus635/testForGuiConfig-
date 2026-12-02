@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/UdpNm",
+  "files": [
+    "config/UdpNm.arxml",
+    "config/UdpNm_Pre.arxml",
+    "config/UdpNm_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/UdpNm/Implementation",
+  "implementation_path": "/MICROSAR/UdpNm_Impl",
+  "module": "UdpNm",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/UdpNm_Impl",
+      "ar_release_version": "4.01.01",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/UdpNm_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/UdpNm_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "UdpNm_Impl",
+      "sw_version": "7.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/UdpNm/BSWMD/UdpNm_bswmd.arxml"
+    ],
+    "sw_version": "7.00.00"
+  },
+  "pre": [
+    "/MICROSAR/UdpNm_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/UdpNm_Rec"
+  ],
+  "schema": 1,
+  "version": "7.00.00"
+}

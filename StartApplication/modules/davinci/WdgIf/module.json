@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/WdgIf",
+  "files": [
+    "config/WdgIf.arxml",
+    "config/WdgIf_Pre.arxml",
+    "config/WdgIf_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/WdgIf/Implementation",
+  "implementation_path": "/MICROSAR/WdgIf_Impl",
+  "module": "WdgIf",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/WdgIf_Impl",
+      "ar_release_version": "4.02.02",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/WdgIf_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/WdgIf_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "WdgIf_Impl",
+      "sw_version": "5.05.01",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/WdgIf/BSWMD/WdgIf_bswmd.arxml"
+    ],
+    "sw_version": "5.05.01"
+  },
+  "pre": [
+    "/MICROSAR/WdgIf_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/WdgIf_Rec"
+  ],
+  "schema": 1,
+  "version": "5.05.01"
+}

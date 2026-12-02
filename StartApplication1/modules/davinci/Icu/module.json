@@ -1,0 +1,76 @@
+{
+  "definition": "/THA6_AS440_FuSa/Icu",
+  "files": [
+    "config/Icu.arxml",
+    "config/Icu_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/Implementation",
+  "implementation_path": "/THA6_AS440_FuSa/Icu_Impl",
+  "module": "Icu",
+  "origin": {
+    "implementation": {
+      "ar_path": "/THA6_AS440_FuSa/Icu_Impl",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "ICU_CODE_ASIL_D_GLOBAL",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ICU_CONST_ASIL_D_GLOBAL_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ICU_VAR_CLEARED_ASIL_D_CORE0_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ICU_VAR_CLEARED_ASIL_D_CORE1_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ICU_VAR_CLEARED_ASIL_D_CORE2_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ICU_VAR_CLEARED_ASIL_D_CORE3_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ICU_VAR_CLEARED_ASIL_D_GLOBAL_UNSPECIFIED_NO_CACHEABLE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        }
+      ],
+      "preconfigured_refs": [],
+      "recommended_refs": [
+        "/THA6_AS440/Icu_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Icu_Impl"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Copy_Icu_THA6206_LFBGA292.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Icu_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Icu_bswmd_rec.arxml"
+    ]
+  },
+  "pre": [],
+  "rec": [
+    "/THA6_AS440/Icu_Rec"
+  ],
+  "schema": 1
+}

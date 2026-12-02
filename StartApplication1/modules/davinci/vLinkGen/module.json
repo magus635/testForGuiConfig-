@@ -1,0 +1,51 @@
+{
+  "definition": "/MICROSAR/vLinkGen",
+  "files": [
+    "config/vLinkGen.arxml",
+    "config/vLinkGen_Pre.arxml",
+    "config/vLinkGen_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vBaseEnv/Implementation",
+  "implementation_path": "/MICROSAR/vLinkGen_Impl",
+  "module": "vLinkGen",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/vLinkGen_Impl",
+      "ar_release_version": "4.02.01",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/vLinkGen_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/vLinkGen_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "vLinkGen_Impl",
+      "sw_version": "2.13.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/MemMap/BSWMD/vLinkGen_MemMap_bswmd_rec.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vBaseEnv/BSWMD/vBaseEnv/Tongxin_THA6/vLinkGen_THA6_rec.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vBaseEnv/BSWMD/vLinkGen_BaseEnv_Compiler_KEEP_rec.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vBaseEnv/BSWMD/vLinkGen_BaseEnv_Variants_rec.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vBaseEnv/BSWMD/vLinkGen_BaseEnv_rec.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vLinkGen/BSWMD/vLinkGen_ContentTypes_pre.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vLinkGen/BSWMD/vLinkGen_ContentTypes_rec.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vLinkGen/BSWMD/vLinkGen_LLVMHIGHTEC_pre.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vLinkGen/BSWMD/vLinkGen_LLVMHIGHTEC_rec.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vLinkGen/BSWMD/vLinkGen_bswmd.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vLinkGen/BSWMD/vLinkGen_bswmd_pre.arxml"
+    ],
+    "sw_version": "2.13.00"
+  },
+  "pre": [
+    "/MICROSAR/vLinkGen_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/vLinkGen_Rec"
+  ],
+  "schema": 1,
+  "version": "2.13.00"
+}

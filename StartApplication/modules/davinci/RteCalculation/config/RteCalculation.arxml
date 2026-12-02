@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AUTOSAR xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://autosar.org/schema/r4.0">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>MICROSAR</SHORT-NAME>
+      <ELEMENTS>
+        <ECUC-MODULE-DEF UUID="f7d30f61-2d2c-4467-84c1-c4f4a3d25e66">
+					<SHORT-NAME>RteCalculation</SHORT-NAME>
+					<DESC>
+						<L-2 L="EN">Runtime Environment (RTE) calculation.
+Automatically updates the configuration of modules that are used by the RTE generator (COM, LDCOM, NVM, OS) during the calculation phase in DaVinci CFG. 
+If this module is part of the configuration: Allows disabling of the automatic calculation phase of the RTE in the generator selection.
+The RTE generator then only displays validation messages with solving actions for the update. It might be necessary to regenerate the updated modules afterwards.
+If this module is not part of the configuration: Automatic calculation is always done.
+It is recommended to always execute the calculation.
+However, when only local configuration changes are done, experts can deselect this module for faster generation.
+#RuntimeEnvironment
+#AUTOSAR</L-2>
+					</DESC>
+					<CATEGORY>VENDOR_SPECIFIC_MODULE_DEFINITION</CATEGORY>
+					<LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+					<UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+					<SUPPORTED-CONFIG-VARIANTS>
+						<SUPPORTED-CONFIG-VARIANT>VARIANT-PRE-COMPILE</SUPPORTED-CONFIG-VARIANT>
+					</SUPPORTED-CONFIG-VARIANTS>
+					<CONTAINERS/>
+				</ECUC-MODULE-DEF>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

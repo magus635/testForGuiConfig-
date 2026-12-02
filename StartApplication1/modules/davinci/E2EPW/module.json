@@ -1,0 +1,34 @@
+{
+  "definition": "/MICROSAR/E2EPW",
+  "files": [
+    "config/E2EPW.arxml"
+  ],
+  "implementation_path": "/MICROSAR/E2EPW_Impl",
+  "module": "E2EPW",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/E2EPW_Impl",
+      "ar_release_version": "4.0.3",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/E2EPW_pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/E2EPW_rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "E2EPW_Impl",
+      "sw_version": "1.0.0",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/E2EPW/BSWMD/E2EPW_bswmd.arxml"
+    ],
+    "sw_version": "1.0.0"
+  },
+  "pre": [],
+  "rec": [],
+  "schema": 1,
+  "version": "1.0.0"
+}

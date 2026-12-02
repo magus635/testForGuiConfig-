@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/VTT/VTTFls",
+  "files": [
+    "config/VTTFls.arxml",
+    "config/VTTFls_Pre.arxml",
+    "config/VTTFls_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttFls/Implementation",
+  "implementation_path": "/MICROSAR/VTT/VTTFls_Impl",
+  "module": "VTTFls",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/VTTFls_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTFls_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTFls_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VTTFls_Impl",
+      "sw_version": "3.06.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttFls/BSWMD/VTTFls_bswmd.arxml"
+    ],
+    "sw_version": "3.06.00"
+  },
+  "pre": [
+    "/MICROSAR/VTT/VTTFls_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/VTT/VTTFls_Rec"
+  ],
+  "schema": 1,
+  "version": "3.06.00"
+}

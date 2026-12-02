@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/Fls_30_vMemAccM/Fls",
+  "files": [
+    "config/Fls.arxml",
+    "config/Fls_Pre.arxml",
+    "config/Fls_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Fls_30_vMemAccM/Implementation",
+  "implementation_path": "/MICROSAR/Fls_30_vMemAccM/Fls_Impl",
+  "module": "Fls",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Fls_30_vMemAccM/Fls_Impl",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/Fls_30_vMemAccM/Fls_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Fls_30_vMemAccM/Fls_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Fls_Impl",
+      "sw_version": "6.00.00",
+      "vendor_api_infix": "vMemAccM",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Fls_30_vMemAccM/BSWMD/Fls_30_vMemAccM_bswmd.arxml"
+    ],
+    "sw_version": "6.00.00"
+  },
+  "pre": [
+    "/MICROSAR/Fls_30_vMemAccM/Fls_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Fls_30_vMemAccM/Fls_Rec"
+  ],
+  "schema": 1,
+  "version": "6.00.00"
+}

@@ -1,0 +1,61 @@
+{
+  "definition": "/MICROSAR/MemIf",
+  "files": [
+    "config/MemIf.arxml",
+    "config/MemIf_Pre.arxml",
+    "config/MemIf_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/MemIf/Implementation",
+  "implementation_path": "/MICROSAR/MemIf_Impl",
+  "module": "MemIf",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/MemIf_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "MEMIF_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "MEMIF_CONST_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "MEMIF_CONST_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/MemIf_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/MemIf_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "MemIf_Impl",
+      "sw_version": "4.00.01",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/MemIf/BSWMD/MemIf_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/MemIf/BSWMD/MemIf_bswmd.arxml"
+    ],
+    "sw_version": "4.00.01"
+  },
+  "pre": [
+    "/MICROSAR/MemIf_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/MemIf_Rec"
+  ],
+  "schema": 1,
+  "version": "4.00.01"
+}

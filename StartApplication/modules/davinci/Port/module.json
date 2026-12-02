@@ -1,0 +1,46 @@
+{
+  "definition": "/THA6_AS440_FuSa/Port",
+  "files": [
+    "config/Port.arxml",
+    "config/Port_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/Implementation",
+  "implementation_path": "/THA6_AS440_FuSa/Port_Impl",
+  "module": "Port",
+  "origin": {
+    "implementation": {
+      "ar_path": "/THA6_AS440_FuSa/Port_Impl",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "PORT_CODE_ASIL_D_GLOBAL",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "PORT_VAR_CLEARED_ASIL_D_GLOBAL_UNSPECIFIED_NO_CACHEABLE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        }
+      ],
+      "preconfigured_refs": [],
+      "recommended_refs": [
+        "/THA6_AS440/Port_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Port_Impl"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Copy_Port_THA6206_LFBGA292.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Port_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Port_bswmd_rec.arxml"
+    ]
+  },
+  "pre": [],
+  "rec": [
+    "/THA6_AS440/Port_Rec"
+  ],
+  "schema": 1
+}

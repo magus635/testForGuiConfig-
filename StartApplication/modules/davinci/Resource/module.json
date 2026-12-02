@@ -1,0 +1,17 @@
+{
+  "definition": "/THA6_AS440_FuSa/Resource",
+  "files": [
+    "config/Resource.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/Implementation",
+  "module": "Resource",
+  "origin": {
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/Copy_Resource_THA6206_LFBGA292.arxml"
+    ]
+  },
+  "pre": [],
+  "rec": [],
+  "schema": 1
+}

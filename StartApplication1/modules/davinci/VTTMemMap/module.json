@@ -1,0 +1,34 @@
+{
+  "definition": "/MICROSAR/VTT/VTTMemMap",
+  "files": [
+    "config/VTTMemMap.arxml"
+  ],
+  "implementation_path": "/MICROSAR/VTT/VTTMemMap_Impl",
+  "module": "VTTMemMap",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/VTTMemMap_Impl",
+      "ar_release_version": "4.05.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTMemMap_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTMemMap_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VTTMemMap_Impl",
+      "sw_version": "1.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttMemMap/BSWMD/VTTMemMap_bswmd.arxml"
+    ],
+    "sw_version": "1.00.00"
+  },
+  "pre": [],
+  "rec": [],
+  "schema": 1,
+  "version": "1.00.00"
+}

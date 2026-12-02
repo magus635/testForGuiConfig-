@@ -1,0 +1,253 @@
+{
+  "definition": "/MICROSAR/Xcp",
+  "files": [
+    "config/Xcp.arxml",
+    "config/Xcp_Pre.arxml",
+    "config/Xcp_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Xcp/Implementation",
+  "implementation_path": "/MICROSAR/Xcp_Impl",
+  "module": "Xcp",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Xcp_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "XCP_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "XCP_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_PBCFG"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "XCP_CONST_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_PBCFG"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "XCP_PBCFG_GLOBALROOT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/PBCFG_GLOBALROOT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "XCP_CONST_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "XCP_CONST_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "XCP_CONST_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "XCP_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "XCP_VAR_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_PBCFG"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "XCP_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "XCP_VAR_NO_INIT_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "XCP_VAR_NO_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "XCP_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "XCP_VAR_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "XCP_VAR_INIT_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "XCP_VAR_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "XCP_VAR_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "XCP_VAR_CLEARED_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "XCP_VAR_CLEARED_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "XCP_VAR_CLEARED_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "XCP_VAR_CLEARED_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "XCP_VAR_NOCACHE_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOCACHE_NO_INIT"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "XCP_VAR_NOCACHE_NO_INIT_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOCACHE_NO_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "XCP_VAR_NOCACHE_NO_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOCACHE_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "XCP_VAR_NOCACHE_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOCACHE_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "XCP_VAR_NOCACHE_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOCACHE_INIT"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "XCP_VAR_NOCACHE_INIT_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOCACHE_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "XCP_VAR_NOCACHE_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOCACHE_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "XCP_VAR_NOCACHE_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOCACHE_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "XCP_VAR_NOCACHE_CLEARED_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOCACHE_CLEARED"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "XCP_VAR_NOCACHE_CLEARED_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOCACHE_CLEARED"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "XCP_VAR_NOCACHE_CLEARED_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOCACHE_CLEARED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "XCP_VAR_NOCACHE_CLEARED_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NOCACHE_CLEARED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "XCP_VAR_SAVED_ZONE_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_SAVED_ZONE"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "XCP_VAR_INIT_UNSPECIFIED_SAFE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_SAVED_ZONE"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/Xcp_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Xcp_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Xcp_Impl",
+      "sw_version": "7.00.06",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Xcp/BSWMD/Xcp_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Xcp/BSWMD/Xcp_bswmd.arxml"
+    ],
+    "sw_version": "7.00.06"
+  },
+  "pre": [
+    "/MICROSAR/Xcp_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Xcp_Rec"
+  ],
+  "schema": 1,
+  "version": "7.00.06"
+}

@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AUTOSAR xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://autosar.org/schema/r4.0">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>MICROSAR</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>CanTrcv_Tja1145</SHORT-NAME>
+          <ELEMENTS>
+            <ECUC-MODULE-CONFIGURATION-VALUES UUID="3477d8d5-4d80-492a-bf3f-9b75eddf8237">
+							<SHORT-NAME>CanTrcv_Pre</SHORT-NAME>
+							<ADMIN-DATA>
+								<SDGS>
+									<SDG GID="DV:ClassConfiguration">
+										<SD>/MICROSAR/CanTrcv_Tja1145/CanTrcv_Pre_Class1/CanTrcvConfigSet/CanTrcvChannel</SD>
+									</SDG>
+								</SDGS>
+							</ADMIN-DATA>
+							<DEFINITION-REF DEST="ECUC-MODULE-DEF">/MICROSAR/CanTrcv_Tja1145/CanTrcv</DEFINITION-REF>
+							<CONTAINERS>
+								<ECUC-CONTAINER-VALUE UUID="bb352aba-e6d0-4813-b6fe-548cce5bbfc0">
+									<SHORT-NAME>CanTrcvConfigSet</SHORT-NAME>
+									<DEFINITION-REF DEST="ECUC-PARAM-CONF-CONTAINER-DEF">/MICROSAR/CanTrcv_Tja1145/CanTrcv/CanTrcvConfigSet</DEFINITION-REF>
+								</ECUC-CONTAINER-VALUE>
+								<ECUC-CONTAINER-VALUE UUID="374d9309-2e34-432b-bd6b-be3d1a2ea373">
+									<SHORT-NAME>CanTrcvGeneral</SHORT-NAME>
+									<DEFINITION-REF DEST="ECUC-PARAM-CONF-CONTAINER-DEF">/MICROSAR/CanTrcv_Tja1145/CanTrcv/CanTrcvGeneral</DEFINITION-REF>
+									<PARAMETER-VALUES>
+										<ECUC-NUMERICAL-PARAM-VALUE>
+											<DEFINITION-REF DEST="ECUC-INTEGER-PARAM-DEF">/MICROSAR/CanTrcv_Tja1145/CanTrcv/CanTrcvGeneral/CanTrcvWaitTime</DEFINITION-REF>
+											<VALUE>220</VALUE>
+										</ECUC-NUMERICAL-PARAM-VALUE>
+									</PARAMETER-VALUES>
+								</ECUC-CONTAINER-VALUE>
+							</CONTAINERS>
+						</ECUC-MODULE-CONFIGURATION-VALUES>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

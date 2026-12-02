@@ -1,0 +1,164 @@
+{
+  "definition": "/MICROSAR/Dcm",
+  "files": [
+    "config/Dcm.arxml",
+    "config/Dcm_Pre.arxml",
+    "config/Dcm_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Dcm/Implementation",
+  "implementation_path": "/MICROSAR/Dcm_Impl",
+  "module": "Dcm",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Dcm_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "DCM_CALLOUT_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CALLOUT_CODE"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "DCM_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "DCM_APPL_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "DCM_CONST_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "DCM_CONST_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "DCM_CONST_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "DCM_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "DCM_CONST_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_PBCFG"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "DCM_VAR_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "DCM_VAR_INIT_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "DCM_VAR_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "DCM_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "DCM_VAR_NO_INIT_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "DCM_VAR_NO_INIT_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "DCM_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "DCM_VAR_PBCFG",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_PBCFG"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "DCM_CALIB_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "DCM_CALIB_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "32",
+          "options": [],
+          "short_name": "DCM_CALIB_32",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "DCM_CALIB_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/Dcm_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Dcm_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Dcm_Impl",
+      "sw_version": "22.04.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Dcm/BSWMD/Dcm_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Dcm/BSWMD/Dcm_bswmd.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/MSR_Vector_SLP4/BSWMD/Dcm_Preo.arxml"
+    ],
+    "sw_version": "22.04.00"
+  },
+  "pre": [
+    "/MICROSAR/Dcm_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Dcm_Rec"
+  ],
+  "schema": 1,
+  "version": "22.04.00"
+}

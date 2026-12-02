@@ -1,0 +1,16 @@
+{
+  "definition": "/MICROSAR/RteChecks",
+  "files": [
+    "config/RteChecks.arxml"
+  ],
+  "module": "RteChecks",
+  "origin": {
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Rte/BSWMD/Rte_bswmd.arxml"
+    ]
+  },
+  "pre": [],
+  "rec": [],
+  "schema": 1
+}

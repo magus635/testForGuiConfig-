@@ -1,0 +1,100 @@
+{
+  "definition": "/THA6_AS440_FuSa/I2c",
+  "files": [
+    "config/I2c.arxml",
+    "config/I2c_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/Implementation",
+  "implementation_path": "/THA6_AS440_FuSa/I2c_Impl",
+  "module": "I2c",
+  "origin": {
+    "implementation": {
+      "ar_path": "/THA6_AS440_FuSa/I2c_Impl",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "I2C_CODE_ASIL_D_GLOBAL",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "I2C_CONST_ASIL_D_CORE0_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "I2C_CONST_ASIL_D_CORE1_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "I2C_CONST_ASIL_D_CORE2_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "I2C_CONST_ASIL_D_CORE3_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "I2C_CONST_ASIL_D_GLOBAL_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "I2C_VAR_CLEARED_ASIL_D_CORE0_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "I2C_VAR_CLEARED_ASIL_D_CORE1_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "I2C_VAR_CLEARED_ASIL_D_CORE2_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "I2C_VAR_CLEARED_ASIL_D_CORE3_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "I2C_VAR_CLEARED_ASIL_D_GLOBAL_UNSPECIFIED_NO_CACHEABLE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED_ASIL_D"
+        }
+      ],
+      "preconfigured_refs": [],
+      "recommended_refs": [
+        "/THA6_AS440_FuSa/I2c_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "I2c_Impl"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/McalTha62x_CDD_I2c_THA6_AS440/BSWMD/Copy_I2c_THA6206_LFBGA292.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/McalTha62x_CDD_I2c_THA6_AS440/BSWMD/I2c_THA6_AS440_bswmd_rec.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Mcal_Tha62x/BSWMD/I2c_MemMap.arxml"
+    ]
+  },
+  "pre": [],
+  "rec": [
+    "/THA6_AS440_FuSa/I2c_Rec"
+  ],
+  "schema": 1
+}

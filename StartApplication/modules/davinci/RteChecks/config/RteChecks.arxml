@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AUTOSAR xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://autosar.org/schema/r4.0">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>MICROSAR</SHORT-NAME>
+      <ELEMENTS>
+        <ECUC-MODULE-DEF UUID="2a300105-b6c5-4554-900f-a90ac1f80d85">
+					<SHORT-NAME>RteChecks</SHORT-NAME>
+					<DESC>
+						<L-2 L="EN">Runtime Environment (RTE) extended checks.
+Checks the model with additional model consistency checks from the DaVinci Developer Framework.
+If this module is part of the configuration: Allows disabling of the checks in the generator selection.
+Beware that this may lead to undescriptive error messages and not compilable code.
+If this module is not part of the configuration: Checks are always done.
+It is recommended to always execute the checks.
+However, when only local configuration changes are done, experts can deselect this module for faster generation.
+#RuntimeEnvironment
+#AUTOSAR</L-2>
+					</DESC>
+					<CATEGORY>VENDOR_SPECIFIC_MODULE_DEFINITION</CATEGORY>
+					<LOWER-MULTIPLICITY>0</LOWER-MULTIPLICITY>
+					<UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+					<SUPPORTED-CONFIG-VARIANTS>
+						<SUPPORTED-CONFIG-VARIANT>VARIANT-PRE-COMPILE</SUPPORTED-CONFIG-VARIANT>
+					</SUPPORTED-CONFIG-VARIANTS>
+					<CONTAINERS/>
+				</ECUC-MODULE-DEF>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

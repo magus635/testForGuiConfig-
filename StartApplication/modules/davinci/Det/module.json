@@ -1,0 +1,80 @@
+{
+  "definition": "/MICROSAR/Det",
+  "files": [
+    "config/Det.arxml",
+    "config/Det_Pre.arxml",
+    "config/Det_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Det/Implementation",
+  "implementation_path": "/MICROSAR/Det_Impl",
+  "module": "Det",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Det_Impl",
+      "ar_release_version": "4.05.00",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "DET_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "DET_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST_UNSPECIFIED"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "DET_VAR_NOINIT_8BIT",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT_8"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "DET_VAR_NOINIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT_UNSPECIFIED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "DET_VAR_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_INIT_UNSPECIFIED"
+        },
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "Det_SWC_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        }
+      ],
+      "preconfigured_refs": [
+        "/MICROSAR/Det_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Det_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Det_Impl",
+      "sw_version": "14.00.01",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Det/BSWMD/Det_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Det/BSWMD/Det_bswmd.arxml"
+    ],
+    "sw_version": "14.00.01"
+  },
+  "pre": [
+    "/MICROSAR/Det_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Det_Rec"
+  ],
+  "schema": 1,
+  "templates": "templates",
+  "version": "14.00.01"
+}

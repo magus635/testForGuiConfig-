@@ -1,0 +1,94 @@
+{
+  "definition": "/MICROSAR/Eth_30_Wrapper/Eth",
+  "files": [
+    "config/Eth.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Eth_30_Wrapper/Implementation",
+  "implementation_path": "/MICROSAR/Eth_30_Wrapper/Eth_Impl",
+  "module": "Eth",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Eth_30_Wrapper/Eth_Impl",
+      "ar_release_version": "4.03.01",
+      "memory_sections": [
+        {
+          "alignment": null,
+          "options": [],
+          "short_name": "ETH_30_WRAPPER_CODE",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CODE"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "ETH_30_WRAPPER_CONST_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "ETH_30_WRAPPER_CONST_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ETH_30_WRAPPER_CONST_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/CONST"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "ETH_30_WRAPPER_VAR_NO_INIT_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "ETH_30_WRAPPER_VAR_NO_INIT_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ETH_30_WRAPPER_VAR_NO_INIT_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_NO_INIT"
+        },
+        {
+          "alignment": "8",
+          "options": [],
+          "short_name": "ETH_30_WRAPPER_VAR_CLEARED_8",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "16",
+          "options": [],
+          "short_name": "ETH_30_WRAPPER_VAR_CLEARED_16",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        },
+        {
+          "alignment": "UNSPECIFIED",
+          "options": [],
+          "short_name": "ETH_30_WRAPPER_VAR_CLEARED_UNSPECIFIED",
+          "sw_addr_method_ref": "/MICROSAR_MemMap/SwAddrMethods/VAR_CLEARED"
+        }
+      ],
+      "preconfigured_refs": [],
+      "recommended_refs": [],
+      "required_artifacts": [],
+      "short_name": "Eth_Impl",
+      "sw_version": "4.00.01",
+      "vendor_api_infix": "Wrapper",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Eth_30_Wrapper/BSWMD/Eth_30_Wrapper_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Eth_30_Wrapper/BSWMD/Eth_30_Wrapper_bswmd.arxml"
+    ],
+    "sw_version": "4.00.01"
+  },
+  "pre": [],
+  "rec": [],
+  "schema": 1,
+  "version": "4.00.01"
+}

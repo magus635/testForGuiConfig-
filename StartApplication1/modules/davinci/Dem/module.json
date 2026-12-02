@@ -1,0 +1,43 @@
+{
+  "definition": "/MICROSAR/Dem",
+  "files": [
+    "config/Dem.arxml",
+    "config/Dem_Pre.arxml",
+    "config/Dem_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Dem/Implementation",
+  "implementation_path": "/MICROSAR/Dem_Impl",
+  "module": "Dem",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Dem_Impl",
+      "ar_release_version": "4.01.02",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/Dem_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Dem_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Dem_Impl",
+      "sw_version": "27.06.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Dem/BSWMD/Dem_MemMap.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Dem/BSWMD/Dem_Pre.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Dem/BSWMD/Dem_bswmd.arxml"
+    ],
+    "sw_version": "27.06.00"
+  },
+  "pre": [
+    "/MICROSAR/Dem_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Dem_Rec"
+  ],
+  "schema": 1,
+  "version": "27.06.00"
+}

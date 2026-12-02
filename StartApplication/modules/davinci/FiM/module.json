@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/FiM",
+  "files": [
+    "config/FiM.arxml",
+    "config/FiM_Pre.arxml",
+    "config/FiM_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/FiM/Implementation",
+  "implementation_path": "/MICROSAR/FiM_Impl",
+  "module": "FiM",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/FiM_Impl",
+      "ar_release_version": "4.03.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/FiM_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/FiM_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "FiM_Impl",
+      "sw_version": "11.01.01",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/FiM/BSWMD/FiM_bswmd.arxml"
+    ],
+    "sw_version": "11.01.01"
+  },
+  "pre": [
+    "/MICROSAR/FiM_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/FiM_Rec"
+  ],
+  "schema": 1,
+  "version": "11.01.01"
+}

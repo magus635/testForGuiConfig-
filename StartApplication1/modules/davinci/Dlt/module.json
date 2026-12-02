@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/Dlt",
+  "files": [
+    "config/Dlt.arxml",
+    "config/Dlt_Pre.arxml",
+    "config/Dlt_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Dlt/Implementation",
+  "implementation_path": "/MICROSAR/Dlt_Impl",
+  "module": "Dlt",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Dlt_Impl",
+      "ar_release_version": "4.08.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/Dlt_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Dlt_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Dlt_Impl",
+      "sw_version": "9.01.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Dlt/BSWMD/Dlt_bswmd.arxml"
+    ],
+    "sw_version": "9.01.00"
+  },
+  "pre": [
+    "/MICROSAR/Dlt_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Dlt_Rec"
+  ],
+  "schema": 1,
+  "version": "9.01.00"
+}

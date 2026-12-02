@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/VX1000",
+  "files": [
+    "config/VX1000.arxml",
+    "config/VX1000_Pre.arxml",
+    "config/VX1000_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VX1000/Implementation",
+  "implementation_path": "/MICROSAR/VX1000_Impl",
+  "module": "VX1000",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VX1000_Impl",
+      "ar_release_version": "4.09.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VX1000_Pre",
+        "/Templates/VX1000_Pre"
+      ],
+      "recommended_refs": [
+        "/Templates/WindowsTests/VX1000_Rec_Windows",
+        "/Templates/VX1000_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VX1000_Impl",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VX1000/BSWMD/VX1000_bswmd.arxml"
+    ]
+  },
+  "pre": [
+    "/Templates/VX1000_Pre"
+  ],
+  "rec": [
+    "/Templates/VX1000_Rec",
+    "/Templates/WindowsTests/VX1000_Rec_Windows"
+  ],
+  "schema": 1
+}

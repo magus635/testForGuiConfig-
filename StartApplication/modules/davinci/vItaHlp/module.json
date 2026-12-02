@@ -1,0 +1,30 @@
+{
+  "definition": "/MICROSAR/vItaHlp",
+  "files": [
+    "config/vItaHlp.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vItaHlp/Implementation",
+  "implementation_path": "/MICROSAR/vItaHlp_Impl",
+  "module": "vItaHlp",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/vItaHlp_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [],
+      "recommended_refs": [],
+      "required_artifacts": [],
+      "short_name": "vItaHlp_Impl",
+      "sw_version": "7.01.00"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vItaHlp/BSWMD/vItaHlp_bswmd.arxml"
+    ],
+    "sw_version": "7.01.00"
+  },
+  "pre": [],
+  "rec": [],
+  "schema": 1,
+  "version": "7.01.00"
+}

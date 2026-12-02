@@ -1,0 +1,39 @@
+{
+  "definition": "/MICROSAR/VTT/VTTOs",
+  "files": [
+    "config/VTTOs.arxml",
+    "config/VTTOs_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttOs/Implementation",
+  "implementation_path": "/MICROSAR/VTT/Os_Impl",
+  "module": "VTTOs",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/Os_Impl",
+      "ar_release_version": "4.02.01",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTOs_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTOs_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Os_Impl",
+      "sw_version": "2.63.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttOs/BSWMD/VTTOs_PlatformVttGen7_bswmd.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttOs/BSWMD/VTTOs_PlatformVttGen7_bswmd_rec.arxml"
+    ],
+    "sw_version": "2.63.00"
+  },
+  "pre": [],
+  "rec": [
+    "/MICROSAR/VTT/VTTOs_Rec"
+  ],
+  "schema": 1,
+  "version": "2.63.00"
+}

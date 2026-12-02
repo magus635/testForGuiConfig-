@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/Com",
+  "files": [
+    "config/Com.arxml",
+    "config/Com_Pre.arxml",
+    "config/Com_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Com/Implementation",
+  "implementation_path": "/MICROSAR/Com_Impl",
+  "module": "Com",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Com_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/Com_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Com_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Com_Impl",
+      "sw_version": "26.02.02",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Com/BSWMD/Com_bswmd.arxml"
+    ],
+    "sw_version": "26.02.02"
+  },
+  "pre": [
+    "/MICROSAR/Com_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Com_Rec"
+  ],
+  "schema": 1,
+  "version": "26.02.02"
+}

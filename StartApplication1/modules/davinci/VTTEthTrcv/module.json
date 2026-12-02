@@ -1,0 +1,36 @@
+{
+  "definition": "/MICROSAR/VTT/VTTEthTrcv",
+  "files": [
+    "config/VTTEthTrcv.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttEthTrcv_30_Vtt/Implementation",
+  "implementation_path": "/MICROSAR/VTT/VTTEthTrcv_Impl",
+  "module": "VTTEthTrcv",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/VTTEthTrcv_Impl",
+      "ar_release_version": "4.01.01",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTEthTrcv/VTTEthTrcv_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTEthTrcv/VTTEthTrcv_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VTTEthTrcv_Impl",
+      "sw_version": "9.00.01",
+      "vendor_api_infix": "Vtt",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttEthTrcv_30_Vtt/BSWMD/EthTrcv_30_Vtt_bswmd.arxml"
+    ],
+    "sw_version": "9.00.01"
+  },
+  "pre": [],
+  "rec": [],
+  "schema": 1,
+  "version": "9.00.01"
+}

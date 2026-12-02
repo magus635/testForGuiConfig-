@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/WdgM",
+  "files": [
+    "config/WdgM.arxml",
+    "config/WdgM_Pre.arxml",
+    "config/WdgM_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/WdgM/Implementation",
+  "implementation_path": "/MICROSAR/WdgM_Impl",
+  "module": "WdgM",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/WdgM_Impl",
+      "ar_release_version": "4.02.02",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/WdgM_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/WdgM_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "WdgM_Impl",
+      "sw_version": "6.01.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/WdgM/BSWMD/WdgM_bswmd.arxml"
+    ],
+    "sw_version": "6.01.00"
+  },
+  "pre": [
+    "/MICROSAR/WdgM_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/WdgM_Rec"
+  ],
+  "schema": 1,
+  "version": "6.01.00"
+}

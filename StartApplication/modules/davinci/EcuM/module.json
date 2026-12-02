@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/EcuM",
+  "files": [
+    "config/EcuM.arxml",
+    "config/EcuM_Pre.arxml",
+    "config/EcuM_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/EcuM/Implementation",
+  "implementation_path": "/MICROSAR/EcuM_Impl",
+  "module": "EcuM",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/EcuM_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/EcuM_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/EcuM_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "EcuM_Impl",
+      "sw_version": "15.00.03",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/EcuM/BSWMD/EcuM_bswmd.arxml"
+    ],
+    "sw_version": "15.00.03"
+  },
+  "pre": [
+    "/MICROSAR/EcuM_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/EcuM_Rec"
+  ],
+  "schema": 1,
+  "version": "15.00.03"
+}

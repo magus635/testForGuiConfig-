@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/PduR",
+  "files": [
+    "config/PduR.arxml",
+    "config/PduR_Pre.arxml",
+    "config/PduR_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/PduR/Implementation",
+  "implementation_path": "/MICROSAR/PduR_Impl",
+  "module": "PduR",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/PduR_Impl",
+      "ar_release_version": "4.01.02",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/PduR_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/PduR_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "PduR_Impl",
+      "sw_version": "23.02.04",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/PduR/BSWMD/PduR_bswmd.arxml"
+    ],
+    "sw_version": "23.02.04"
+  },
+  "pre": [
+    "/MICROSAR/PduR_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/PduR_Rec"
+  ],
+  "schema": 1,
+  "version": "23.02.04"
+}

@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/EcuC",
+  "files": [
+    "config/EcuC.arxml",
+    "config/EcuC_Pre.arxml",
+    "config/EcuC_Rec.arxml"
+  ],
+  "implementation_path": "/MICROSAR/EcuC_Impl",
+  "module": "EcuC",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/EcuC_Impl",
+      "ar_release_version": "4.09.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/EcuC_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/EcuC_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "EcuC_Impl",
+      "sw_version": "8.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/EcuC/BSWMD/EcuC_bswmd.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/EcuC/BSWMD/EcuC_preo_Arm32_LlvmHighTec.arxml"
+    ],
+    "sw_version": "8.00.00"
+  },
+  "pre": [
+    "/MICROSAR/EcuC_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/EcuC_Rec"
+  ],
+  "schema": 1,
+  "version": "8.00.00"
+}

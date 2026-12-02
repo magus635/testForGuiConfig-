@@ -1,0 +1,46 @@
+{
+  "definition": "/MICROSAR/Os",
+  "files": [
+    "config/Os.arxml",
+    "config/Os_Pre.arxml",
+    "config/Os_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Os/Implementation",
+  "implementation_path": "/MICROSAR/Os_Impl",
+  "module": "Os",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/Os_Impl",
+      "ar_release_version": "4.02.01",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/Os_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/Os_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "Os_Impl",
+      "sw_version": "2.98.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Os/BSWMD/Os/Generic_CortexR52_ASIMD/Os_Generic_CortexR52_ASIMD_bswmd_pre.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Os/BSWMD/Os/Generic_CortexR52_ASIMD/Os_Generic_CortexR52_ASIMD_bswmd_rec.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Os/BSWMD/Os/Generic_CortexR52_ASIMD/Os_Generic_CortexR52_ASIMD_bswmd_rec_SC3.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Os/BSWMD/Os_Arm_bswmd.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Os/BSWMD/Os_Arm_bswmd_pre.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/Os/BSWMD/Os_Arm_bswmd_rec.arxml"
+    ],
+    "sw_version": "2.98.00"
+  },
+  "pre": [
+    "/MICROSAR/Os_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/Os_Rec"
+  ],
+  "schema": 1,
+  "version": "2.98.00"
+}

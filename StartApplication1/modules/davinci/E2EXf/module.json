@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/E2EXf",
+  "files": [
+    "config/E2EXf.arxml",
+    "config/E2EXf_Pre.arxml",
+    "config/E2EXf_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/E2EXf/Implementation",
+  "implementation_path": "/MICROSAR/E2EXf_Impl",
+  "module": "E2EXf",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/E2EXf_Impl",
+      "ar_release_version": "4.03.01",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/E2EXf_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/E2EXf_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "E2EXf_Impl",
+      "sw_version": "4.38.02",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/E2EXf/BSWMD/E2EXf_bswmd.arxml"
+    ],
+    "sw_version": "4.38.02"
+  },
+  "pre": [
+    "/MICROSAR/E2EXf_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/E2EXf_Rec"
+  ],
+  "schema": 1,
+  "version": "4.38.02"
+}

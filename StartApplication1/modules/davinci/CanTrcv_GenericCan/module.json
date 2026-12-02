@@ -1,0 +1,42 @@
+{
+  "definition": "/MICROSAR/CanTrcv_GenericCan/CanTrcv",
+  "files": [
+    "config/CanTrcv.arxml",
+    "config/CanTrcv_Pre.arxml",
+    "config/CanTrcv_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/CanTrcv_30_Generic/Implementation",
+  "implementation_path": "/MICROSAR/CanTrcv_GenericCan/CanTrcv_Impl",
+  "module": "CanTrcv",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/CanTrcv_GenericCan/CanTrcv_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/CanTrcv_GenericCan/CanTrcv_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/CanTrcv_GenericCan/CanTrcv_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "CanTrcv_Impl",
+      "sw_version": "4.02.00",
+      "vendor_api_infix": "GenericCan",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/CanTrcv_30_Generic/BSWMD/CanTrcv_30_Generic_bswmd.arxml"
+    ],
+    "sw_version": "4.02.00"
+  },
+  "pre": [
+    "/MICROSAR/CanTrcv_GenericCan/CanTrcv_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/CanTrcv_GenericCan/CanTrcv_Rec"
+  ],
+  "schema": 1,
+  "version": "4.02.00"
+}

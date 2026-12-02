@@ -1,0 +1,39 @@
+{
+  "definition": "/MICROSAR/vBaseEnv",
+  "files": [
+    "config/vBaseEnv.arxml",
+    "config/vBaseEnv_Pre.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vBaseEnv/Implementation",
+  "implementation_path": "/MICROSAR/vBaseEnv_Impl",
+  "module": "vBaseEnv",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/vBaseEnv_Impl",
+      "ar_release_version": "4.03.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/vBaseEnv_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/vBaseEnv_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "vBaseEnv_Impl",
+      "sw_version": "2.09.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vBaseEnv/BSWMD/vBaseEnv/Tongxin_THA6/vBaseEnv_THA6_pre.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/DemoComponents/vBaseEnv/BSWMD/vBaseEnv_bswmd.arxml"
+    ],
+    "sw_version": "2.09.00"
+  },
+  "pre": [
+    "/MICROSAR/vBaseEnv_Pre"
+  ],
+  "rec": [],
+  "schema": 1,
+  "version": "2.09.00"
+}

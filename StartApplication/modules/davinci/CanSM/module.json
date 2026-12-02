@@ -1,0 +1,41 @@
+{
+  "definition": "/MICROSAR/CanSM",
+  "files": [
+    "config/CanSM.arxml",
+    "config/CanSM_Pre.arxml",
+    "config/CanSM_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/CanSM/Implementation",
+  "implementation_path": "/MICROSAR/CanSM_Impl",
+  "module": "CanSM",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/CanSM_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/CanSM_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/CanSM_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "CanSM_Impl",
+      "sw_version": "8.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/CanSM/BSWMD/CanSM_bswmd.arxml"
+    ],
+    "sw_version": "8.00.00"
+  },
+  "pre": [
+    "/MICROSAR/CanSM_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/CanSM_Rec"
+  ],
+  "schema": 1,
+  "version": "8.00.00"
+}

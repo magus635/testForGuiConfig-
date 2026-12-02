@@ -1,0 +1,37 @@
+{
+  "definition": "/MICROSAR/vSet",
+  "files": [
+    "config/vSet.arxml",
+    "config/vSet_Pre.arxml",
+    "config/vSet_Rec.arxml"
+  ],
+  "implementation_path": "/MICROSAR/vSet_Impl",
+  "module": "vSet",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/vSet_Impl",
+      "ar_release_version": "4.03.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/vSet_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/vSet_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "vSet_Impl",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/vSet/BSWMD/vSet_bswmd.arxml"
+    ]
+  },
+  "pre": [
+    "/MICROSAR/vSet_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/vSet_Rec"
+  ],
+  "schema": 1
+}

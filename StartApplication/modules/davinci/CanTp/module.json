@@ -1,0 +1,42 @@
+{
+  "definition": "/MICROSAR/CanTp",
+  "files": [
+    "config/CanTp.arxml",
+    "config/CanTp_Pre.arxml",
+    "config/CanTp_Rec.arxml"
+  ],
+  "implementation": "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/CanTp/Implementation",
+  "implementation_path": "/MICROSAR/CanTp_Impl",
+  "module": "CanTp",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/CanTp_Impl",
+      "ar_release_version": "4.00.03",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/CanTp_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/CanTp_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "CanTp_Impl",
+      "sw_version": "7.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/CanTp/BSWMD/CanTp_bswmd.arxml",
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/MSR_Vector_SLP4/BSWMD/CanTp_preo.arxml"
+    ],
+    "sw_version": "7.00.00"
+  },
+  "pre": [
+    "/MICROSAR/CanTp_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/CanTp_Rec"
+  ],
+  "schema": 1,
+  "version": "7.00.00"
+}

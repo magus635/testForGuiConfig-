@@ -1,0 +1,40 @@
+{
+  "definition": "/MICROSAR/VTT/VTTEcuC",
+  "files": [
+    "config/VTTEcuC.arxml",
+    "config/VTTEcuC_Pre.arxml",
+    "config/VTTEcuC_Rec.arxml"
+  ],
+  "implementation_path": "/MICROSAR/VTT/VTTEcuC_Impl",
+  "module": "VTTEcuC",
+  "origin": {
+    "implementation": {
+      "ar_path": "/MICROSAR/VTT/VTTEcuC_Impl",
+      "ar_release_version": "4.09.00",
+      "memory_sections": [],
+      "preconfigured_refs": [
+        "/MICROSAR/VTT/VTTEcuC_Pre"
+      ],
+      "recommended_refs": [
+        "/MICROSAR/VTT/VTTEcuC_Rec"
+      ],
+      "required_artifacts": [],
+      "short_name": "VTTEcuC_Impl",
+      "sw_version": "7.00.00",
+      "vendor_id": "30"
+    },
+    "source": "davinci",
+    "source_files": [
+      "/Users/qlwang/Desktop/未命名文件夹/mcuapp/Components/VttEcuC/BSWMD/VTTEcuC_bswmd.arxml"
+    ],
+    "sw_version": "7.00.00"
+  },
+  "pre": [
+    "/MICROSAR/VTT/VTTEcuC_Pre"
+  ],
+  "rec": [
+    "/MICROSAR/VTT/VTTEcuC_Rec"
+  ],
+  "schema": 1,
+  "version": "7.00.00"
+}
