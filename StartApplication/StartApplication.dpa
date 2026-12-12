@@ -4,7 +4,7 @@
   "project_type": "Vector DaVinci",
   "name": "StartApplication",
   "created": "2026-11-26T16:56:40.422796",
-  "last_modified": "2026-12-03T21:12:20.710357",
+  "last_modified": "2026-12-07T22:03:07.078664",
   "author": "",
   "description": "",
   "version": "1.0.0",
@@ -30,8 +30,72 @@
   "memmap_source_dirs": [],
   "memmap_header_dirs": [],
   "memmap_linker_file": null,
-  "rte_data_mappings": [],
-  "rte_service_connectors": [],
+  "rte_data_mappings": [
+    {
+      "component": "ASW_OutputCapabilityCalculation",
+      "port": "PP_ASW_OptCapabilityCal_PwrLimitIndicator",
+      "data_element": "PwrLimitIndicator",
+      "direction": "TX",
+      "com_signal": "Checksum_0x224_oMCU_Sts_0x224_oMotorDomain_d56521a3_Tx",
+      "system_signal_ref": "",
+      "action": "map"
+    },
+    {
+      "component": "ASW_OutputCapabilityCalculation",
+      "port": "PP_ASW_OptCapabilityCal_WarningIndicator",
+      "data_element": "WarningIndicator",
+      "direction": "TX",
+      "com_signal": "Checksum_0x224_oMCU_Sts_0x224_oMotorDomain_d56521a3_Tx",
+      "system_signal_ref": "",
+      "action": "map"
+    }
+  ],
+  "rte_service_connectors": [
+    {
+      "requester_component": "ASW_FaultAnalysis_C0",
+      "requester_port": "DemService",
+      "provider_component": "ASW_FaultAnalysis_C0",
+      "provider_port": "ComCbkTout_MinIndicatedTorqWhl_0x107_VCU",
+      "action": "map"
+    },
+    {
+      "requester_component": "BswM",
+      "requester_port": "Request_ESH_PostRunRequest_0",
+      "provider_component": "ASW_ComplexDrv",
+      "provider_port": "PP_ASW_E2ECheckStatus",
+      "action": "map"
+    },
+    {
+      "requester_component": "BswM",
+      "requester_port": "Request_ESH_PostRunRequest_1",
+      "provider_component": "ASW_ComplexDrv",
+      "provider_port": "PP_ASW_E2ECheckStatus",
+      "action": "map"
+    },
+    {
+      "requester_component": "BswM",
+      "requester_port": "Request_ESH_RunRequest_0",
+      "provider_component": "ASW_ComplexDrv",
+      "provider_port": "PP_ASW_E2ECheckStatus",
+      "action": "map"
+    },
+    {
+      "requester_component": "BswM",
+      "requester_port": "Request_ESH_RunRequest_1",
+      "provider_component": "ASW_ComplexDrv",
+      "provider_port": "PP_ASW_E2ECheckStatus",
+      "action": "map"
+    },
+    {
+      "requester_component": "ASW_IOC_C1",
+      "requester_port": "SysFsmState_C1",
+      "provider_component": "ASW_ComplexDrv",
+      "provider_port": "PP_ASW_E2ECheckStatus",
+      "action": "map"
+    }
+  ],
+  "rte_instance_params": [],
+  "rte_pb_variants": [],
   "directories": {
     "config": "config",
     "base": "config/base",

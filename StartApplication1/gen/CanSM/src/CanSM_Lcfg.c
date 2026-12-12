@@ -1,39 +1,32 @@
 /**********************************************************************************************************************
+ *  COPYRIGHT
+ *  -------------------------------------------------------------------------------------------------------------------
+ *  \verbatim
+ *  This file is part of the AUTOSAR BSW Configurator generated output.
+ *  \endverbatim
+ *  -------------------------------------------------------------------------------------------------------------------
  *  FILE DESCRIPTION
  *  -------------------------------------------------------------------------------------------------------------------
  *              File: CanSM_Lcfg.c
  *            Module: CanSM
- *         Generator: AUTOSAR BSW Configurator (EB Template - aligned with GeneratorMsr .jar)
+ *         Generator: AUTOSAR BSW Configurator (EB Template)
  *********************************************************************************************************************/
 
-#define CANSM_LCFG_SOURCE
+#define CANSM_LCFG_C
 
-/**********************************************************************************************************************
- *  INCLUDES
- *********************************************************************************************************************/
+/* -----------------------------------------------------------------------------
+    &&&~ Includes
+ ----------------------------------------------------------------------------- */
+
 #include "CanSM_EcuM.h"
 
 /**********************************************************************************************************************
- *  GLOBAL DATA
- *********************************************************************************************************************/
-#define CANSM_START_SEC_VAR_CLEARED_8
+  CONFIGURATION CLASS: PRE_COMPILE
+  SECTION: GLOBAL DATA
+**********************************************************************************************************************/
+#define CANSM_START_SEC_VAR_NO_INIT_UNSPECIFIED
+#include "CanSM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
+VAR(CanSM_ChannelVarRecordType, CANSM_VAR_NO_INIT) CanSM_ChannelVarRecord[1];
+#define CANSM_STOP_SEC_VAR_NO_INIT_UNSPECIFIED
 #include "CanSM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
 
-#define CANSM_STOP_SEC_VAR_CLEARED_8
-#include "CanSM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
-
-#define CANSM_START_SEC_CONST_UNSPECIFIED
-#include "CanSM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
-
-#define CANSM_STOP_SEC_CONST_UNSPECIFIED
-#include "CanSM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
-
-#define CANSM_START_SEC_CODE
-#include "CanSM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
-
-#define CANSM_STOP_SEC_CODE
-#include "CanSM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
-
-/**********************************************************************************************************************
- *  END OF FILE: CanSM_Lcfg.c
- *********************************************************************************************************************/

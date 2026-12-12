@@ -6,6 +6,7 @@
 # define RTE_VAR_NOINIT
 # define RTE_VAR_ZERO_INIT
 # define RTE_VAR_INIT
+# define RTE_VAR_DEFAULT_RTE_PIM_GROUP
 # define RTE_CONST
 # define RTE_APPL_DATA
 # define RTE_APPL_VAR

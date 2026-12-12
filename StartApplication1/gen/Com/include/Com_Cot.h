@@ -3,24 +3,30 @@
  *  -------------------------------------------------------------------------------------------------------------------
  *              File: Com_Cot.h
  *            Module: Com
- *         Generator: AUTOSAR BSW Configurator (EB Template - audited via davinci-jar-to-eb-template)
+ *         Generator: AUTOSAR Configurator EB Template Engine
  *********************************************************************************************************************/
 
 #if !defined (COM_COT_H)
 # define COM_COT_H
 
 /**********************************************************************************************************************
- *  INCLUDES
- *********************************************************************************************************************/
-# include "Std_Types.h"
-# include "Com_Types.h"
+  INCLUDES
+**********************************************************************************************************************/
+#include "Com_Types.h"
 
 /**********************************************************************************************************************
- *  GLOBAL CONSTANT MACROS
- *********************************************************************************************************************/
+  GLOBAL FUNCTION PROTOTYPES
+**********************************************************************************************************************/
+#define COM_START_SEC_APPL_CODE
+#include "Com_MemMap.h"    /* PRQA S 5087 1 */ /* MD_MSR_MemMap */
 
-#endif /* COM_COT_H */
+FUNC(boolean, COM_APPL_CODE) IPDU_E2EProtectCallout(PduIdType PduId, P2VAR(PduInfoType, AUTOMATIC, COM_APPL_DATA) PduInfoPtr);
+FUNC(boolean, COM_APPL_CODE) IPDU_E2ECheckCallout(PduIdType PduId, P2CONST(PduInfoType, AUTOMATIC, COM_APPL_DATA) PduInfoPtr);
 
+#define COM_STOP_SEC_APPL_CODE
+#include "Com_MemMap.h"    /* PRQA S 5087 1 */ /* MD_MSR_MemMap */
+
+#endif  /* COM_COT_H */
 /**********************************************************************************************************************
- *  END OF FILE: Com_Cot.h
- *********************************************************************************************************************/
+  END OF FILE: Com_Cot.h
+**********************************************************************************************************************/

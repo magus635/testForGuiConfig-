@@ -25,9 +25,7 @@ extern "C" {
 
 # include "Rte_ComM_Type.h"
 # include "Rte_DataHandleType.h"
-
-# ifndef RTE_CORE
-# endif
+# include "Rte_Hook.h"
 
 # ifndef RTE_CORE
 /* Rte_Read_<p>_<d> */

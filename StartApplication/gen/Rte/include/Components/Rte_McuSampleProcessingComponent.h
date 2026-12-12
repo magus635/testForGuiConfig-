@@ -25,44 +25,42 @@ extern "C" {
 
 # include "Rte_McuSampleProcessingComponent_Type.h"
 # include "Rte_DataHandleType.h"
+# include "Rte_Hook.h"
 
-# define RTE_START_SEC_VAR_INIT_UNSPECIFIED
-# include "Rte_MemMap.h"
+# ifndef RTE_CORE
+#  define RTE_START_SEC_VAR_SystemApplication_OsCore0_INIT_UNSPECIFIED
+#  include "Rte_MemMap.h"
 
-extern VAR(AswIoc_MotorStatusType, RTE_VAR_INIT) Rte_ASW_IOC_C0_PP_ASW_IOC_C0_MotorData_MotorData;
 extern VAR(uint8, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_CoilTemp_VerifiedCoilTemp;
-extern VAR(uint32, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_GeneralErrSets_GeneralErrSets;
 extern VAR(uint8, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_IgbtTemp_VerifiedIgbtTemp;
 extern VAR(uint8, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_MotorTemp_VerifiedMotorTemp;
-extern VAR(uint32, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_TempErrSets_TempErrSets;
-extern VAR(uint32, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_TorqueErrSets_TorqueErrSets;
 extern VAR(uint16, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_VerifySpeed_VerifiedSpeed;
 extern VAR(uint16, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_VerifyUdc_VerifiedUdc;
 
-# define RTE_STOP_SEC_VAR_INIT_UNSPECIFIED
-# include "Rte_MemMap.h"
+#  define RTE_STOP_SEC_VAR_SystemApplication_OsCore0_INIT_UNSPECIFIED
+#  include "Rte_MemMap.h"
+# endif /* !defined(RTE_CORE) */
 
 # ifndef RTE_CORE
 #  define Rte_InitValue_PP_ASW_SampleProcessing_CoilTemp_VerifiedCoilTemp (0U)
 #  define Rte_InitValue_PP_ASW_SampleProcessing_GeneralErrSets_GeneralErrSets (0U)
 #  define Rte_InitValue_PP_ASW_SampleProcessing_IgbtTemp_VerifiedIgbtTemp (0U)
 #  define Rte_InitValue_PP_ASW_SampleProcessing_MotorTemp_VerifiedMotorTemp (0U)
-#  define Rte_InitValue_PP_ASW_SampleProcessing_TempErrSets_TempErrSets (0U)
 #  define Rte_InitValue_PP_ASW_SampleProcessing_TorqueErrSets_TorqueErrSets (0U)
 #  define Rte_InitValue_PP_ASW_SampleProcessing_VerifySpeed_VerifiedSpeed (0U)
 #  define Rte_InitValue_PP_ASW_SampleProcessing_VerifyUdc_VerifiedUdc (0U)
-#  define Rte_InitValue_SigPP_Proto_MCU_AcCurrent_MEAS_Sig_VarDataProto_MCU_AcCurrent_MEAS (0U)
+#  define Rte_InitValue_SigPP_Proto_MCU_AcCurrent_MEAS_Sig_VarDataProto_MCU_AcCurrent_MEAS (2000U)
 #  define Rte_InitValue_SigPP_Proto_MCU_DcVoltage_MEAS_Sig_VarDataProto_MCU_DcVoltage_MEAS (0U)
-#  define Rte_InitValue_SigPP_Proto_MCU_RotorTemp_MEAS_Sig_VarDataProto_MCU_RotorTemp_MEAS (0U)
-#  define Rte_InitValue_SigPP_Proto_MCU_Spd_MEAS_Sig_VarDataProto_MCU_Spd_MEAS (0U)
-#  define Rte_InitValue_SigPP_Proto_MCU_StatorTemp_MEAS_Sig_VarDataProto_MCU_StatorTemp_MEAS (0U)
-#  define Rte_InitValue_SigPP_Proto_MCU_TempCurrCoolant_Sig_VarDataProto_MCU_TempCurrCoolant (0U)
-#  define Rte_InitValue_RP_ASW_IOC_C0_MotorData_MotorData (0U)
+#  define Rte_InitValue_SigPP_Proto_MCU_RotorTemp_MEAS_Sig_VarDataProto_MCU_RotorTemp_MEAS (40U)
+#  define Rte_InitValue_SigPP_Proto_MCU_Spd_MEAS_Sig_VarDataProto_MCU_Spd_MEAS (20000U)
+#  define Rte_InitValue_SigPP_Proto_MCU_StatorTemp_MEAS_Sig_VarDataProto_MCU_StatorTemp_MEAS (40U)
+#  define Rte_InitValue_SigPP_Proto_MCU_TempCurrCoolant_Sig_VarDataProto_MCU_TempCurrCoolant (40U)
 # endif
 
-# define RTE_START_SEC_CODE
+# define RTE_START_SEC_SYSTEMAPPLICATION_OSCORE0_CODE
 # include "Rte_MemMap.h"
 
+FUNC(Std_ReturnType, RTE_CODE) Rte_Read_McuSampleProcessingComponent_RP_ASW_IOC_C0_MotorData_MotorData(P2VAR(AswIoc_MotorStatusType, AUTOMATIC, RTE_MCUSAMPLEPROCESSINGCOMPONENT_APPL_VAR) data);
 FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuSampleProcessingComponent_SigPP_Proto_MCU_AcCurrent_MEAS_Sig_VarDataProto_MCU_AcCurrent_MEAS(Sig_ImpDataType_MCU_AcCurrent_MEAS data);
 FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuSampleProcessingComponent_SigPP_Proto_MCU_DcVoltage_MEAS_Sig_VarDataProto_MCU_DcVoltage_MEAS(Sig_ImpDataType_MCU_DcVoltage_MEAS data);
 FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuSampleProcessingComponent_SigPP_Proto_MCU_RotorTemp_MEAS_Sig_VarDataProto_MCU_RotorTemp_MEAS(Sig_ImpDataType_MCU_RotorTemp_MEAS data);
@@ -70,27 +68,26 @@ FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuSampleProcessingComponent_SigPP_Prot
 FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuSampleProcessingComponent_SigPP_Proto_MCU_StatorTemp_MEAS_Sig_VarDataProto_MCU_StatorTemp_MEAS(Sig_ImpDataType_MCU_StatorTemp_MEAS data);
 FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuSampleProcessingComponent_SigPP_Proto_MCU_TempCurrCoolant_Sig_VarDataProto_MCU_TempCurrCoolant(Sig_ImpDataType_MCU_TempCurrCoolant data);
 
-# define RTE_STOP_SEC_CODE
+# define RTE_STOP_SEC_SYSTEMAPPLICATION_OSCORE0_CODE
 # include "Rte_MemMap.h"
 
 # ifndef RTE_CORE
 /* Rte_Read_<p>_<d> */
 #  define Rte_Read_RP_ASW_IOC_C0_MotorData_MotorData Rte_Read_McuSampleProcessingComponent_RP_ASW_IOC_C0_MotorData_MotorData
-#  define Rte_Read_McuSampleProcessingComponent_RP_ASW_IOC_C0_MotorData_MotorData(data) (*(data) = Rte_ASW_IOC_C0_PP_ASW_IOC_C0_MotorData_MotorData, ((Std_ReturnType)RTE_E_OK))
 
 /* Rte_Write_<p>_<d> */
 #  define Rte_Write_PP_ASW_SampleProcessing_CoilTemp_VerifiedCoilTemp Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_CoilTemp_VerifiedCoilTemp
 #  define Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_CoilTemp_VerifiedCoilTemp(data) (Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_CoilTemp_VerifiedCoilTemp = (data), ((Std_ReturnType)RTE_E_OK))
 #  define Rte_Write_PP_ASW_SampleProcessing_GeneralErrSets_GeneralErrSets Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_GeneralErrSets_GeneralErrSets
-#  define Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_GeneralErrSets_GeneralErrSets(data) (Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_GeneralErrSets_GeneralErrSets = (data), ((Std_ReturnType)RTE_E_OK))
+#  define Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_GeneralErrSets_GeneralErrSets(data) ((void)(data), (Std_ReturnType)RTE_E_OK)
 #  define Rte_Write_PP_ASW_SampleProcessing_IgbtTemp_VerifiedIgbtTemp Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_IgbtTemp_VerifiedIgbtTemp
 #  define Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_IgbtTemp_VerifiedIgbtTemp(data) (Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_IgbtTemp_VerifiedIgbtTemp = (data), ((Std_ReturnType)RTE_E_OK))
 #  define Rte_Write_PP_ASW_SampleProcessing_MotorTemp_VerifiedMotorTemp Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_MotorTemp_VerifiedMotorTemp
 #  define Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_MotorTemp_VerifiedMotorTemp(data) (Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_MotorTemp_VerifiedMotorTemp = (data), ((Std_ReturnType)RTE_E_OK))
 #  define Rte_Write_PP_ASW_SampleProcessing_TempErrSets_TempErrSets Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_TempErrSets_TempErrSets
-#  define Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_TempErrSets_TempErrSets(data) (Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_TempErrSets_TempErrSets = (data), ((Std_ReturnType)RTE_E_OK))
+#  define Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_TempErrSets_TempErrSets(data) ((void)(data), (Std_ReturnType)RTE_E_OK)
 #  define Rte_Write_PP_ASW_SampleProcessing_TorqueErrSets_TorqueErrSets Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_TorqueErrSets_TorqueErrSets
-#  define Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_TorqueErrSets_TorqueErrSets(data) (Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_TorqueErrSets_TorqueErrSets = (data), ((Std_ReturnType)RTE_E_OK))
+#  define Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_TorqueErrSets_TorqueErrSets(data) ((void)(data), (Std_ReturnType)RTE_E_OK)
 #  define Rte_Write_PP_ASW_SampleProcessing_VerifySpeed_VerifiedSpeed Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_VerifySpeed_VerifiedSpeed
 #  define Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_VerifySpeed_VerifiedSpeed(data) (Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_VerifySpeed_VerifiedSpeed = (data), ((Std_ReturnType)RTE_E_OK))
 #  define Rte_Write_PP_ASW_SampleProcessing_VerifyUdc_VerifiedUdc Rte_Write_McuSampleProcessingComponent_PP_ASW_SampleProcessing_VerifyUdc_VerifiedUdc

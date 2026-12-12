@@ -25,9 +25,9 @@ FUNC(void, BSWM_CODE) BswM_MainFunction(void);
 # define BSWM_STOP_SEC_CODE
 # include "BswM_MemMap.h"
 
-# define SchM_Enter_BswM_BSWM_EXCLUSIVE_AREA_0() GetResource(OsResource)
+# define SchM_Enter_BswM_BSWM_EXCLUSIVE_AREA_0() SuspendAllInterrupts()
 
-# define SchM_Exit_BswM_BSWM_EXCLUSIVE_AREA_0() ReleaseResource(OsResource)
+# define SchM_Exit_BswM_BSWM_EXCLUSIVE_AREA_0() ResumeAllInterrupts()
 
 # ifdef __cplusplus
 } /* extern "C" */

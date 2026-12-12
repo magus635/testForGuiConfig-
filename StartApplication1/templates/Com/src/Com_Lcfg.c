@@ -1,33 +1,66 @@
-[!SELECT "as:modconf('Com')[1]"!][!//
+[!AUTOSPACING!][!//
+[!INCLUDE "../Com_Common.m"!][!//
+[!CODE!][!//
+[!NOCODE!][!//
+[!CALL "Com_InitModel", "scope" = "'full'"!][!//
+[!ENDNOCODE!][!//
 /**********************************************************************************************************************
  *  FILE DESCRIPTION
  *  -------------------------------------------------------------------------------------------------------------------
  *              File: Com_Lcfg.c
  *            Module: Com
- *         Generator: AUTOSAR BSW Configurator (EB Template - audited via davinci-jar-to-eb-template)
+ *         Generator: AUTOSAR Configurator EB Template Engine
  *********************************************************************************************************************/
 
-#define COM_LCFG_SOURCE
+#define V_IL_ASRCOMCFG5_LCFG_SOURCE
 
 /**********************************************************************************************************************
- *  INCLUDES
- *********************************************************************************************************************/
+  INCLUDES
+**********************************************************************************************************************/
 #include "Com.h"
 #include "Com_Timer.h"
 #include "Com_TxModeHdlr.h"
 #include "Com_MainFunctions.h"
+[!LOOP "text:split($g_UserCbkHeaders)"!][!//
+#include "[!"."!]"
+[!ENDLOOP!][!//
 #include "SchM_Com.h"
 
 /**********************************************************************************************************************
- *  GLOBAL DATA
- *********************************************************************************************************************/
-#define COM_START_SEC_VAR_CLEARED_UNSPECIFIED
-#include "Com_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
-
-#define COM_STOP_SEC_VAR_CLEARED_UNSPECIFIED
-#include "Com_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
+  GLOBAL DATA
+**********************************************************************************************************************/
+/**********************************************************************************************************************
+  CONFIGURATION CLASS: PRE_COMPILE
+  SECTION: GLOBAL DATA
+**********************************************************************************************************************/
+[!CALL "Com_EmitObjects", "isExtern" = "'false'", "kind" = "'CONST'"!][!//
+[!CALL "Com_EmitObjects", "isExtern" = "'false'", "kind" = "'RAM'"!][!//
 
 /**********************************************************************************************************************
- *  END OF FILE: Com_Lcfg.c
- *********************************************************************************************************************/
-[!ENDSELECT!][!//
+ *  CONFIGURATION POINTER
+ **********************************************************************************************************************/
+#if(COM_USE_INIT_POINTER == STD_ON)
+# define COM_START_SEC_VAR_CLEARED_UNSPECIFIED
+# include "Com_MemMap.h"
+P2CONST(Com_ConfigType, COM_VAR_CLEARED, COM_PBCFG) Com_ConfigDataPtr = NULL_PTR;       /* PRQA S 1504 */ /* MD_MSR_Rule8.7 */
+# define COM_STOP_SEC_VAR_CLEARED_UNSPECIFIED
+# include "Com_MemMap.h"
+#endif
+
+/**********************************************************************************************************************
+ *  DUMMY CACHE
+ **********************************************************************************************************************/
+#define COM_START_SEC_VAR_CLEARED_UNSPECIFIED
+/* PRQA S 5087 1 */ /* MD_MSR_MemMap */
+#include "Com_MemMap.h"
+
+ComCacheType dummyCache = {NULL_PTR, 0u, 0u, 0u, FALSE};
+
+#define COM_STOP_SEC_VAR_CLEARED_UNSPECIFIED
+/* PRQA S 5087 1 */ /* MD_MSR_MemMap */
+#include "Com_MemMap.h"
+
+/**********************************************************************************************************************
+  END OF FILE: Com_Lcfg.c
+**********************************************************************************************************************/
+[!ENDCODE!]

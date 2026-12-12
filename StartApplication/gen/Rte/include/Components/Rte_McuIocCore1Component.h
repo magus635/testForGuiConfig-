@@ -25,14 +25,7 @@ extern "C" {
 
 # include "Rte_McuIocCore1Component_Type.h"
 # include "Rte_DataHandleType.h"
-
-# define RTE_START_SEC_VAR_INIT_UNSPECIFIED
-# include "Rte_MemMap.h"
-
-extern VAR(uint8, RTE_VAR_INIT) Rte_ASW_ComplexDrv_PP_ASW_E2ECheckStatus_E2ECheckStatus;
-
-# define RTE_STOP_SEC_VAR_INIT_UNSPECIFIED
-# include "Rte_MemMap.h"
+# include "Rte_Hook.h"
 
 # ifndef RTE_CORE
 #  define Rte_InitValue_SysFsmState_C1_SysFsmStateCore1 (0U)
@@ -41,7 +34,7 @@ extern VAR(uint8, RTE_VAR_INIT) Rte_ASW_ComplexDrv_PP_ASW_E2ECheckStatus_E2EChec
 # ifndef RTE_CORE
 /* Rte_Read_<p>_<d> */
 #  define Rte_Read_SysFsmState_C1_SysFsmStateCore1 Rte_Read_McuIocCore1Component_SysFsmState_C1_SysFsmStateCore1
-#  define Rte_Read_McuIocCore1Component_SysFsmState_C1_SysFsmStateCore1(data) (*(data) = Rte_ASW_ComplexDrv_PP_ASW_E2ECheckStatus_E2ECheckStatus, ((Std_ReturnType)RTE_E_OK))
+#  define Rte_Read_McuIocCore1Component_SysFsmState_C1_SysFsmStateCore1(data) (*(data) = (0U), ((Std_ReturnType)RTE_E_UNCONNECTED))
 
 /* Rte_Write_<p>_<d> */
 

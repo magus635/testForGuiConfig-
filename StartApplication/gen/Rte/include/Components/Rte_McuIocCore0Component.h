@@ -25,34 +25,42 @@ extern "C" {
 
 # include "Rte_McuIocCore0Component_Type.h"
 # include "Rte_DataHandleType.h"
+# include "Rte_Hook.h"
 
-# define RTE_START_SEC_VAR_INIT_UNSPECIFIED
-# include "Rte_MemMap.h"
+# ifndef RTE_CORE
+#  define RTE_START_SEC_VAR_SystemApplication_OsCore0_INIT_UNSPECIFIED
+#  include "Rte_MemMap.h"
 
 extern VAR(uint8, RTE_VAR_INIT) Rte_ASW_FSM_C0_PP_SysFsmState_C0_VarData_SysFsmState_C0;
 extern VAR(uint32, RTE_VAR_INIT) Rte_ASW_IOC_C0_PP_ASW_IOC_C0_Core1ErrorCode_ErrorCode;
 extern VAR(uint8, RTE_VAR_INIT) Rte_ASW_IOC_C0_PP_ASW_IOC_C0_FsmStateCore1_SysStateC1;
 extern VAR(uint32, RTE_VAR_INIT) Rte_ASW_IOC_C0_PP_ASW_IOC_C0_Ioc0ErrorCode_ErrorCode;
-extern VAR(AswIoc_MotorStatusType, RTE_VAR_INIT) Rte_ASW_IOC_C0_PP_ASW_IOC_C0_MotorData_MotorData;
 extern VAR(uint16, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_AimSpeedOut_AimSpeedOut;
 extern VAR(uint16, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_TSpeedMaxOut_SpeedMaxOut;
 extern VAR(uint16, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_TTorqueOut_TorqueOut;
-extern VAR(AswOptCapability_OptCmdType, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd;
 
-# define RTE_STOP_SEC_VAR_INIT_UNSPECIFIED
-# include "Rte_MemMap.h"
+#  define RTE_STOP_SEC_VAR_SystemApplication_OsCore0_INIT_UNSPECIFIED
+#  include "Rte_MemMap.h"
+# endif /* !defined(RTE_CORE) */
 
 # ifndef RTE_CORE
 #  define Rte_InitValue_PP_ASW_IOC_C0_Core1ErrorCode_ErrorCode (0U)
 #  define Rte_InitValue_PP_ASW_IOC_C0_FsmStateCore1_SysStateC1 (0U)
 #  define Rte_InitValue_PP_ASW_IOC_C0_Ioc0ErrorCode_ErrorCode (0U)
-#  define Rte_InitValue_PP_ASW_IOC_C0_MotorData_MotorData (0U)
 #  define Rte_InitValue_RP_ASW_OptCapabilityCal_Occ_AimSpeedOut_AimSpeedOut (0U)
 #  define Rte_InitValue_RP_ASW_OptCapabilityCal_Occ_TSpeedMaxOut_SpeedMaxOut (0U)
 #  define Rte_InitValue_RP_ASW_OptCapabilityCal_Occ_TTorqueOut_TorqueOut (0U)
-#  define Rte_InitValue_RP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd (0U)
 #  define Rte_InitValue_RP_GetSysFsmState_C0_VarData_SysFsmState_C0 (0U)
 # endif
+
+# define RTE_START_SEC_SYSTEMAPPLICATION_OSCORE0_CODE
+# include "Rte_MemMap.h"
+
+FUNC(Std_ReturnType, RTE_CODE) Rte_Read_McuIocCore0Component_RP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd(P2VAR(AswOptCapability_OptCmdType, AUTOMATIC, RTE_MCUIOCCORE0COMPONENT_APPL_VAR) data);
+FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuIocCore0Component_PP_ASW_IOC_C0_MotorData_MotorData(P2CONST(AswIoc_MotorStatusType, AUTOMATIC, RTE_MCUIOCCORE0COMPONENT_APPL_DATA) data);
+
+# define RTE_STOP_SEC_SYSTEMAPPLICATION_OSCORE0_CODE
+# include "Rte_MemMap.h"
 
 # ifndef RTE_CORE
 /* Rte_Read_<p>_<d> */
@@ -63,7 +71,6 @@ extern VAR(AswOptCapability_OptCmdType, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCa
 #  define Rte_Read_RP_ASW_OptCapabilityCal_Occ_TTorqueOut_TorqueOut Rte_Read_McuIocCore0Component_RP_ASW_OptCapabilityCal_Occ_TTorqueOut_TorqueOut
 #  define Rte_Read_McuIocCore0Component_RP_ASW_OptCapabilityCal_Occ_TTorqueOut_TorqueOut(data) (*(data) = Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_TTorqueOut_TorqueOut, ((Std_ReturnType)RTE_E_OK))
 #  define Rte_Read_RP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd Rte_Read_McuIocCore0Component_RP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd
-#  define Rte_Read_McuIocCore0Component_RP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd(data) (*(data) = Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd, ((Std_ReturnType)RTE_E_OK))
 #  define Rte_Read_RP_GetSysFsmState_C0_VarData_SysFsmState_C0 Rte_Read_McuIocCore0Component_RP_GetSysFsmState_C0_VarData_SysFsmState_C0
 #  define Rte_Read_McuIocCore0Component_RP_GetSysFsmState_C0_VarData_SysFsmState_C0(data) (*(data) = Rte_ASW_FSM_C0_PP_SysFsmState_C0_VarData_SysFsmState_C0, ((Std_ReturnType)RTE_E_OK))
 
@@ -75,7 +82,6 @@ extern VAR(AswOptCapability_OptCmdType, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCa
 #  define Rte_Write_PP_ASW_IOC_C0_Ioc0ErrorCode_ErrorCode Rte_Write_McuIocCore0Component_PP_ASW_IOC_C0_Ioc0ErrorCode_ErrorCode
 #  define Rte_Write_McuIocCore0Component_PP_ASW_IOC_C0_Ioc0ErrorCode_ErrorCode(data) (Rte_ASW_IOC_C0_PP_ASW_IOC_C0_Ioc0ErrorCode_ErrorCode = (data), ((Std_ReturnType)RTE_E_OK))
 #  define Rte_Write_PP_ASW_IOC_C0_MotorData_MotorData Rte_Write_McuIocCore0Component_PP_ASW_IOC_C0_MotorData_MotorData
-#  define Rte_Write_McuIocCore0Component_PP_ASW_IOC_C0_MotorData_MotorData(data) (Rte_ASW_IOC_C0_PP_ASW_IOC_C0_MotorData_MotorData = (data), ((Std_ReturnType)RTE_E_OK))
 # endif /* !defined(RTE_CORE) */
 
 # define McuIocCore0Component_START_SEC_CODE

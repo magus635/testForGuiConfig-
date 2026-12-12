@@ -1,9 +1,10 @@
 /**********************************************************************************************************************
  *  FILE DESCRIPTION
  *  -------------------------------------------------------------------------------------------------------------------
- *             File:  Rte_Cfg.h
- *        Generator:  AUTOSAR BSW Configurator (Model-Driven RTE/SchM Phase 1)
- *      Description:  RTE configuration header file
+ *              File:  Rte_Cfg.h
+ *            Module:  Rte
+ *         Generator:  AUTOSAR BSW Configurator
+ *       Description:  RTE configuration header file
  *********************************************************************************************************************/
 
 /* double include prevention */

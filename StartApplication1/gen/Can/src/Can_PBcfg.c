@@ -54,8 +54,8 @@ static CONST(CanHwFilterType, CAN_CONST) Can_HwFilter_CfgSet[1U]=
         CAN_FILTER_ID_TYPE_STANDARD,  /* FilterType */
         (uint8)0U,                    /* StandardFilterIndex,invalid when extended frames */
         (uint8)0U,                    /* ExtendedFilterIndex,invalid when standard frames */
-        (uint32)0x0U,               /* CanHwFilterCode */
-        (uint32)0x7ffU,               /* CanHwFilterMask */
+        (uint32)0x100U,               /* CanHwFilterCode */
+        (uint32)0x100U,               /* CanHwFilterMask */
         (uint8)CAN_FILTERELECFG_STORE_RXBUFFER,
         (uint8)CAN_FILTERTYPE_CLASSIC,
         (uint8)CAN_RX_BUFFER0,

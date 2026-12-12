@@ -25,51 +25,204 @@
 #include "SchM_Det.h"
 #include "SchM_EcuM.h"
 #include "SchM_PduR.h"
-#include "Components/Rte_BswM.h"
-#include "Components/Rte_ComM.h"
-#include "Components/Rte_Dcm.h"
-#include "Components/Rte_Det.h"
-#include "Components/Rte_EcuM.h"
-#include "Components/Rte_McuComplexDrvComponent.h"
-#include "Components/Rte_McuFaultDetectionComponent.h"
-#include "Components/Rte_McuFsmComponent.h"
-#include "Components/Rte_McuIocCore0Component.h"
-#include "Components/Rte_McuIocCore1Component.h"
-#include "Components/Rte_McuOptCapabilityComponent.h"
-#include "Components/Rte_McuSafetyCheckComponent.h"
-#include "Components/Rte_McuSampleProcessingComponent.h"
-#include "Components/Rte_Os_OsCore0_swc.h"
-#include "Components/Rte_Os_OsCore1_swc.h"
+#include "Rte_BswM.h"
+#include "Rte_ComM.h"
+#include "Rte_Dcm.h"
+#include "Rte_Det.h"
+#include "Rte_EcuM.h"
+#include "Rte_McuComplexDrvComponent.h"
+#include "Rte_McuFaultDetectionComponent.h"
+#include "Rte_McuFsmComponent.h"
+#include "Rte_McuIocCore0Component.h"
+#include "Rte_McuIocCore1Component.h"
+#include "Rte_McuOptCapabilityComponent.h"
+#include "Rte_McuSafetyCheckComponent.h"
+#include "Rte_McuSampleProcessingComponent.h"
+#include "Rte_Os_OsCore0_swc.h"
+#include "Rte_Os_OsCore1_swc.h"
 
-#define RTE_START_SEC_VAR_INIT_UNSPECIFIED
+#if defined(osDisableGlobalKM) && !defined(RTE_DISABLE_ENHANCED_INTERRUPT_LOCK_API)
+# define Rte_DisableAllInterrupts() osDisableGlobalKM()
+#else
+# define Rte_DisableAllInterrupts() DisableAllInterrupts()
+#endif
+
+#if defined(osEnableGlobalKM) && !defined(RTE_DISABLE_ENHANCED_INTERRUPT_LOCK_API)
+# define Rte_EnableAllInterrupts() osEnableGlobalKM()
+#else
+# define Rte_EnableAllInterrupts() EnableAllInterrupts()
+#endif
+
+#if defined(osDisableLevelKM) && !defined(RTE_DISABLE_ENHANCED_INTERRUPT_LOCK_API)
+# define Rte_DisableOSInterrupts() osDisableLevelKM()
+#else
+# define Rte_DisableOSInterrupts() SuspendOSInterrupts()
+#endif
+
+#if defined(osEnableLevelKM) && !defined(RTE_DISABLE_ENHANCED_INTERRUPT_LOCK_API)
+# define Rte_EnableOSInterrupts() osEnableLevelKM()
+#else
+# define Rte_EnableOSInterrupts() ResumeOSInterrupts()
+#endif
+
+#define RTE_START_SEC_CODE
 #include "Rte_MemMap.h"
 
-VAR(BswM_ESH_RunRequest, RTE_VAR_INIT) Rte_ASW_ComplexDrv_PP_ASW_E2ECheckStatus_E2ECheckStatus = RELEASED;
-VAR(uint32, RTE_VAR_INIT) Rte_ASW_FSM_C0_PP_ASW_FSM_C0_FsmErrCode_FsmErr = 0U;
+FUNC(uint8, RTE_CODE) Rte_GetInternalModeIndex_BswM_ESH_Mode(BswM_ESH_Mode mode);
+
+#define RTE_STOP_SEC_CODE
+#include "Rte_MemMap.h"
+
+/**********************************************************************************************************************
+ * Timer handling
+ *********************************************************************************************************************/
+
+#if defined OS_US2TICKS_SystemTimer_core0
+# define RTE_USEC_SystemTimer_core0 OS_US2TICKS_SystemTimer_core0
+#else
+# define RTE_USEC_SystemTimer_core0(val) ((TickType)RTE_CONST_USEC_SystemTimer_core0_##val)
+#endif
+
+#if defined OS_MS2TICKS_SystemTimer_core0
+# define RTE_MSEC_SystemTimer_core0 OS_MS2TICKS_SystemTimer_core0
+#else
+# define RTE_MSEC_SystemTimer_core0(val) ((TickType)RTE_CONST_MSEC_SystemTimer_core0_##val)
+#endif
+
+#if defined OS_SEC2TICKS_SystemTimer_core0
+# define RTE_SEC_SystemTimer_core0 OS_SEC2TICKS_SystemTimer_core0
+#else
+# define RTE_SEC_SystemTimer_core0(val) ((TickType)RTE_CONST_SEC_SystemTimer_core0_##val)
+#endif
+
+#define RTE_CONST_MSEC_SystemTimer_core0_0U (0UL)
+#define RTE_CONST_MSEC_SystemTimer_core0_5U (5UL)
+#define RTE_CONST_MSEC_SystemTimer_core0_100U (100UL)
+
+#define RTE_CONST_SEC_SystemTimer_core0_0U (0UL)
+#define RTE_CONST_SEC_SystemTimer_core0_1U (1000UL)
+
+#define RTE_START_SEC_VAR_SystemApplication_OsCore0_INIT_UNSPECIFIED
+#include "Rte_MemMap.h"
+
+VAR(uint8, RTE_VAR_INIT) Rte_ASW_ComplexDrv_PP_ASW_E2ECheckStatus_E2ECheckStatus = 0U;
 VAR(uint8, RTE_VAR_INIT) Rte_ASW_FSM_C0_PP_SysFsmState_C0_VarData_SysFsmState_C0 = 0U;
 VAR(uint8, RTE_VAR_INIT) Rte_ASW_FaultAnalysis_C0_PP_ASW_FaultAnalysis_C0_HandleId_HandleId = 0U;
 VAR(uint8, RTE_VAR_INIT) Rte_ASW_FaultAnalysis_C0_PP_ASW_FaultAnalysis_C0_HighestFaultLevel_FaultLevel = 0U;
 VAR(uint32, RTE_VAR_INIT) Rte_ASW_IOC_C0_PP_ASW_IOC_C0_Core1ErrorCode_ErrorCode = 0U;
 VAR(uint8, RTE_VAR_INIT) Rte_ASW_IOC_C0_PP_ASW_IOC_C0_FsmStateCore1_SysStateC1 = 0U;
 VAR(uint32, RTE_VAR_INIT) Rte_ASW_IOC_C0_PP_ASW_IOC_C0_Ioc0ErrorCode_ErrorCode = 0U;
-VAR(AswIoc_MotorStatusType, RTE_VAR_INIT) Rte_ASW_IOC_C0_PP_ASW_IOC_C0_MotorData_MotorData = 0U;
-VAR(uint32, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_OccErrCode_OccErr = 0U;
+VAR(AswIoc_MotorStatusType, RTE_VAR_INIT) Rte_ASW_IOC_C0_PP_ASW_IOC_C0_MotorData_MotorData = { 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U };
 VAR(uint16, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_AimSpeedOut_AimSpeedOut = 0U;
 VAR(uint16, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_TSpeedMaxOut_SpeedMaxOut = 0U;
 VAR(uint16, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_TTorqueOut_TorqueOut = 0U;
-VAR(AswOptCapability_OptCmdType, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd = 0U;
-VAR(uint32, RTE_VAR_INIT) Rte_ASW_SafetyCheck_C0_PP_ASW_SafetyCheck_C0_SafetyFaultData_SafetyFaultData = 0U;
+VAR(AswOptCapability_OptCmdType, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd = { 0U, 0U, 0U };
 VAR(uint8, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_CoilTemp_VerifiedCoilTemp = 0U;
-VAR(uint32, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_GeneralErrSets_GeneralErrSets = 0U;
 VAR(uint8, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_IgbtTemp_VerifiedIgbtTemp = 0U;
 VAR(uint8, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_MotorTemp_VerifiedMotorTemp = 0U;
-VAR(uint32, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_TempErrSets_TempErrSets = 0U;
-VAR(uint32, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_TorqueErrSets_TorqueErrSets = 0U;
 VAR(uint16, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_VerifySpeed_VerifiedSpeed = 0U;
 VAR(uint16, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_VerifyUdc_VerifiedUdc = 0U;
 
-#define RTE_STOP_SEC_VAR_INIT_UNSPECIFIED
+#define RTE_STOP_SEC_VAR_SystemApplication_OsCore0_INIT_UNSPECIFIED
 #include "Rte_MemMap.h"
+
+#define RTE_START_SEC_VAR_SystemApplication_OsCore0_INIT_UNSPECIFIED
+#include "Rte_MemMap.h"
+
+VAR(BswM_ESH_Mode, RTE_VAR_INIT) Rte_ModeMachine_BswM_Switch_ESH_ModeSwitch_BswM_MDGP_ESH_Mode = RTE_MODE_BswM_ESH_Mode_STARTUP;
+
+#define RTE_STOP_SEC_VAR_SystemApplication_OsCore0_INIT_UNSPECIFIED
+#include "Rte_MemMap.h"
+
+#define RTE_START_SEC_SYSTEMAPPLICATION_OSCORE0_CODE
+#include "Rte_MemMap.h"
+
+FUNC(void, RTE_CODE) Rte_InitMemory_SystemApplication_OsCore0(void)
+{
+  Rte_ASW_ComplexDrv_PP_ASW_E2ECheckStatus_E2ECheckStatus = 0U;
+  Rte_ASW_FSM_C0_PP_SysFsmState_C0_VarData_SysFsmState_C0 = 0U;
+  Rte_ASW_FaultAnalysis_C0_PP_ASW_FaultAnalysis_C0_HandleId_HandleId = 0U;
+  Rte_ASW_FaultAnalysis_C0_PP_ASW_FaultAnalysis_C0_HighestFaultLevel_FaultLevel = 0U;
+  Rte_ASW_IOC_C0_PP_ASW_IOC_C0_Core1ErrorCode_ErrorCode = 0U;
+  Rte_ASW_IOC_C0_PP_ASW_IOC_C0_FsmStateCore1_SysStateC1 = 0U;
+  Rte_ASW_IOC_C0_PP_ASW_IOC_C0_Ioc0ErrorCode_ErrorCode = 0U;
+  Rte_ASW_IOC_C0_PP_ASW_IOC_C0_MotorData_MotorData = Rte_C_AswIoc_MotorStatusType_Default;
+  Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_AimSpeedOut_AimSpeedOut = 0U;
+  Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_TSpeedMaxOut_SpeedMaxOut = 0U;
+  Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_TTorqueOut_TorqueOut = 0U;
+  Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd = Rte_C_AswOptCapability_OptCmdType_Default;
+  Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_CoilTemp_VerifiedCoilTemp = 0U;
+  Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_IgbtTemp_VerifiedIgbtTemp = 0U;
+  Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_MotorTemp_VerifiedMotorTemp = 0U;
+  Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_VerifySpeed_VerifiedSpeed = 0U;
+  Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_VerifyUdc_VerifiedUdc = 0U;
+  Rte_ModeMachine_BswM_Switch_ESH_ModeSwitch_BswM_MDGP_ESH_Mode = RTE_MODE_BswM_ESH_Mode_STARTUP;
+}
+
+FUNC(Std_ReturnType, RTE_CODE) Rte_Read_BswM_Request_ESH_PostRunRequest_0_requestedMode(P2VAR(BswM_ESH_RunRequest, AUTOMATIC, RTE_BSWM_APPL_VAR) data)
+{
+  *(data) = 0U;
+  return RTE_E_UNCONNECTED;
+}
+
+FUNC(Std_ReturnType, RTE_CODE) Rte_Read_BswM_Request_ESH_PostRunRequest_1_requestedMode(P2VAR(BswM_ESH_RunRequest, AUTOMATIC, RTE_BSWM_APPL_VAR) data)
+{
+  *(data) = 0U;
+  return RTE_E_UNCONNECTED;
+}
+
+FUNC(Std_ReturnType, RTE_CODE) Rte_Read_BswM_Request_ESH_RunRequest_0_requestedMode(P2VAR(BswM_ESH_RunRequest, AUTOMATIC, RTE_BSWM_APPL_VAR) data)
+{
+  *(data) = 0U;
+  return RTE_E_UNCONNECTED;
+}
+
+FUNC(Std_ReturnType, RTE_CODE) Rte_Read_BswM_Request_ESH_RunRequest_1_requestedMode(P2VAR(BswM_ESH_RunRequest, AUTOMATIC, RTE_BSWM_APPL_VAR) data)
+{
+  *(data) = 0U;
+  return RTE_E_UNCONNECTED;
+}
+
+FUNC(BswM_ESH_Mode, RTE_CODE) Rte_Mode_BswM_Notification_ESH_ModeNotification_BswM_MDGP_ESH_Mode(void)
+{
+  BswM_ESH_Mode curMode;
+  curMode = Rte_ModeMachine_BswM_Switch_ESH_ModeSwitch_BswM_MDGP_ESH_Mode;
+  return curMode;
+}
+
+FUNC(Std_ReturnType, RTE_CODE) Rte_Switch_BswM_Switch_ESH_ModeSwitch_BswM_MDGP_ESH_Mode(BswM_ESH_Mode nextMode)
+{
+  Std_ReturnType ret = RTE_E_OK;
+  uint8 internalIndexNextMode = Rte_GetInternalModeIndex_BswM_ESH_Mode(nextMode);
+  uint8 internalIndexCurrentMode;
+  BswM_ESH_Mode currentMode;
+  SuspendOSInterrupts();
+  currentMode = Rte_ModeMachine_BswM_Switch_ESH_ModeSwitch_BswM_MDGP_ESH_Mode;
+  internalIndexCurrentMode = Rte_GetInternalModeIndex_BswM_ESH_Mode(currentMode);
+  if (internalIndexNextMode >= 5U)
+  {
+    ResumeOSInterrupts();
+    ret = RTE_E_LIMIT;
+  }
+  else if (internalIndexCurrentMode >= 5U)
+  {
+    ResumeOSInterrupts();
+    ret = RTE_E_LIMIT;
+  }
+  else
+  {
+    Rte_ModeMachine_BswM_Switch_ESH_ModeSwitch_BswM_MDGP_ESH_Mode = nextMode;
+    ResumeOSInterrupts();
+  }
+  return ret;
+}
+
+FUNC(Std_ReturnType, RTE_CODE) Rte_Switch_Dcm_DcmDiagnosticSessionControl_DcmDiagnosticSessionControl(Dcm_DiagnosticSessionControlType nextMode)
+{
+  Std_ReturnType ret = RTE_E_OK;
+  (void)nextMode;
+  return ret;
+}
 
 FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuFaultDetectionComponent_SigPP_Proto_MCU_DriveSystem_Err_Sig_VarDataProto_MCU_DriveSystem_Err(Sig_ImpDataType_MCU_DriveSystem_Err data)
 {
@@ -89,54 +242,6 @@ FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuFaultDetectionComponent_SigPP_Proto_
   return ret;
 }
 
-FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuFaultDetectionComponent_SigPP_Proto_MCU_FailCode1_Sig_VarDataProto_MCU_FailCode1(Sig_ImpDataType_MCU_FailCode1 data)
-{
-  Std_ReturnType ret = Com_SendSignal(ComConf_ComSignal_MCU_FailCode1_oMCU_Fault_0x698_oMotorDomain_c74c6c9e_Tx, (const void *)(&data));
-  return ret;
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuFaultDetectionComponent_SigPP_Proto_MCU_FailCode2_Sig_VarDataProto_MCU_FailCode2(Sig_ImpDataType_MCU_FailCode2 data)
-{
-  Std_ReturnType ret = Com_SendSignal(ComConf_ComSignal_MCU_FailCode2_oMCU_Fault_0x698_oMotorDomain_d46455ed_Tx, (const void *)(&data));
-  return ret;
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuFaultDetectionComponent_SigPP_Proto_MCU_FailCode3_Sig_VarDataProto_MCU_FailCode3(Sig_ImpDataType_MCU_FailCode3 data)
-{
-  Std_ReturnType ret = Com_SendSignal(ComConf_ComSignal_MCU_FailCode3_oMCU_Fault_0x698_oMotorDomain_da83bd3c_Tx, (const void *)(&data));
-  return ret;
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuFaultDetectionComponent_SigPP_Proto_MCU_FailCode4_Sig_VarDataProto_MCU_FailCode4(Sig_ImpDataType_MCU_FailCode4 data)
-{
-  Std_ReturnType ret = Com_SendSignal(ComConf_ComSignal_MCU_FailCode4_oMCU_Fault_0x698_oMotorDomain_f234270b_Tx, (const void *)(&data));
-  return ret;
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuFaultDetectionComponent_SigPP_Proto_MCU_FailCode5_Sig_VarDataProto_MCU_FailCode5(Sig_ImpDataType_MCU_FailCode5 data)
-{
-  Std_ReturnType ret = Com_SendSignal(ComConf_ComSignal_MCU_FailCode5_oMCU_Fault_0x698_oMotorDomain_fcd3cfda_Tx, (const void *)(&data));
-  return ret;
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuFaultDetectionComponent_SigPP_Proto_MCU_FailCode6_Sig_VarDataProto_MCU_FailCode6(Sig_ImpDataType_MCU_FailCode6 data)
-{
-  Std_ReturnType ret = Com_SendSignal(ComConf_ComSignal_MCU_FailCode6_oMCU_Fault_0x698_oMotorDomain_effbf6a9_Tx, (const void *)(&data));
-  return ret;
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuFaultDetectionComponent_SigPP_Proto_MCU_FailCode7_Sig_VarDataProto_MCU_FailCode7(Sig_ImpDataType_MCU_FailCode7 data)
-{
-  Std_ReturnType ret = Com_SendSignal(ComConf_ComSignal_MCU_FailCode7_oMCU_Fault_0x698_oMotorDomain_e11c1e78_Tx, (const void *)(&data));
-  return ret;
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuFaultDetectionComponent_SigPP_Proto_MCU_FailCode8_Sig_VarDataProto_MCU_FailCode8(Sig_ImpDataType_MCU_FailCode8 data)
-{
-  Std_ReturnType ret = Com_SendSignal(ComConf_ComSignal_MCU_FailCode8_oMCU_Fault_0x698_oMotorDomain_be94c2c7_Tx, (const void *)(&data));
-  return ret;
-}
-
 FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuFaultDetectionComponent_SigPP_Proto_MCU_OverTem_Sig_VarDataProto_MCU_OverTem(Sig_ImpDataType_MCU_OverTem data)
 {
   Std_ReturnType ret = Com_SendSignal(ComConf_ComSignal_MCU_OverTem_oMCU_Power_0x226_oMotorDomain_ffefffcd_Tx, (const void *)(&data));
@@ -147,61 +252,6 @@ FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuFaultDetectionComponent_SigPP_Proto_
 {
   Std_ReturnType ret = Com_SendSignal(ComConf_ComSignal_MCU_Overspeed_oMCU_Power_0x226_oMotorDomain_3db81f7e_Tx, (const void *)(&data));
   return ret;
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Call_McuFaultDetectionComponent_DemService_GetDTCOfEvent(Dem_DTCFormatType DTCFormat, P2VAR(uint32, AUTOMATIC, RTE_MCUFAULTDETECTIONCOMPONENT_APPL_VAR) DTCOfEvent)
-{
-  return ComCbkTout_MinIndicatedTorqWhl_0x107_VCU(DTCFormat, DTCOfEvent);
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Call_McuFaultDetectionComponent_DemService_GetEventExtendedDataRecordEx(uint8 RecordNumber, P2VAR(Dem_MaxDataValueType, AUTOMATIC, RTE_MCUFAULTDETECTIONCOMPONENT_APPL_VAR) DestBuffer, P2VAR(uint16, AUTOMATIC, RTE_MCUFAULTDETECTIONCOMPONENT_APPL_VAR) BufSize)
-{
-  return ComCbkTout_MinIndicatedTorqWhl_0x107_VCU(RecordNumber, DestBuffer, BufSize);
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Call_McuFaultDetectionComponent_DemService_GetEventFailed(P2VAR(boolean, AUTOMATIC, RTE_MCUFAULTDETECTIONCOMPONENT_APPL_VAR) EventFailed)
-{
-  return ComCbkTout_MinIndicatedTorqWhl_0x107_VCU(EventFailed);
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Call_McuFaultDetectionComponent_DemService_GetEventFreezeFrameDataEx(uint8 RecordNumber, uint16 DataId, P2VAR(Dem_MaxDataValueType, AUTOMATIC, RTE_MCUFAULTDETECTIONCOMPONENT_APPL_VAR) DestBuffer, P2VAR(uint16, AUTOMATIC, RTE_MCUFAULTDETECTIONCOMPONENT_APPL_VAR) BufSize)
-{
-  return ComCbkTout_MinIndicatedTorqWhl_0x107_VCU(RecordNumber, DataId, DestBuffer, BufSize);
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Call_McuFaultDetectionComponent_DemService_GetEventStatus(P2VAR(Dem_UdsStatusByteType, AUTOMATIC, RTE_MCUFAULTDETECTIONCOMPONENT_APPL_VAR) UDSStatusByte)
-{
-  return ComCbkTout_MinIndicatedTorqWhl_0x107_VCU(UDSStatusByte);
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Call_McuFaultDetectionComponent_DemService_GetEventTested(P2VAR(boolean, AUTOMATIC, RTE_MCUFAULTDETECTIONCOMPONENT_APPL_VAR) EventTested)
-{
-  return ComCbkTout_MinIndicatedTorqWhl_0x107_VCU(EventTested);
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Call_McuFaultDetectionComponent_DemService_GetEventUdsStatus(P2VAR(Dem_UdsStatusByteType, AUTOMATIC, RTE_MCUFAULTDETECTIONCOMPONENT_APPL_VAR) UDSStatusByte)
-{
-  return ComCbkTout_MinIndicatedTorqWhl_0x107_VCU(UDSStatusByte);
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Call_McuFaultDetectionComponent_DemService_GetFaultDetectionCounter(P2VAR(sint8, AUTOMATIC, RTE_MCUFAULTDETECTIONCOMPONENT_APPL_VAR) FaultDetectionCounter)
-{
-  return ComCbkTout_MinIndicatedTorqWhl_0x107_VCU(FaultDetectionCounter);
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Call_McuFaultDetectionComponent_DemService_ResetEventDebounceStatus(Dem_DebounceResetStatusType DebounceResetStatus)
-{
-  return ComCbkTout_MinIndicatedTorqWhl_0x107_VCU(DebounceResetStatus);
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Call_McuFaultDetectionComponent_DemService_ResetEventStatus(void)
-{
-  return ComCbkTout_MinIndicatedTorqWhl_0x107_VCU();
-}
-
-FUNC(Std_ReturnType, RTE_CODE) Rte_Call_McuFaultDetectionComponent_DemService_SetEventStatus(Dem_EventStatusType EventStatus)
-{
-  return ComCbkTout_MinIndicatedTorqWhl_0x107_VCU(EventStatus);
 }
 
 FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuFsmComponent_SigPP_Proto_MCU_CtrMode_STS_Sig_VarDataProto_MCU_CtrMode_STS(Sig_ImpDataType_MCU_CtrMode_STS data)
@@ -274,6 +324,32 @@ FUNC(Std_ReturnType, RTE_CODE) Rte_Read_McuFsmComponent_SigRP_Proto_VCU_Motor_Ct
   return ret;
 }
 
+FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuIocCore0Component_PP_ASW_IOC_C0_MotorData_MotorData(P2CONST(AswIoc_MotorStatusType, AUTOMATIC, RTE_MCUIOCCORE0COMPONENT_APPL_DATA) data)
+{
+  Std_ReturnType ret = RTE_E_OK;
+  Rte_DisableOSInterrupts();
+  Rte_ASW_IOC_C0_PP_ASW_IOC_C0_MotorData_MotorData = *(data);
+  Rte_EnableOSInterrupts();
+  return ret;
+}
+
+FUNC(Std_ReturnType, RTE_CODE) Rte_Read_McuIocCore0Component_RP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd(P2VAR(AswOptCapability_OptCmdType, AUTOMATIC, RTE_MCUIOCCORE0COMPONENT_APPL_VAR) data)
+{
+  Rte_DisableOSInterrupts();
+  *(data) = Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd;
+  Rte_EnableOSInterrupts();
+  return RTE_E_OK;
+}
+
+FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd(P2CONST(AswOptCapability_OptCmdType, AUTOMATIC, RTE_MCUOPTCAPABILITYCOMPONENT_APPL_DATA) data)
+{
+  Std_ReturnType ret = RTE_E_OK;
+  Rte_DisableOSInterrupts();
+  Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd = *(data);
+  Rte_EnableOSInterrupts();
+  return ret;
+}
+
 FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuOptCapabilityComponent_SigPP_Proto_MCU_PwrLimitIndicator_Sig_VarDataProto_MCU_PwrLimitIndicator(Sig_ImpDataType_MCU_PwrLimitIndicator data)
 {
   Std_ReturnType ret = Com_SendSignal(ComConf_ComSignal_MCU_PwrLimitIndicator_oMCU_Sts_0x224_oMotorDomain_88cbc08d_Tx, (const void *)(&data));
@@ -332,25 +408,19 @@ FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuSampleProcessingComponent_SigPP_Prot
   return ret;
 }
 
-/**********************************************************************************************************************
- * Task:     Default_Init_Task
- * Priority: 50
- * Type:     BASIC
- *********************************************************************************************************************/
-TASK(Default_Init_Task)
+FUNC(Std_ReturnType, RTE_CODE) Rte_Read_McuSampleProcessingComponent_RP_ASW_IOC_C0_MotorData_MotorData(P2VAR(AswIoc_MotorStatusType, AUTOMATIC, RTE_MCUSAMPLEPROCESSINGCOMPONENT_APPL_VAR) data)
 {
-  (void)TerminateTask();
+  Rte_DisableOSInterrupts();
+  *(data) = Rte_ASW_IOC_C0_PP_ASW_IOC_C0_MotorData_MotorData;
+  Rte_EnableOSInterrupts();
+  return RTE_E_OK;
 }
 
-/**********************************************************************************************************************
- * Task:     Default_Init_Task_Trusted
- * Priority: 49
- * Type:     BASIC
- *********************************************************************************************************************/
-TASK(Default_Init_Task_Trusted)
-{
-  (void)TerminateTask();
-}
+#define RTE_STOP_SEC_SYSTEMAPPLICATION_OSCORE0_CODE
+#include "Rte_MemMap.h"
+
+#define RTE_START_SEC_OSTASK_1000MS_CORE0_CODE
+#include "Rte_MemMap.h"
 
 /**********************************************************************************************************************
  * Task:     OsTask_1000ms_Core0
@@ -362,6 +432,11 @@ TASK(OsTask_1000ms_Core0)
   FlipLedChannel();
   (void)TerminateTask();
 }
+#define RTE_STOP_SEC_OSTASK_1000MS_CORE0_CODE
+#include "Rte_MemMap.h"
+
+#define RTE_START_SEC_OSTASK_100MS_CORE0_CODE
+#include "Rte_MemMap.h"
 
 /**********************************************************************************************************************
  * Task:     OsTask_100ms_Core0
@@ -371,11 +446,15 @@ TASK(OsTask_1000ms_Core0)
 TASK(OsTask_100ms_Core0)
 {
   RunnableUserTest();
-  GetElapsedValue();
   AswSafetyCheckMainFunction_Core0();
   AswSamp_TempandVoltVerifyMainFunction();
   (void)TerminateTask();
 }
+#define RTE_STOP_SEC_OSTASK_100MS_CORE0_CODE
+#include "Rte_MemMap.h"
+
+#define RTE_START_SEC_OSTASK_10MS_CORE0_CODE
+#include "Rte_MemMap.h"
 
 /**********************************************************************************************************************
  * Task:     OsTask_10ms_Core0
@@ -385,26 +464,29 @@ TASK(OsTask_100ms_Core0)
 TASK(OsTask_10ms_Core0)
 {
   BswM_MainFunction();
-  BswM_MainFunction();
-  EcuM_MainFunction();
   EcuM_MainFunction();
   ComM_MainFunction_0();
-  ComM_MainFunction_0();
-  Det_ReportError();
   CanSM_MainFunction();
   Com_MainFunctionRx_ComMainFunctionRx();
   Com_MainFunctionTx_ComMainFunctionTx();
   Dcm_MainFunction();
-  Dcm_MainFunction();
   CanTrcv_30_Tle9255_MainFunction();
-  AswFsmMainFunction();
-  AswOptCapabilityMainFunction();
-  AswIocMainfunction_Core0();
-  AswComplexDrvMainFunction();
-  AswFaultAnalysisMainFunction();
-  AswSamp_TorqueRelateVerifyMainFunction();
+  if (Rte_InitState == RTE_STATE_INIT)
+  {
+    AswFsmMainFunction();
+    AswOptCapabilityMainFunction();
+    AswIocMainfunction_Core0();
+    AswComplexDrvMainFunction();
+    AswFaultAnalysisMainFunction();
+    AswSamp_TorqueRelateVerifyMainFunction();
+  }
   (void)TerminateTask();
 }
+#define RTE_STOP_SEC_OSTASK_10MS_CORE0_CODE
+#include "Rte_MemMap.h"
+
+#define RTE_START_SEC_OSTASK_5MS_CORE0_CODE
+#include "Rte_MemMap.h"
 
 /**********************************************************************************************************************
  * Task:     OsTask_5ms_Core0
@@ -416,6 +498,11 @@ TASK(OsTask_5ms_Core0)
   CanTp_MainFunction();
   (void)TerminateTask();
 }
+#define RTE_STOP_SEC_OSTASK_5MS_CORE0_CODE
+#include "Rte_MemMap.h"
+
+#define RTE_START_SEC_OSTASK_APPLICATIONINIT_CORE0_CODE
+#include "Rte_MemMap.h"
 
 /**********************************************************************************************************************
  * Task:     OsTask_ApplicationInit_Core0
@@ -431,3 +518,5 @@ TASK(OsTask_ApplicationInit_Core0)
   AswComplexDrvInit();
   (void)TerminateTask();
 }
+#define RTE_STOP_SEC_OSTASK_APPLICATIONINIT_CORE0_CODE
+#include "Rte_MemMap.h"

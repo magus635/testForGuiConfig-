@@ -25,38 +25,40 @@ extern "C" {
 
 # include "Rte_BswM_Type.h"
 # include "Rte_DataHandleType.h"
-
-# define RTE_START_SEC_VAR_INIT_UNSPECIFIED
-# include "Rte_MemMap.h"
-
-extern VAR(BswM_ESH_RunRequest, RTE_VAR_INIT) Rte_ASW_ComplexDrv_PP_ASW_E2ECheckStatus_E2ECheckStatus;
-
-# define RTE_STOP_SEC_VAR_INIT_UNSPECIFIED
-# include "Rte_MemMap.h"
+# include "Rte_Hook.h"
 
 # ifndef RTE_CORE
-#  define Rte_InitValue_Request_ESH_PostRunRequest_0_requestedMode (RELEASED)
-#  define Rte_InitValue_Request_ESH_PostRunRequest_1_requestedMode (RELEASED)
-#  define Rte_InitValue_Request_ESH_RunRequest_0_requestedMode (RELEASED)
-#  define Rte_InitValue_Request_ESH_RunRequest_1_requestedMode (RELEASED)
+#  define Rte_InitValue_Request_ESH_PostRunRequest_0_requestedMode (0U)
+#  define Rte_InitValue_Request_ESH_PostRunRequest_1_requestedMode (0U)
+#  define Rte_InitValue_Request_ESH_RunRequest_0_requestedMode (0U)
+#  define Rte_InitValue_Request_ESH_RunRequest_1_requestedMode (0U)
 # endif
+
+# define RTE_START_SEC_SYSTEMAPPLICATION_OSCORE0_CODE
+# include "Rte_MemMap.h"
+
+FUNC(Std_ReturnType, RTE_CODE) Rte_Read_BswM_Request_ESH_PostRunRequest_0_requestedMode(P2VAR(BswM_ESH_RunRequest, AUTOMATIC, RTE_BSWM_APPL_VAR) data);
+FUNC(Std_ReturnType, RTE_CODE) Rte_Read_BswM_Request_ESH_PostRunRequest_1_requestedMode(P2VAR(BswM_ESH_RunRequest, AUTOMATIC, RTE_BSWM_APPL_VAR) data);
+FUNC(Std_ReturnType, RTE_CODE) Rte_Read_BswM_Request_ESH_RunRequest_0_requestedMode(P2VAR(BswM_ESH_RunRequest, AUTOMATIC, RTE_BSWM_APPL_VAR) data);
+FUNC(Std_ReturnType, RTE_CODE) Rte_Read_BswM_Request_ESH_RunRequest_1_requestedMode(P2VAR(BswM_ESH_RunRequest, AUTOMATIC, RTE_BSWM_APPL_VAR) data);
+FUNC(BswM_ESH_Mode, RTE_CODE) Rte_Mode_BswM_Notification_ESH_ModeNotification_BswM_MDGP_ESH_Mode(void);
+FUNC(Std_ReturnType, RTE_CODE) Rte_Switch_BswM_Switch_ESH_ModeSwitch_BswM_MDGP_ESH_Mode(BswM_ESH_Mode nextMode);
+
+# define RTE_STOP_SEC_SYSTEMAPPLICATION_OSCORE0_CODE
+# include "Rte_MemMap.h"
 
 # ifndef RTE_CORE
 /* Rte_Read_<p>_<d> */
 #  define Rte_Read_Request_ESH_PostRunRequest_0_requestedMode Rte_Read_BswM_Request_ESH_PostRunRequest_0_requestedMode
-#  define Rte_Read_BswM_Request_ESH_PostRunRequest_0_requestedMode(data) (*(data) = Rte_ASW_ComplexDrv_PP_ASW_E2ECheckStatus_E2ECheckStatus, ((Std_ReturnType)RTE_E_OK))
 #  define Rte_Read_Request_ESH_PostRunRequest_1_requestedMode Rte_Read_BswM_Request_ESH_PostRunRequest_1_requestedMode
-#  define Rte_Read_BswM_Request_ESH_PostRunRequest_1_requestedMode(data) (*(data) = Rte_ASW_ComplexDrv_PP_ASW_E2ECheckStatus_E2ECheckStatus, ((Std_ReturnType)RTE_E_OK))
 #  define Rte_Read_Request_ESH_RunRequest_0_requestedMode Rte_Read_BswM_Request_ESH_RunRequest_0_requestedMode
-#  define Rte_Read_BswM_Request_ESH_RunRequest_0_requestedMode(data) (*(data) = Rte_ASW_ComplexDrv_PP_ASW_E2ECheckStatus_E2ECheckStatus, ((Std_ReturnType)RTE_E_OK))
 #  define Rte_Read_Request_ESH_RunRequest_1_requestedMode Rte_Read_BswM_Request_ESH_RunRequest_1_requestedMode
-#  define Rte_Read_BswM_Request_ESH_RunRequest_1_requestedMode(data) (*(data) = Rte_ASW_ComplexDrv_PP_ASW_E2ECheckStatus_E2ECheckStatus, ((Std_ReturnType)RTE_E_OK))
 
 /* Rte_Write_<p>_<d> */
 
 /* Rte_Mode / Rte_Switch */
-#  define Rte_Mode_Notification_ESH_ModeNotification_ESH_Mode() (RTE_MODE_ESH_Mode_STARTUP)
-#  define Rte_Switch_Switch_ESH_ModeSwitch_ESH_Mode(mode) ((void)(mode), (Std_ReturnType)RTE_E_OK)
+#  define Rte_Mode_Notification_ESH_ModeNotification_BswM_MDGP_ESH_Mode Rte_Mode_BswM_Notification_ESH_ModeNotification_BswM_MDGP_ESH_Mode
+#  define Rte_Switch_Switch_ESH_ModeSwitch_BswM_MDGP_ESH_Mode Rte_Switch_BswM_Switch_ESH_ModeSwitch_BswM_MDGP_ESH_Mode
 # endif /* !defined(RTE_CORE) */
 
 # define BswM_START_SEC_CODE

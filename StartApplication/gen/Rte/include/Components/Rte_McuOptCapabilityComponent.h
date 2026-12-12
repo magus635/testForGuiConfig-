@@ -25,35 +25,34 @@ extern "C" {
 
 # include "Rte_McuOptCapabilityComponent_Type.h"
 # include "Rte_DataHandleType.h"
+# include "Rte_Hook.h"
 
-# define RTE_START_SEC_VAR_INIT_UNSPECIFIED
-# include "Rte_MemMap.h"
+# ifndef RTE_CORE
+#  define RTE_START_SEC_VAR_SystemApplication_OsCore0_INIT_UNSPECIFIED
+#  include "Rte_MemMap.h"
 
 extern VAR(uint8, RTE_VAR_INIT) Rte_ASW_FSM_C0_PP_SysFsmState_C0_VarData_SysFsmState_C0;
 extern VAR(uint8, RTE_VAR_INIT) Rte_ASW_FaultAnalysis_C0_PP_ASW_FaultAnalysis_C0_HighestFaultLevel_FaultLevel;
-extern VAR(uint32, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_OccErrCode_OccErr;
 extern VAR(uint16, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_AimSpeedOut_AimSpeedOut;
 extern VAR(uint16, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_TSpeedMaxOut_SpeedMaxOut;
 extern VAR(uint16, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_TTorqueOut_TorqueOut;
-extern VAR(AswOptCapability_OptCmdType, RTE_VAR_INIT) Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd;
 extern VAR(uint8, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_CoilTemp_VerifiedCoilTemp;
 extern VAR(uint8, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_IgbtTemp_VerifiedIgbtTemp;
 extern VAR(uint8, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_MotorTemp_VerifiedMotorTemp;
 extern VAR(uint16, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_VerifySpeed_VerifiedSpeed;
 extern VAR(uint16, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessing_VerifyUdc_VerifiedUdc;
 
-# define RTE_STOP_SEC_VAR_INIT_UNSPECIFIED
-# include "Rte_MemMap.h"
+#  define RTE_STOP_SEC_VAR_SystemApplication_OsCore0_INIT_UNSPECIFIED
+#  include "Rte_MemMap.h"
+# endif /* !defined(RTE_CORE) */
 
 # ifndef RTE_CORE
 #  define Rte_InitValue_PP_ASW_OptCapabilityCal_OccErrCode_OccErr (0U)
 #  define Rte_InitValue_PP_ASW_OptCapabilityCal_Occ_AimSpeedOut_AimSpeedOut (0U)
 #  define Rte_InitValue_PP_ASW_OptCapabilityCal_Occ_TSpeedMaxOut_SpeedMaxOut (0U)
 #  define Rte_InitValue_PP_ASW_OptCapabilityCal_Occ_TTorqueOut_TorqueOut (0U)
-#  define Rte_InitValue_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd (0U)
 #  define Rte_InitValue_PP_ASW_OptCapabilityCal_PwrLimitIndicator_PwrLimitIndicator (0U)
 #  define Rte_InitValue_PP_ASW_OptCapabilityCal_WarningIndicator_WarningIndicator (0U)
-#  define Rte_InitValue_SigPP_Proto_MCU_PwrLimitIndicator_Sig_VarDataProto_MCU_PwrLimitIndicator (0U)
 #  define Rte_InitValue_RP_ASW_FSM_C0_SysFsmState_VarData_SysFsmState_C0 (0U)
 #  define Rte_InitValue_RP_ASW_FaultAnalysis_C0_HighestFaultLevel_FaultLevel (0U)
 #  define Rte_InitValue_RP_ASW_SampleProcessing_CoilTemp_VerifiedCoilTemp (0U)
@@ -61,18 +60,20 @@ extern VAR(uint16, RTE_VAR_INIT) Rte_ASW_SampleProcessing_PP_ASW_SampleProcessin
 #  define Rte_InitValue_RP_ASW_SampleProcessing_MotorTemp_VerifiedMotorTemp (0U)
 #  define Rte_InitValue_RP_ASW_SampleProcessing_VerifySpeed_VerifiedSpeed (0U)
 #  define Rte_InitValue_RP_ASW_SampleProcessing_VerifyUdc_VerifiedUdc (0U)
+#  define Rte_InitValue_SigPP_Proto_MCU_PwrLimitIndicator_Sig_VarDataProto_MCU_PwrLimitIndicator (0U)
 #  define Rte_InitValue_SigRP_Proto_VCU_Motor_Spd_REQ_Sig_VarDataProto_VCU_Motor_Spd_REQ (0U)
 #  define Rte_InitValue_SigRP_Proto_VCU_Motor_Trq_REQ_Sig_VarDataProto_VCU_Motor_Trq_REQ (0U)
 # endif
 
-# define RTE_START_SEC_CODE
+# define RTE_START_SEC_SYSTEMAPPLICATION_OSCORE0_CODE
 # include "Rte_MemMap.h"
 
 FUNC(Std_ReturnType, RTE_CODE) Rte_Read_McuOptCapabilityComponent_SigRP_Proto_VCU_Motor_Spd_REQ_Sig_VarDataProto_VCU_Motor_Spd_REQ(P2VAR(Sig_ImpDataType_VCU_Motor_Spd_REQ, AUTOMATIC, RTE_MCUOPTCAPABILITYCOMPONENT_APPL_VAR) data);
 FUNC(Std_ReturnType, RTE_CODE) Rte_Read_McuOptCapabilityComponent_SigRP_Proto_VCU_Motor_Trq_REQ_Sig_VarDataProto_VCU_Motor_Trq_REQ(P2VAR(Sig_ImpDataType_VCU_Motor_Trq_REQ, AUTOMATIC, RTE_MCUOPTCAPABILITYCOMPONENT_APPL_VAR) data);
+FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd(P2CONST(AswOptCapability_OptCmdType, AUTOMATIC, RTE_MCUOPTCAPABILITYCOMPONENT_APPL_DATA) data);
 FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuOptCapabilityComponent_SigPP_Proto_MCU_PwrLimitIndicator_Sig_VarDataProto_MCU_PwrLimitIndicator(Sig_ImpDataType_MCU_PwrLimitIndicator data);
 
-# define RTE_STOP_SEC_CODE
+# define RTE_STOP_SEC_SYSTEMAPPLICATION_OSCORE0_CODE
 # include "Rte_MemMap.h"
 
 # ifndef RTE_CORE
@@ -96,7 +97,7 @@ FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuOptCapabilityComponent_SigPP_Proto_M
 
 /* Rte_Write_<p>_<d> */
 #  define Rte_Write_PP_ASW_OptCapabilityCal_OccErrCode_OccErr Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_OccErrCode_OccErr
-#  define Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_OccErrCode_OccErr(data) (Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_OccErrCode_OccErr = (data), ((Std_ReturnType)RTE_E_OK))
+#  define Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_OccErrCode_OccErr(data) ((void)(data), (Std_ReturnType)RTE_E_OK)
 #  define Rte_Write_PP_ASW_OptCapabilityCal_Occ_AimSpeedOut_AimSpeedOut Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_Occ_AimSpeedOut_AimSpeedOut
 #  define Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_Occ_AimSpeedOut_AimSpeedOut(data) (Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_AimSpeedOut_AimSpeedOut = (data), ((Std_ReturnType)RTE_E_OK))
 #  define Rte_Write_PP_ASW_OptCapabilityCal_Occ_TSpeedMaxOut_SpeedMaxOut Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_Occ_TSpeedMaxOut_SpeedMaxOut
@@ -104,7 +105,6 @@ FUNC(Std_ReturnType, RTE_CODE) Rte_Write_McuOptCapabilityComponent_SigPP_Proto_M
 #  define Rte_Write_PP_ASW_OptCapabilityCal_Occ_TTorqueOut_TorqueOut Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_Occ_TTorqueOut_TorqueOut
 #  define Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_Occ_TTorqueOut_TorqueOut(data) (Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_Occ_TTorqueOut_TorqueOut = (data), ((Std_ReturnType)RTE_E_OK))
 #  define Rte_Write_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd
-#  define Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd(data) (Rte_ASW_OutputCapabilityCalculation_PP_ASW_OptCapabilityCal_OptCmdInfo_McuOptCmd = (data), ((Std_ReturnType)RTE_E_OK))
 #  define Rte_Write_PP_ASW_OptCapabilityCal_PwrLimitIndicator_PwrLimitIndicator Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_PwrLimitIndicator_PwrLimitIndicator
 #  define Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_PwrLimitIndicator_PwrLimitIndicator(data) ((void)(data), (Std_ReturnType)RTE_E_OK)
 #  define Rte_Write_PP_ASW_OptCapabilityCal_WarningIndicator_WarningIndicator Rte_Write_McuOptCapabilityComponent_PP_ASW_OptCapabilityCal_WarningIndicator_WarningIndicator

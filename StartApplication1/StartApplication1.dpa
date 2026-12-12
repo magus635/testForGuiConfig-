@@ -4,7 +4,7 @@
   "project_type": "Vector DaVinci",
   "name": "StartApplication1",
   "created": "2026-11-26T17:40:11.326831",
-  "last_modified": "2026-11-26T17:53:52.828739",
+  "last_modified": "2026-12-12T15:19:47.971967",
   "author": "",
   "description": "",
   "version": "1.0.0",
@@ -30,6 +30,10 @@
   "memmap_source_dirs": [],
   "memmap_header_dirs": [],
   "memmap_linker_file": null,
+  "rte_data_mappings": [],
+  "rte_service_connectors": [],
+  "rte_instance_params": [],
+  "rte_pb_variants": [],
   "directories": {
     "config": "config",
     "base": "config/base",
@@ -313,7 +317,7 @@
         },
         "sw_version": "1.09.00"
       },
-      "base_hash": "sha256:dddc8998228b16abc3876237acda73943a77010c36401f93fd198038c24d5c11",
+      "base_hash": "sha256:536d90c2ba48d21a54a28d816bd07f2f79b1f5e58c5cb26b690a98d9266cbd1f",
       "variant_overrides": {}
     },
     {
@@ -439,7 +443,7 @@
           "config/VX1000_Rec.arxml": "sha256:f33681555322f44f33eb8527cf375b8e9602098831ffaa2932d4ae82abf3257e"
         }
       },
-      "base_hash": "sha256:c8dd782e3e0f2e380c4416610af7537b9306408780d185db60bc1a78a4138a08",
+      "base_hash": "sha256:de373ef8f14d385fdfca2c1cd4823d29e04acfed752fe6e4901d383592c3e1e0",
       "variant_overrides": {}
     },
     {

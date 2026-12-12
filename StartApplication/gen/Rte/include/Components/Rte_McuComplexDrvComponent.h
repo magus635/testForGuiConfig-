@@ -25,14 +25,17 @@ extern "C" {
 
 # include "Rte_McuComplexDrvComponent_Type.h"
 # include "Rte_DataHandleType.h"
+# include "Rte_Hook.h"
 
-# define RTE_START_SEC_VAR_INIT_UNSPECIFIED
-# include "Rte_MemMap.h"
+# ifndef RTE_CORE
+#  define RTE_START_SEC_VAR_SystemApplication_OsCore0_INIT_UNSPECIFIED
+#  include "Rte_MemMap.h"
 
 extern VAR(uint8, RTE_VAR_INIT) Rte_ASW_ComplexDrv_PP_ASW_E2ECheckStatus_E2ECheckStatus;
 
-# define RTE_STOP_SEC_VAR_INIT_UNSPECIFIED
-# include "Rte_MemMap.h"
+#  define RTE_STOP_SEC_VAR_SystemApplication_OsCore0_INIT_UNSPECIFIED
+#  include "Rte_MemMap.h"
+# endif /* !defined(RTE_CORE) */
 
 # ifndef RTE_CORE
 #  define Rte_InitValue_PP_ASW_E2ECheckStatus_E2ECheckStatus (0U)

@@ -25,9 +25,15 @@ extern "C" {
 
 # include "Rte_Dcm_Type.h"
 # include "Rte_DataHandleType.h"
+# include "Rte_Hook.h"
 
-# ifndef RTE_CORE
-# endif
+# define RTE_START_SEC_SYSTEMAPPLICATION_OSCORE0_CODE
+# include "Rte_MemMap.h"
+
+FUNC(Std_ReturnType, RTE_CODE) Rte_Switch_Dcm_DcmDiagnosticSessionControl_DcmDiagnosticSessionControl(Dcm_DiagnosticSessionControlType nextMode);
+
+# define RTE_STOP_SEC_SYSTEMAPPLICATION_OSCORE0_CODE
+# include "Rte_MemMap.h"
 
 # ifndef RTE_CORE
 /* Rte_Read_<p>_<d> */
@@ -35,7 +41,7 @@ extern "C" {
 /* Rte_Write_<p>_<d> */
 
 /* Rte_Mode / Rte_Switch */
-#  define Rte_Switch_DcmDiagnosticSessionControl_DcmDiagnosticSessionControl(mode) ((void)(mode), (Std_ReturnType)RTE_E_OK)
+#  define Rte_Switch_DcmDiagnosticSessionControl_DcmDiagnosticSessionControl Rte_Switch_Dcm_DcmDiagnosticSessionControl_DcmDiagnosticSessionControl
 # endif /* !defined(RTE_CORE) */
 
 # define Dcm_START_SEC_CODE

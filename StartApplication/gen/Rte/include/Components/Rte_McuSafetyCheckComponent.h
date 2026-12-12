@@ -25,14 +25,7 @@ extern "C" {
 
 # include "Rte_McuSafetyCheckComponent_Type.h"
 # include "Rte_DataHandleType.h"
-
-# define RTE_START_SEC_VAR_INIT_UNSPECIFIED
-# include "Rte_MemMap.h"
-
-extern VAR(uint32, RTE_VAR_INIT) Rte_ASW_SafetyCheck_C0_PP_ASW_SafetyCheck_C0_SafetyFaultData_SafetyFaultData;
-
-# define RTE_STOP_SEC_VAR_INIT_UNSPECIFIED
-# include "Rte_MemMap.h"
+# include "Rte_Hook.h"
 
 # ifndef RTE_CORE
 #  define Rte_InitValue_PP_ASW_SafetyCheck_C0_SafetyFaultData_SafetyFaultData (0U)
@@ -43,7 +36,7 @@ extern VAR(uint32, RTE_VAR_INIT) Rte_ASW_SafetyCheck_C0_PP_ASW_SafetyCheck_C0_Sa
 
 /* Rte_Write_<p>_<d> */
 #  define Rte_Write_PP_ASW_SafetyCheck_C0_SafetyFaultData_SafetyFaultData Rte_Write_McuSafetyCheckComponent_PP_ASW_SafetyCheck_C0_SafetyFaultData_SafetyFaultData
-#  define Rte_Write_McuSafetyCheckComponent_PP_ASW_SafetyCheck_C0_SafetyFaultData_SafetyFaultData(data) (Rte_ASW_SafetyCheck_C0_PP_ASW_SafetyCheck_C0_SafetyFaultData_SafetyFaultData = (data), ((Std_ReturnType)RTE_E_OK))
+#  define Rte_Write_McuSafetyCheckComponent_PP_ASW_SafetyCheck_C0_SafetyFaultData_SafetyFaultData(data) ((void)(data), (Std_ReturnType)RTE_E_OK)
 # endif /* !defined(RTE_CORE) */
 
 # define McuSafetyCheckComponent_START_SEC_CODE
