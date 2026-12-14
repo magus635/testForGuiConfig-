@@ -1,51 +1,5 @@
 [!SELECT "as:modconf('EcuM')[1]"!][!//
-[!IF "not(node:exists(EcuMConfiguration))"!][!ERROR "EcuMConfiguration container is missing in EcuM configuration"!][!ENDIF!][!//
-[!VAR "defaultAppMode" = "'OSDEFAULTAPPMODE'"!][!//
-[!IF "node:exists(EcuMConfiguration/EcuMCommonConfiguration/EcuMDefaultAppMode) and (node:refvalid(EcuMConfiguration/EcuMCommonConfiguration/EcuMDefaultAppMode) = 'true')"!][!//
-[!VAR "defaultAppMode" = "node:name(node:ref(EcuMConfiguration/EcuMCommonConfiguration/EcuMDefaultAppMode))"!][!//
-[!ENDIF!][!//
-[!VAR "defaultShutdownState" = "'ECUM_STATE_OFF'"!][!//
-[!IF "node:exists(EcuMConfiguration/EcuMCommonConfiguration/EcuMDefaultShutdownTarget/EcuMDefaultState)"!][!//
-[!VAR "dsVal" = "node:value(EcuMConfiguration/EcuMCommonConfiguration/EcuMDefaultShutdownTarget/EcuMDefaultState)"!][!//
-[!IF "$dsVal = 'EcuMStateSleep'"!][!VAR "defaultShutdownState" = "'ECUM_STATE_SLEEP'"!][!//
-[!ELSEIF "$dsVal = 'EcuMStateReset'"!][!VAR "defaultShutdownState" = "'ECUM_STATE_RESET'"!][!//
-[!ELSE!][!VAR "defaultShutdownState" = "'ECUM_STATE_OFF'"!][!//
-[!ENDIF!][!//
-[!ENDIF!][!//
-[!VAR "defaultShutdownMode" = "num:i(0)"!][!//
-[!IF "node:exists(EcuMConfiguration/EcuMCommonConfiguration/EcuMDefaultShutdownTarget/EcuMDefaultShutdownMode)"!][!//
-[!VAR "defaultShutdownMode" = "num:i(node:value(EcuMConfiguration/EcuMCommonConfiguration/EcuMDefaultShutdownTarget/EcuMDefaultShutdownMode))"!][!//
-[!ENDIF!][!//
-[!VAR "normalMcuMode" = "'McuConf_McuModeSettingConf_McuModeSettingConf_0'"!][!//
-[!IF "node:exists(EcuMConfiguration/EcuMFlexConfiguration/EcuMNormalMcuModeRef)"!][!//
-[!IF "node:refvalid(EcuMConfiguration/EcuMFlexConfiguration/EcuMNormalMcuModeRef) = 'true'"!][!//
-[!VAR "mcuModeLeaf" = "node:name(node:ref(EcuMConfiguration/EcuMFlexConfiguration/EcuMNormalMcuModeRef))"!][!//
-[!VAR "normalMcuMode" = "concat('McuConf_McuModeSettingConf_', $mcuModeLeaf)"!][!//
-[!ELSE!][!//
-[!VAR "mcuRefParts" = "text:split(node:value(EcuMConfiguration/EcuMFlexConfiguration/EcuMNormalMcuModeRef), '/')"!][!//
-[!VAR "mcuLeafCount" = "num:i(count($mcuRefParts))"!][!//
-[!IF "$mcuLeafCount > 0"!][!//
-[!VAR "normalMcuMode" = "concat('McuConf_McuModeSettingConf_', $mcuRefParts[position() = $mcuLeafCount])"!][!//
-[!ENDIF!][!//
-[!ENDIF!][!//
-[!ENDIF!][!//
-[!VAR "partCount" = "num:i(count(EcuMConfiguration/EcuMFlexConfiguration/EcuMPartitionRef/*))"!][!//
-[!IF "$partCount = 0"!][!VAR "partCount" = "num:i(1)"!][!ENDIF!][!//
-[!VAR "wkCount" = "num:i(count(EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource/*))"!][!//
-[!VAR "effWkCount" = "$wkCount"!][!//
-[!IF "$effWkCount = 0"!][!VAR "effWkCount" = "num:i(1)"!][!ENDIF!][!//
-[!VAR "comMRefCount" = "num:i(0)"!][!//
-[!VAR "firstComMChannelName" = "''"!][!//
-[!IF "node:exists(EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource)"!][!//
-[!LOOP "EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource/*"!][!//
-[!IF "node:exists(EcuMComMChannelRef) and (node:refvalid(EcuMComMChannelRef) = 'true')"!][!//
-[!VAR "comMRefCount" = "num:i($comMRefCount + 1)"!][!//
-[!IF "$comMRefCount = 1"!][!//
-[!VAR "firstComMChannelName" = "node:name(node:ref(EcuMComMChannelRef))"!][!//
-[!ENDIF!][!//
-[!ENDIF!][!//
-[!ENDLOOP!][!//
-[!ENDIF!][!//
+[!INCLUDE "EcuM_Layout.m"!][!//
 /**********************************************************************************************************************
  *  COPYRIGHT
  *  -------------------------------------------------------------------------------------------------------------------
@@ -74,7 +28,15 @@
 
 # include "Os.h"
 # include "Mcu.h"
+[!IF "$demEvents != ''"!][!//
+# include "Dem.h"
+[!ENDIF!][!//
+[!IF "EcuMGeneral/EcuMDevErrorDetect = 'true'"!][!//
 # include "Det.h"
+[!ENDIF!][!//
+[!IF "$alarmEnabled = 'true'"!][!//
+# include "Gpt.h"
+[!ENDIF!][!//
 
 # define EcuM_GlobalSuspend()                                         SuspendAllInterrupts()
 # define EcuM_GlobalRestore()                                         ResumeAllInterrupts()
@@ -84,7 +46,9 @@
  *  ComStackLib PCConfig Access Macros
  *********************************************************************************************************************/
 #define EcuM_GetComMChannelRefsOfPCConfig()                                                         EcuM_ComMChannelRefs
+[!IF "$partCount > 1"!][!//
 #define EcuM_GetCoreStatusOfPCConfig()                                                              EcuM_CoreStatus
+[!ENDIF!][!//
 #define EcuM_GetDefaultAppModeOfPCConfig()                                                          [!"$defaultAppMode"!]
 #define EcuM_GetDefaultShutdownModeOfPCConfig()                                                     [!"$defaultShutdownMode"!]u
 #define EcuM_GetDefaultShutdownTargetOfPCConfig()                                                   [!"$defaultShutdownState"!]
@@ -93,18 +57,32 @@
 #define EcuM_GetMaxWakeupSourceCountOfPCConfig()                                                    [!"$wkCount"!]u
 #define EcuM_GetModuleStateOfPCConfig()                                                             (&(EcuM_ModuleState))
 #define EcuM_GetNormalMcuModeOfPCConfig()                                                           [!"$normalMcuMode"!]
+[!IF "$partitionDataCount > 0"!][!//
 #define EcuM_GetPartitionDataOfPCConfig()                                                           EcuM_PartitionData
+[!ENDIF!][!//
 #define EcuM_GetSizeOfComMChannelRefsOfPCConfig()                                                   [!"$comMRefCount"!]u
-#define EcuM_GetSizeOfCoreStatusOfPCConfig()                                                        [!"$partCount"!]u
+#define EcuM_GetSizeOfCoreStatusOfPCConfig() [!IF "$partCount > 1"!][!"num:i($partCount)"!]u[!ELSE!]0u[!ENDIF!]
 #define EcuM_GetSizeOfDriverInitOneOfPCConfig()                                                     1u
-#define EcuM_GetSizeOfPartitionDataOfPCConfig()                                                     [!"$partCount"!]u
-#define EcuM_GetSizeOfWakeupSourceListOfPCConfig()                                                  [!"$wkCount"!]u
+#define EcuM_GetSizeOfPartitionDataOfPCConfig() [!"num:i($partitionDataCount)"!]u
+#define EcuM_GetSizeOfWakeupSourceListOfPCConfig() [!IF "$hasWakeTable = 'true'"!][!"num:i($wkCount)"!]u[!ELSE!]0u[!ENDIF!]
+[!IF "$hasWakeTable = 'true'"!][!//
 #define EcuM_GetWakeupSourceListOfPCConfig()                                                        EcuM_WakeupSourceList
+[!ENDIF!][!//
 
+[!IF "$comMRefCount > 1"!][!//
+#define EcuM_GetChannelOfComMChannelRefs(Index)                                                     (EcuM_GetComMChannelRefsOfPCConfig()[(Index)].ChannelOfComMChannelRefs)
+[!ENDIF!][!//
+[!IF "$partCount > 1"!][!//
 #define EcuM_GetCoreStatus(Index)                                                                   (EcuM_GetCoreStatusOfPCConfig()[(Index)])
+[!ENDIF!][!//
 #define EcuM_GetFunctionOfDriverInitOne(Index)                                                      (EcuM_GetDriverInitOneOfPCConfig()[(Index)].FunctionOfDriverInitOne)
 #define EcuM_GetModuleState()                                                                       ((*(EcuM_GetModuleStateOfPCConfig())))
+[!IF "$partitionDataCount > 0"!][!//
 #define EcuM_GetApplicationOfPartitionData(Index)                                                   (EcuM_GetPartitionDataOfPCConfig()[(Index)].ApplicationOfPartitionData)
+[!ENDIF!][!//
+[!IF "$ecuMPartIsField = 'true'"!][!//
+#define EcuM_IsEcuMPartitionOfPartitionData(Index) ((EcuM_GetPartitionDataOfPCConfig()[(Index)].EcuMPartitionOfPartitionData) != FALSE)
+[!ENDIF!][!//
 [!IF "$comMRefCount > 0"!][!//
 #define EcuM_GetComMChannelRefsEndIdxOfWakeupSourceList(Index)                                      (EcuM_GetWakeupSourceListOfPCConfig()[(Index)].ComMChannelRefsEndIdxOfWakeupSourceList)
 #define EcuM_GetComMChannelRefsStartIdxOfWakeupSourceList(Index)                                    (EcuM_GetWakeupSourceListOfPCConfig()[(Index)].ComMChannelRefsStartIdxOfWakeupSourceList)
@@ -114,10 +92,6 @@
 [!ENDIF!][!//
 [!IF "$comMRefCount = 1"!][!//
 #define EcuM_GetChannelOfComMChannelRefs(Index)                                                     ComMConf_ComMChannel_[!"$firstComMChannelName"!]
-[!ELSEIF "$comMRefCount > 1"!][!//
-#define EcuM_GetChannelOfComMChannelRefs(Index)                                                     (EcuM_GetComMChannelRefsOfPCConfig()[(Index)].ChannelOfComMChannelRefs)
-[!ELSE!][!//
-#define EcuM_GetChannelOfComMChannelRefs(Index)
 [!ENDIF!][!//
 #define EcuM_GetDefaultAppMode()                                                                    EcuM_GetDefaultAppModeOfPCConfig()
 #define EcuM_GetDefaultShutdownMode()                                                               EcuM_GetDefaultShutdownModeOfPCConfig()
@@ -125,7 +99,9 @@
 #define EcuM_GetGeneratorCompatibilityVersion()                                                     EcuM_GetGeneratorCompatibilityVersionOfPCConfig()
 #define EcuM_GetMaxWakeupSourceCount()                                                              EcuM_GetMaxWakeupSourceCountOfPCConfig()
 #define EcuM_GetNormalMcuMode()                                                                     EcuM_GetNormalMcuModeOfPCConfig()
+[!IF "$ecuMPartIsField = 'false' and $partitionDataCount > 0"!][!//
 #define EcuM_IsEcuMPartitionOfPartitionData(Index)                                                  (((TRUE)) != FALSE)
+[!ENDIF!][!//
 #define EcuM_GetSizeOfComMChannelRefs()                                                             EcuM_GetSizeOfComMChannelRefsOfPCConfig()
 #define EcuM_GetSizeOfCoreStatus()                                                                  EcuM_GetSizeOfCoreStatusOfPCConfig()
 #define EcuM_GetSizeOfDriverInitOne()                                                               EcuM_GetSizeOfDriverInitOneOfPCConfig()
@@ -137,7 +113,7 @@
 
 #define EcuM_HasComMChannelRefs()                                                                   [!IF "$comMRefCount > 0"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
 #define EcuM_HasChannelOfComMChannelRefs()                                                          [!IF "$comMRefCount > 0"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
-#define EcuM_HasCoreStatus()                                                                        (TRUE != FALSE)
+#define EcuM_HasCoreStatus() [!IF "$partCount > 1"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
 #define EcuM_HasDefaultAppMode()                                                                    (TRUE != FALSE)
 #define EcuM_HasDefaultShutdownMode()                                                               (TRUE != FALSE)
 #define EcuM_HasDefaultShutdownTarget()                                                             (TRUE != FALSE)
@@ -147,21 +123,21 @@
 #define EcuM_HasMaxWakeupSourceCount()                                                              (TRUE != FALSE)
 #define EcuM_HasModuleState()                                                                       (TRUE != FALSE)
 #define EcuM_HasNormalMcuMode()                                                                     (TRUE != FALSE)
-#define EcuM_HasPartitionData()                                                                     (TRUE != FALSE)
-#define EcuM_HasApplicationOfPartitionData()                                                        (TRUE != FALSE)
-#define EcuM_HasEcuMPartitionOfPartitionData()                                                      (TRUE != FALSE)
+#define EcuM_HasPartitionData() [!IF "$partitionDataCount > 0"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
+#define EcuM_HasApplicationOfPartitionData() [!IF "$partitionDataCount > 0"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
+#define EcuM_HasEcuMPartitionOfPartitionData() [!IF "$partitionDataCount > 0"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
 #define EcuM_HasSizeOfComMChannelRefs()                                                             [!IF "$comMRefCount > 0"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
-#define EcuM_HasSizeOfCoreStatus()                                                                  (TRUE != FALSE)
+#define EcuM_HasSizeOfCoreStatus() [!IF "$partCount > 1"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
 #define EcuM_HasSizeOfDriverInitOne()                                                               (TRUE != FALSE)
-#define EcuM_HasSizeOfPartitionData()                                                               (TRUE != FALSE)
-#define EcuM_HasSizeOfWakeupSourceList()                                                            (TRUE != FALSE)
-#define EcuM_HasWakeupSourceList()                                                                  (TRUE != FALSE)
+#define EcuM_HasSizeOfPartitionData() [!IF "$partitionDataCount > 0"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
+#define EcuM_HasSizeOfWakeupSourceList() [!IF "$hasWakeTable = 'true'"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
+#define EcuM_HasWakeupSourceList() [!IF "$hasWakeTable = 'true'"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
 #define EcuM_HasComMChannelRefsEndIdxOfWakeupSourceList()                                           [!IF "$comMRefCount > 0"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
 #define EcuM_HasComMChannelRefsStartIdxOfWakeupSourceList()                                         [!IF "$comMRefCount > 0"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
 #define EcuM_HasComMChannelRefsUsedOfWakeupSourceList()                                             [!IF "$comMRefCount > 0"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
 #define EcuM_HasPCConfig()                                                                          (TRUE != FALSE)
 #define EcuM_HasComMChannelRefsOfPCConfig()                                                         [!IF "$comMRefCount > 0"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
-#define EcuM_HasCoreStatusOfPCConfig()                                                              (TRUE != FALSE)
+#define EcuM_HasCoreStatusOfPCConfig() [!IF "$partCount > 1"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
 #define EcuM_HasDefaultAppModeOfPCConfig()                                                          (TRUE != FALSE)
 #define EcuM_HasDefaultShutdownModeOfPCConfig()                                                     (TRUE != FALSE)
 #define EcuM_HasDefaultShutdownTargetOfPCConfig()                                                   (TRUE != FALSE)
@@ -170,14 +146,16 @@
 #define EcuM_HasMaxWakeupSourceCountOfPCConfig()                                                    (TRUE != FALSE)
 #define EcuM_HasModuleStateOfPCConfig()                                                             (TRUE != FALSE)
 #define EcuM_HasNormalMcuModeOfPCConfig()                                                           (TRUE != FALSE)
-#define EcuM_HasPartitionDataOfPCConfig()                                                           (TRUE != FALSE)
+#define EcuM_HasPartitionDataOfPCConfig() [!IF "$partitionDataCount > 0"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
 #define EcuM_HasSizeOfComMChannelRefsOfPCConfig()                                                   [!IF "$comMRefCount > 0"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
-#define EcuM_HasSizeOfCoreStatusOfPCConfig()                                                        (TRUE != FALSE)
+#define EcuM_HasSizeOfCoreStatusOfPCConfig() [!IF "$partCount > 1"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
 #define EcuM_HasSizeOfDriverInitOneOfPCConfig()                                                     (TRUE != FALSE)
-#define EcuM_HasSizeOfPartitionDataOfPCConfig()                                                     (TRUE != FALSE)
-#define EcuM_HasSizeOfWakeupSourceListOfPCConfig()                                                  (TRUE != FALSE)
-#define EcuM_HasWakeupSourceListOfPCConfig()                                                        (TRUE != FALSE)
+#define EcuM_HasSizeOfPartitionDataOfPCConfig() [!IF "$partitionDataCount > 0"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
+#define EcuM_HasSizeOfWakeupSourceListOfPCConfig() [!IF "$hasWakeTable = 'true'"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
+#define EcuM_HasWakeupSourceListOfPCConfig() [!IF "$hasWakeTable = 'true'"!](TRUE != FALSE)[!ELSE!](FALSE != FALSE)[!ENDIF!]
 
+[!CALL "EcuM_OptionalAccessors"!][!//
+[!CALL "EcuM_FlexAccessors"!][!//
 #define EcuM_IncModuleState()                                                                       EcuM_GetModuleState()++
 #define EcuM_DecModuleState()                                                                       EcuM_GetModuleState()--
 #define EcuM_AddModuleState(Value)                                                                  EcuM_SetModuleState((EcuM_GetModuleState() + Value))
@@ -199,11 +177,13 @@ extern CONST(EcuM_ComMChannelRefsType, ECUM_CONST) EcuM_ComMChannelRefs[[!"$comM
 #include "EcuM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
 
 [!ENDIF!][!//
+[!IF "$partCount > 1"!][!//
 #define ECUM_START_SEC_CONST_UNSPECIFIED
 #include "EcuM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
-extern CONST(EcuM_CoreStatusArrayType, ECUM_CONST) EcuM_CoreStatus[[!"$partCount"!]];
+extern CONST(EcuM_CoreStatusArrayType, ECUM_CONST) EcuM_CoreStatus[[!"num:i($partCount)"!]];
 #define ECUM_STOP_SEC_CONST_UNSPECIFIED
 #include "EcuM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
+[!ENDIF!][!//
 
 #define ECUM_START_SEC_CONST_UNSPECIFIED
 #include "EcuM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
@@ -211,18 +191,24 @@ extern CONST(EcuM_DriverInitOneType, ECUM_CONST) EcuM_DriverInitOne[1];
 #define ECUM_STOP_SEC_CONST_UNSPECIFIED
 #include "EcuM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
 
+[!IF "$partitionDataCount > 0"!][!//
 #define ECUM_START_SEC_CONST_UNSPECIFIED
 #include "EcuM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
-extern CONST(EcuM_PartitionDataType, ECUM_CONST) EcuM_PartitionData[[!"$partCount"!]];
+extern CONST(EcuM_PartitionDataType, ECUM_CONST) EcuM_PartitionData[[!"num:i($partitionDataCount)"!]];
 #define ECUM_STOP_SEC_CONST_UNSPECIFIED
 #include "EcuM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
+[!ENDIF!][!//
 
+[!IF "$hasWakeTable = 'true'"!][!//
 #define ECUM_START_SEC_CONST_UNSPECIFIED
 #include "EcuM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
-extern CONST(EcuM_WakeupSourceListType, ECUM_CONST) EcuM_WakeupSourceList[[!"$effWkCount"!]];
+extern CONST(EcuM_WakeupSourceListType, ECUM_CONST) EcuM_WakeupSourceList[[!"num:i($wkCount)"!]];
 #define ECUM_STOP_SEC_CONST_UNSPECIFIED
 #include "EcuM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
+[!ENDIF!][!//
 
+[!CALL "EcuM_OptionalData", "declaration" = "'extern'"!][!//
+[!CALL "EcuM_FlexData", "declaration" = "'extern'"!][!//
 #define ECUM_START_SEC_VAR_NO_INIT_UNSPECIFIED
 #include "EcuM_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
 extern VAR(EcuM_StateType, ECUM_VAR_NO_INIT) EcuM_ModuleState;

@@ -1,7 +1,5 @@
 [!SELECT "as:modconf('CanTrcv')[1]"!][!//
-[!IF "not(node:exists(CanTrcvGeneral))"!][!ERROR "CanTrcvGeneral container is missing in CanTrcv configuration"!][!ENDIF!][!//
-[!IF "not(node:exists(CanTrcvConfigSet))"!][!ERROR "CanTrcvConfigSet container is missing in CanTrcv configuration"!][!ENDIF!][!//
-[!VAR "channelCount" = "num:i(count(CanTrcvConfigSet/CanTrcvChannel/*))"!][!//
+[!INCLUDE "CanTrcv_Tle9255_Common.m"!][!//
 [!VAR "wakeupSupport" = "'CANTRCV_30_TLE9255_WAKEUP_BY_POLLING'"!][!//
 [!IF "CanTrcvGeneral/CanTrcvWakeUpSupport = 'CANTRCV_WAKEUP_NOT_SUPPORTED'"!][!//
 [!VAR "wakeupSupport" = "'CANTRCV_30_TLE9255_WAKEUP_NOT_SUPPORTED'"!][!//
@@ -23,71 +21,13 @@
 [!VAR "devErrorDetect" = "'STD_ON'"!][!//
 [!ENDIF!][!//
 [!VAR "prodErrorDetect" = "'STD_OFF'"!][!//
-[!IF "node:exists(CanTrcvConfigSet/CanTrcvDemEventParameterRefs/CANTRCV_E_BUS_ERROR) and node:refvalid(CanTrcvConfigSet/CanTrcvDemEventParameterRefs/CANTRCV_E_BUS_ERROR)"!][!//
+[!IF "node:exists(CanTrcvConfigSet/CanTrcvDemEventParameterRefs/CANTRCV_E_BUS_ERROR) and node:refvalid(CanTrcvConfigSet/CanTrcvDemEventParameterRefs/CANTRCV_E_BUS_ERROR) = 'true'"!][!//
 [!VAR "prodErrorDetect" = "'STD_ON'"!][!//
 [!ENDIF!][!//
 [!VAR "instanceId" = "num:i(0)"!][!//
 [!IF "string-length(string(CanTrcvGeneral/CanTrcvIndex)) > 0"!][!//
 [!VAR "instanceId" = "num:i(CanTrcvGeneral/CanTrcvIndex)"!][!//
 [!ENDIF!][!//
-[!VAR "setOpModeWaitTimeSupport" = "'STD_OFF'"!][!//
-[!VAR "timerType" = "string(CanTrcvGeneral/CanTrcvTimerType)"!][!//
-[!IF "string-length($timerType) > 0 and $timerType != 'None'"!][!//
-[!VAR "setOpModeWaitTimeSupport" = "'STD_ON'"!][!//
-[!ENDIF!][!//
-[!VAR "wakeupByBusUsed" = "'STD_OFF'"!][!//
-[!VAR "hwPnSupport" = "'STD_OFF'"!][!//
-[!VAR "busErrFlag" = "'STD_OFF'"!][!//
-[!VAR "useIcu" = "'STD_OFF'"!][!//
-[!VAR "useExtendedWuSrc" = "'STD_OFF'"!][!//
-[!VAR "hasAnyWakeupSource" = "'false'"!][!//
-[!VAR "allChSync" = "'true'"!][!//
-[!IF "$channelCount = 0"!][!VAR "allChSync" = "'false'"!][!ENDIF!][!//
-[!LOOP "CanTrcvConfigSet/CanTrcvChannel/*"!][!//
-  [!IF "CanTrcvWakeupByBusUsed = 'true'"!][!//
-    [!VAR "wakeupByBusUsed" = "'STD_ON'"!][!//
-  [!ENDIF!][!//
-  [!IF "CanTrcvHwPnSupport = 'true'"!][!//
-    [!VAR "hwPnSupport" = "'STD_ON'"!][!//
-  [!ENDIF!][!//
-  [!IF "node:exists(CanTrcvPartialNetwork) and CanTrcvPartialNetwork/CanTrcvBusErrFlag = 'true'"!][!//
-    [!VAR "busErrFlag" = "'STD_ON'"!][!//
-  [!ENDIF!][!//
-  [!IF "node:exists(CanTrcvIcuChannelRef) and node:refvalid(CanTrcvIcuChannelRef)"!][!//
-    [!VAR "useIcu" = "'STD_ON'"!][!//
-  [!ENDIF!][!//
-  [!IF "(node:exists(CanTrcvPorWakeupSourceRef) and node:refvalid(CanTrcvPorWakeupSourceRef)) or (node:exists(CanTrcvSyserrWakeupSourceRef) and node:refvalid(CanTrcvSyserrWakeupSourceRef))"!][!//
-    [!VAR "useExtendedWuSrc" = "'STD_ON'"!][!//
-  [!ENDIF!][!//
-  [!IF "node:exists(CanTrcvWakeupSourceRef) and node:refvalid(CanTrcvWakeupSourceRef)"!][!//
-    [!VAR "hasAnyWakeupSource" = "'true'"!][!//
-  [!ENDIF!][!//
-  [!VAR "chSync" = "'false'"!][!//
-  [!IF "node:exists(CanTrcvAccess/CanTrcvSpiSequence)"!][!//
-    [!IF "CanTrcvAccess/CanTrcvSpiSequence/CanTrcvSpiAccessSynchronous = 'true'"!][!//
-      [!VAR "chSync" = "'true'"!][!//
-    [!ENDIF!][!//
-    [!VAR "seqAccCount" = "num:i(count(CanTrcvAccess/CanTrcvSpiSequence/CanTrcvSpiSequenceAccess/*))"!][!//
-    [!IF "$seqAccCount > 0"!][!//
-      [!VAR "anySeqAsync" = "'false'"!][!//
-      [!LOOP "CanTrcvAccess/CanTrcvSpiSequence/CanTrcvSpiSequenceAccess/*"!][!//
-        [!IF "CanTrcvSpiAccessSynchronous != 'true'"!][!//
-          [!VAR "anySeqAsync" = "'true'"!][!//
-        [!ENDIF!][!//
-      [!ENDLOOP!][!//
-      [!IF "$anySeqAsync = 'true'"!][!//
-        [!VAR "chSync" = "'false'"!][!//
-      [!ELSE!][!//
-        [!VAR "chSync" = "'true'"!][!//
-      [!ENDIF!][!//
-    [!ENDIF!][!//
-  [!ENDIF!][!//
-  [!IF "$chSync != 'true'"!][!//
-    [!VAR "allChSync" = "'false'"!][!//
-  [!ENDIF!][!//
-[!ENDLOOP!][!//
-[!VAR "spiAccessSync" = "'STD_OFF'"!][!//
-[!IF "$allChSync = 'true'"!][!VAR "spiAccessSync" = "'STD_ON'"!][!ENDIF!][!//
 [!VAR "dummyKind" = "'SelfAssignment'"!][!//
 [!VAR "dummyKindOrigin" = "'/MICROSAR/vSet/vSetGeneral/vSetDummyStatementKind'"!][!//
 [!IF "node:exists(as:modconf('vSet')[1]/vSetGeneral) and string-length(string(as:modconf('vSet')[1]/vSetGeneral/vSetDummyStatementKind)) > 0"!][!//
@@ -181,11 +121,16 @@
 #define CANTRCV_30_TLE9255_VERIFY_DATA                       STD_ON
 #define CANTRCV_30_TLE9255_SPI_ACCESS_SYNCHRONOUS            [!"$spiAccessSync"!]
 #define CANTRCV_30_TLE9255_USE_ICU                           [!"$useIcu"!]
+[!IF "$prodErrorDetect = 'STD_ON'"!][!//
+#if !defined(CANTRCV_30_TLE9255_E_BUS_ERROR)
+# define CANTRCV_30_TLE9255_E_BUS_ERROR                      DemConf_DemEventParameter_[!"node:name(node:ref(CanTrcvConfigSet/CanTrcvDemEventParameterRefs/CANTRCV_E_BUS_ERROR))"!]
+#endif
+[!ENDIF!][!//
 #define CANTRCV_30_TLE9255_USE_EXTENDED_WU_SRC               [!"$useExtendedWuSrc"!]
-#define CANTRCV_30_TLE9255_SET_OP_MODE_WAIT_TIME_SUPPORT     [!"$setOpModeWaitTimeSupport"!]
+#define CANTRCV_30_TLE9255_SET_OP_MODE_WAIT_TIME_SUPPORT     STD_OFF
 
 
-[!LOOP "node:order(CanTrcvConfigSet/CanTrcvChannel/*, 'CanTrcvChannelId')"!][!//
+[!LOOP "$channels"!][!//
 #define CanTrcv_30_Tle9255_[!"node:name(.)"!] [!"num:i(CanTrcvChannelId)"!]u 
 [!ENDLOOP!][!//
 
@@ -275,7 +220,7 @@
 /* PRQA S 5087 1 */ /* MD_MSR_19.1 */
 #include "MemMap.h"
 
-[!LOOP "node:order(CanTrcvConfigSet/CanTrcvChannel/*, 'CanTrcvChannelId')"!][!//
+[!LOOP "$channels"!][!//
 FUNC(void, CANTRCV_30_TLE9255_CODE) CanTrcv_30_Tle9255_SpiIndicationN_[!"node:name(.)"!](void);
 FUNC(void, CANTRCV_30_TLE9255_CODE) CanTrcv_30_Tle9255_SpiIndicationM_[!"node:name(.)"!](void);
 FUNC(void, CANTRCV_30_TLE9255_CODE) CanTrcv_30_Tle9255_SpiIndicationL_[!"node:name(.)"!](void);
@@ -1073,18 +1018,14 @@ typedef uint8 CanTrcv_30_Tle9255_SizeOfWuSrcSyserrType;
 typedef boolean CanTrcv_30_Tle9255_WakeupByBusUsedType;
 
 /**   \brief  value based type definition for CanTrcv_30_Tle9255_WakeupSource */
-[!IF "$hasAnyWakeupSource = 'true'"!][!//
-typedef EcuM_WakeupSourceType CanTrcv_30_Tle9255_WakeupSourceType;
-[!ELSE!][!//
-typedef uint8 CanTrcv_30_Tle9255_WakeupSourceType;
-[!ENDIF!][!//
+typedef uint[!"$busWakeupBits"!] CanTrcv_30_Tle9255_WakeupSourceType;
 
 [!IF "$useExtendedWuSrc = 'STD_ON'"!][!//
 /**   \brief  value based type definition for CanTrcv_30_Tle9255_WuSrcPor */
-typedef EcuM_WakeupSourceType CanTrcv_30_Tle9255_WuSrcPorType;
+typedef uint[!"$porWakeupBits"!] CanTrcv_30_Tle9255_WuSrcPorType;
 
 /**   \brief  value based type definition for CanTrcv_30_Tle9255_WuSrcSyserr */
-typedef EcuM_WakeupSourceType CanTrcv_30_Tle9255_WuSrcSyserrType;
+typedef uint[!"$syserrWakeupBits"!] CanTrcv_30_Tle9255_WuSrcSyserrType;
 
 [!ENDIF!][!//
 /** 
@@ -1404,38 +1345,26 @@ extern CONST(CanTrcv_30_Tle9255_WakeupByBusUsedType, CANTRCV_30_TLE9255_CONST) C
 /**********************************************************************************************************************
   CanTrcv_30_Tle9255_WakeupSource
 **********************************************************************************************************************/
-[!IF "$hasAnyWakeupSource = 'true'"!][!//
-#define CANTRCV_30_TLE9255_START_SEC_CONST_UNSPECIFIED
+#define CANTRCV_30_TLE9255_START_SEC_CONST_[!"$busWakeupBits"!]BIT
 /*lint -save -esym(961, 19.1) */
 #include "MemMap.h"  /* PRQA S 5087 */  /* MD_MSR_MemMap */
 /*lint -restore */
 extern CONST(CanTrcv_30_Tle9255_WakeupSourceType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_WakeupSource[[!"$channelCount"!]];
-#define CANTRCV_30_TLE9255_STOP_SEC_CONST_UNSPECIFIED
+#define CANTRCV_30_TLE9255_STOP_SEC_CONST_[!"$busWakeupBits"!]BIT
 /*lint -save -esym(961, 19.1) */
 #include "MemMap.h"  /* PRQA S 5087 */  /* MD_MSR_MemMap */
 /*lint -restore */
-[!ELSE!][!//
-#define CANTRCV_30_TLE9255_START_SEC_CONST_8BIT
-/*lint -save -esym(961, 19.1) */
-#include "MemMap.h"  /* PRQA S 5087 */  /* MD_MSR_MemMap */
-/*lint -restore */
-extern CONST(CanTrcv_30_Tle9255_WakeupSourceType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_WakeupSource[[!"$channelCount"!]];
-#define CANTRCV_30_TLE9255_STOP_SEC_CONST_8BIT
-/*lint -save -esym(961, 19.1) */
-#include "MemMap.h"  /* PRQA S 5087 */  /* MD_MSR_MemMap */
-/*lint -restore */
-[!ENDIF!][!//
 
 [!IF "$useExtendedWuSrc = 'STD_ON'"!][!//
 /**********************************************************************************************************************
   CanTrcv_30_Tle9255_WuSrcPor
 **********************************************************************************************************************/
-#define CANTRCV_30_TLE9255_START_SEC_CONST_UNSPECIFIED
+#define CANTRCV_30_TLE9255_START_SEC_CONST_[!"$porWakeupBits"!]BIT
 /*lint -save -esym(961, 19.1) */
 #include "MemMap.h"  /* PRQA S 5087 */  /* MD_MSR_MemMap */
 /*lint -restore */
 extern CONST(CanTrcv_30_Tle9255_WuSrcPorType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_WuSrcPor[[!"$channelCount"!]];
-#define CANTRCV_30_TLE9255_STOP_SEC_CONST_UNSPECIFIED
+#define CANTRCV_30_TLE9255_STOP_SEC_CONST_[!"$porWakeupBits"!]BIT
 /*lint -save -esym(961, 19.1) */
 #include "MemMap.h"  /* PRQA S 5087 */  /* MD_MSR_MemMap */
 /*lint -restore */
@@ -1443,12 +1372,12 @@ extern CONST(CanTrcv_30_Tle9255_WuSrcPorType, CANTRCV_30_TLE9255_CONST) CanTrcv_
 /**********************************************************************************************************************
   CanTrcv_30_Tle9255_WuSrcSyserr
 **********************************************************************************************************************/
-#define CANTRCV_30_TLE9255_START_SEC_CONST_UNSPECIFIED
+#define CANTRCV_30_TLE9255_START_SEC_CONST_[!"$syserrWakeupBits"!]BIT
 /*lint -save -esym(961, 19.1) */
 #include "MemMap.h"  /* PRQA S 5087 */  /* MD_MSR_MemMap */
 /*lint -restore */
 extern CONST(CanTrcv_30_Tle9255_WuSrcSyserrType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_WuSrcSyserr[[!"$channelCount"!]];
-#define CANTRCV_30_TLE9255_STOP_SEC_CONST_UNSPECIFIED
+#define CANTRCV_30_TLE9255_STOP_SEC_CONST_[!"$syserrWakeupBits"!]BIT
 /*lint -save -esym(961, 19.1) */
 #include "MemMap.h"  /* PRQA S 5087 */  /* MD_MSR_MemMap */
 /*lint -restore */

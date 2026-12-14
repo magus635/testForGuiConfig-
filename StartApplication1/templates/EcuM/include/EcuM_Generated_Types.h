@@ -1,5 +1,5 @@
 [!SELECT "as:modconf('EcuM')[1]"!][!//
-[!IF "not(node:exists(EcuMConfiguration))"!][!ERROR "EcuMConfiguration container is missing in EcuM configuration"!][!ENDIF!][!//
+[!INCLUDE "EcuM_Layout.m"!][!//
 /**********************************************************************************************************************
  *  COPYRIGHT
  *  -------------------------------------------------------------------------------------------------------------------
@@ -32,7 +32,7 @@
 
 /* Wakeup Source Symbolic Name Values */
 [!IF "node:exists(EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource)"!][!//
-[!LOOP "node:order(EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource/*, 'EcuMWakeupSourceId')"!][!//
+[!LOOP "$wakeSources"!][!//
 [!IF "node:exists(EcuMWakeupSourceId)"!][!//
 #define EcuMConf_EcuMWakeupSource_[!"node:name(.)"!] ([!"num:i(node:value(EcuMWakeupSourceId))"!]u)
 [!ENDIF!][!//
@@ -43,7 +43,7 @@
 #define ECUM_WKSOURCE_NONE                    (EcuM_WakeupSourceType)(0x00000000u)
 #define ECUM_WKSOURCE_ALL_SOURCES             (EcuM_WakeupSourceType)(~((EcuM_WakeupSourceType)0x00UL))
 [!IF "node:exists(EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource)"!][!//
-[!LOOP "node:order(EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource/*, 'EcuMWakeupSourceId')"!][!//
+[!LOOP "$wakeSources"!][!//
 [!IF "node:exists(EcuMWakeupSourceId)"!][!//
 [!VAR "wkName" = "node:name(.)"!][!//
 [!VAR "wkId" = "num:i(node:value(EcuMWakeupSourceId))"!][!//
@@ -88,6 +88,12 @@ typedef uint8 EcuM_WakeupStateType;
 #define ECUM_WKSTATUS_CHECKWAKEUP                           (5u)
 #define ECUM_WKSTATUS_ENABLED                               (6u)
 
+[!IF "$alarmEnabled = 'true'"!][!//
+/* Alarm clock symbolic names */
+[!LOOP "$alarmClocks"!][!//
+#define EcuMConf_EcuMAlarmClock_[!"node:name(.)"!] ([!"num:i(EcuMAlarmClockId)"!]u)
+[!ENDLOOP!][!//
+[!ENDIF!][!//
 /* Run Status */
 #define ECUM_RUNSTATUS_UNKNOWN                              (0u)
 #define ECUM_RUNSTATUS_REQUESTED                            (1u)
