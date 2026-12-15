@@ -13,13 +13,13 @@
 | Crc | 未完成 |
 | Dcm | 已完成 |
 | Dem | 未完成 |
-| Det | 未完成 |
+| Det | 已完成 |
 | EcuC | 已完成 |
 | EcuM | 已完成 |
 | Fim | 未完成 |
 | MemMap | 未完成 |
 | Nm | 已完成 |
-| Os | 未完成 |
+| Os | 已完成 |
 | PduR | 已完成 |
 | Rte | 已完成 |
 | vBaseEnv | 未完成 |
