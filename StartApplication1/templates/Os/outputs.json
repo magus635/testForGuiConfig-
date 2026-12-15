@@ -1,0 +1,489 @@
+{
+  "outputs": [
+    {
+      "template": "include/Ioc.h",
+      "output": "Ioc.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsAccessCheck_Cfg.h",
+      "output": "Os_AccessCheck_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsAccessCheck_Lcfg.c",
+      "output": "Os_AccessCheck_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsAccessCheck_Lcfg.h",
+      "output": "Os_AccessCheck_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsAlarm_Cfg.h",
+      "output": "Os_Alarm_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsAlarm_Lcfg.c",
+      "output": "Os_Alarm_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsAlarm_Lcfg.h",
+      "output": "Os_Alarm_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsApplication_Cfg.h",
+      "output": "Os_Application_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsApplication_Lcfg.c",
+      "output": "Os_Application_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsApplication_Lcfg.h",
+      "output": "Os_Application_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsBarrier_Cfg.h",
+      "output": "Os_Barrier_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsBarrier_Lcfg.c",
+      "output": "Os_Barrier_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsBarrier_Lcfg.h",
+      "output": "Os_Barrier_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/Os_Cfg.h",
+      "output": "Os_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsCompiler_Cfg.h",
+      "output": "Os_Compiler_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsCore_Cfg.h",
+      "output": "Os_Core_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsCore_Lcfg.c",
+      "output": "Os_Core_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsCore_Lcfg.h",
+      "output": "Os_Core_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsCounter_Cfg.h",
+      "output": "Os_Counter_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsCounter_Lcfg.c",
+      "output": "Os_Counter_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsCounter_Lcfg.h",
+      "output": "Os_Counter_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsError_Cfg.h",
+      "output": "Os_Error_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsError_Lcfg.c",
+      "output": "Os_Error_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsError_Lcfg.h",
+      "output": "Os_Error_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsHal_Cfg.h",
+      "output": "Os_Hal_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsHalContext_Lcfg.c",
+      "output": "Os_Hal_Context_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsHalContext_Lcfg.h",
+      "output": "Os_Hal_Context_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsHalCore_Cfg.h",
+      "output": "Os_Hal_Core_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsHalCore_Lcfg.c",
+      "output": "Os_Hal_Core_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsHalCore_Lcfg.h",
+      "output": "Os_Hal_Core_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/Os_Hal_EntryAsm_Lcfg.asm",
+      "output": "Os_Hal_EntryAsm_Lcfg.asm",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsHalEntry_Cfg.h",
+      "output": "Os_Hal_Entry_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsHalEntry_Lcfg.c",
+      "output": "Os_Hal_Entry_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsHalEntry_Lcfg.h",
+      "output": "Os_Hal_Entry_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsHalInterrupt_Cfg.h",
+      "output": "Os_Hal_Interrupt_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsHalInterrupt_Lcfg.c",
+      "output": "Os_Hal_Interrupt_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsHalInterrupt_Lcfg.h",
+      "output": "Os_Hal_Interrupt_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsHalKernel_Lcfg.c",
+      "output": "Os_Hal_Kernel_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsHalKernel_Lcfg.h",
+      "output": "Os_Hal_Kernel_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsHal_Lcfg.h",
+      "output": "Os_Hal_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsHalMemoryProtection_Cfg.h",
+      "output": "Os_Hal_MemoryProtection_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsHalMemoryProtection_Lcfg.c",
+      "output": "Os_Hal_MemoryProtection_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsHalMemoryProtection_Lcfg.h",
+      "output": "Os_Hal_MemoryProtection_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsHalTimer_Lcfg.c",
+      "output": "Os_Hal_Timer_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsHalTimer_Lcfg.h",
+      "output": "Os_Hal_Timer_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsHook_Cfg.h",
+      "output": "Os_Hook_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsHook_Lcfg.c",
+      "output": "Os_Hook_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsHook_Lcfg.h",
+      "output": "Os_Hook_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsInterrupt_Cfg.h",
+      "output": "Os_Interrupt_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsIoc_Cfg.h",
+      "output": "Os_Ioc_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsIoc_Lcfg.c",
+      "output": "Os_Ioc_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsIoc_Lcfg.h",
+      "output": "Os_Ioc_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsIsr_Lcfg.c",
+      "output": "Os_Isr_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsIsr_Lcfg.h",
+      "output": "Os_Isr_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/Os_Lcfg.h",
+      "output": "Os_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "link/Os_Link.ld",
+      "output": "Os_Link.ld",
+      "rel_dir": "link"
+    },
+    {
+      "template": "link/Os_Link_Core0.ld",
+      "output": "Os_Link_Core0.ld",
+      "rel_dir": "link"
+    },
+    {
+      "template": "link/Os_Link_Core0_Stacks.ld",
+      "output": "Os_Link_Core0_Stacks.ld",
+      "rel_dir": "link"
+    },
+    {
+      "template": "link/Os_Link_Core1.ld",
+      "output": "Os_Link_Core1.ld",
+      "rel_dir": "link"
+    },
+    {
+      "template": "link/Os_Link_Core1_Stacks.ld",
+      "output": "Os_Link_Core1_Stacks.ld",
+      "rel_dir": "link"
+    },
+    {
+      "template": "include/OsMemMapInt.h",
+      "output": "Os_MemMapInt.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsMemMapOsCodeInt.h",
+      "output": "Os_MemMap_OsCodeInt.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsMemMapOsSectionsInt.h",
+      "output": "Os_MemMap_OsSectionsInt.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsMemMapStacksInt.h",
+      "output": "Os_MemMap_StacksInt.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsMemoryProtection_Cfg.h",
+      "output": "Os_MemoryProtection_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsMemoryProtection_Lcfg.c",
+      "output": "Os_MemoryProtection_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsMemoryProtection_Lcfg.h",
+      "output": "Os_MemoryProtection_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsPeripheral_Lcfg.c",
+      "output": "Os_Peripheral_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsPeripheral_Lcfg.h",
+      "output": "Os_Peripheral_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsResource_Lcfg.c",
+      "output": "Os_Resource_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsResource_Lcfg.h",
+      "output": "Os_Resource_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsScheduleTable_Cfg.h",
+      "output": "Os_ScheduleTable_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsScheduleTable_Lcfg.c",
+      "output": "Os_ScheduleTable_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsScheduleTable_Lcfg.h",
+      "output": "Os_ScheduleTable_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsScheduler_Cfg.h",
+      "output": "Os_Scheduler_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsScheduler_Lcfg.c",
+      "output": "Os_Scheduler_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsScheduler_Lcfg.h",
+      "output": "Os_Scheduler_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsServiceFunction_Cfg.h",
+      "output": "Os_ServiceFunction_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsServiceFunction_Lcfg.c",
+      "output": "Os_ServiceFunction_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsServiceFunction_Lcfg.h",
+      "output": "Os_ServiceFunction_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsSpinlock_Lcfg.c",
+      "output": "Os_Spinlock_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsSpinlock_Lcfg.h",
+      "output": "Os_Spinlock_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsStack_Cfg.h",
+      "output": "Os_Stack_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsStack_Lcfg.c",
+      "output": "Os_Stack_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsStack_Lcfg.h",
+      "output": "Os_Stack_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsTask_Lcfg.c",
+      "output": "Os_Task_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsTask_Lcfg.h",
+      "output": "Os_Task_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsTimingProtection_Cfg.h",
+      "output": "Os_TimingProtection_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsTimingProtection_Lcfg.c",
+      "output": "Os_TimingProtection_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsTimingProtection_Lcfg.h",
+      "output": "Os_TimingProtection_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsTrace_Cfg.h",
+      "output": "Os_Trace_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsTrace_Lcfg.c",
+      "output": "Os_Trace_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsTrace_Lcfg.h",
+      "output": "Os_Trace_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsTypes_Lcfg.h",
+      "output": "Os_Types_Lcfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/OsXSignal_Cfg.h",
+      "output": "Os_XSignal_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "src/OsXSignal_Lcfg.c",
+      "output": "Os_XSignal_Lcfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/OsXSignal_Lcfg.h",
+      "output": "Os_XSignal_Lcfg.h",
+      "rel_dir": "include"
+    }
+  ]
+}

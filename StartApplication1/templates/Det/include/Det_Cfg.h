@@ -1,12 +1,29 @@
 [!SELECT "as:modconf('Det')[1]"!][!//
 [!IF "not(node:exists(DetGeneral))"!][!ERROR "DetGeneral container is missing in Det configuration"!][!ENDIF!][!//
+[!VAR "detEnabled" = "'true'"!][!//
+[!IF "node:exists(DetGeneral/DetEnableDet)"!][!//
+[!VAR "detEnabled" = "node:value(DetGeneral/DetEnableDet)"!][!//
+[!ENDIF!][!//
 [!VAR "errorHookCount" = "num:i(0)"!][!//
 [!VAR "runtimeCalloutCount" = "num:i(0)"!][!//
 [!VAR "transientCalloutCount" = "num:i(0)"!][!//
-[!IF "node:exists(DetNotification)"!][!//
+[!VAR "calloutNames" = "''"!][!//
+[!IF "($detEnabled = 'true') and node:exists(DetNotification)"!][!//
 [!VAR "errorHookCount" = "num:i(count(DetNotification/DetErrorHook/*))"!][!//
 [!VAR "runtimeCalloutCount" = "num:i(count(DetNotification/DetReportRuntimeErrorCallout/*))"!][!//
 [!VAR "transientCalloutCount" = "num:i(count(DetNotification/DetReportTransientFaultCallout/*))"!][!//
+[!LOOP "DetNotification/DetErrorHook/*"!][!//
+[!VAR "calloutName" = "string:trim(node:value(.))"!][!//
+[!IF "string:length($calloutName) > 0"!][!VAR "calloutNames" = "concat($calloutNames, $calloutName, '|')"!][!ENDIF!][!//
+[!ENDLOOP!][!//
+[!LOOP "DetNotification/DetReportRuntimeErrorCallout/*"!][!//
+[!VAR "calloutName" = "string:trim(node:value(.))"!][!//
+[!IF "string:length($calloutName) > 0"!][!VAR "calloutNames" = "concat($calloutNames, $calloutName, '|')"!][!ENDIF!][!//
+[!ENDLOOP!][!//
+[!LOOP "DetNotification/DetReportTransientFaultCallout/*"!][!//
+[!VAR "calloutName" = "string:trim(node:value(.))"!][!//
+[!IF "string:length($calloutName) > 0"!][!VAR "calloutNames" = "concat($calloutNames, $calloutName, '|')"!][!ENDIF!][!//
+[!ENDLOOP!][!//
 [!ENDIF!][!//
 [!VAR "dummyKind" = "'SelfAssignment'"!][!//
 [!IF "node:exists(as:modconf('vSet')[1]/vSetGeneral/vSetDummyStatementKind)"!][!//
@@ -67,7 +84,7 @@
 
 #define DET_GENERATOR_CFG5
 #define DET_AUTOSARVERSION                       4U
-#define DET_ENABLED                              [!IF "node:value(DetGeneral/DetEnableDet) = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!]
+#define DET_ENABLED                              [!IF "$detEnabled = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!]
 #define DET_VERSION_INFO_API                     [!IF "node:value(DetGeneral/DetVersionInfoApi) = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!]
 #define DET_DEBUG_ENABLED                        [!IF "node:value(DetGeneral/DetExtDebugSupport) = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!]
 #define DET_DLTFILTERSIZE                        [!"num:i(node:value(DetGeneral/DetDltFilterSize))"!]u
@@ -81,18 +98,41 @@
 
 /*! DetModuleId symbolic name defines */
 [!IF "node:exists(DetConfigSet)"!][!//
+[!VAR "nextModuleId" = "num:i(4096)"!][!//
 [!LOOP "DetConfigSet/DetModule/*"!][!//
-#define DetConf_DetModule_[!"node:name(.)"!] ([!"num:i(node:value(DetModuleId))"!]u) 
+[!VAR "moduleId" = "num:i(0)"!][!//
+[!IF "node:exists(DetModuleId)"!][!//
+[!VAR "moduleId" = "num:i(node:value(DetModuleId))"!][!//
+[!ELSE!][!//
+[!VAR "moduleId" = "$nextModuleId"!][!//
+[!VAR "nextModuleId" = "num:i($nextModuleId + 1)"!][!//
+[!ENDIF!][!//
+#define DetConf_DetModule_[!"node:name(.)"!] ([!"$moduleId"!]u) 
 [!ENDLOOP!][!//
 [!ENDIF!][!//
 
 
 /*! Service port defines */
 [!IF "node:exists(DetConfigSet)"!][!//
+[!VAR "nextSvcModuleId" = "num:i(4096)"!][!//
 [!LOOP "DetConfigSet/DetModule/*"!][!//
-#define DetConf_[!"node:name(.)"!] [!"num:i(node:value(DetModuleId))"!]u 
+[!VAR "moduleName" = "node:name(.)"!][!//
+[!VAR "svcModuleId" = "num:i(0)"!][!//
+[!IF "node:exists(DetModuleId)"!][!//
+[!VAR "svcModuleId" = "num:i(node:value(DetModuleId))"!][!//
+[!ELSE!][!//
+[!VAR "svcModuleId" = "$nextSvcModuleId"!][!//
+[!VAR "nextSvcModuleId" = "num:i($nextSvcModuleId + 1)"!][!//
+[!ENDIF!][!//
+#define DetConf_[!"$moduleName"!] [!"$svcModuleId"!]u 
+[!VAR "instanceIdx" = "num:i(0)"!][!//
 [!LOOP "DetModuleInstance/*"!][!//
-#define DetConf_DetModuleInstance_[!"node:name(.)"!] ([!"num:i(node:value(DetInstanceId))"!]u)
+[!VAR "instanceId" = "$instanceIdx"!][!//
+[!IF "node:exists(DetInstanceId)"!][!//
+[!VAR "instanceId" = "num:i(node:value(DetInstanceId))"!][!//
+[!ENDIF!][!//
+#define DetConf_[!"$moduleName"!]_[!"node:name(.)"!] [!"$instanceId"!]u 
+[!VAR "instanceIdx" = "num:i($instanceIdx + 1)"!][!//
 [!ENDLOOP!][!//
 [!ENDLOOP!][!//
 [!ENDIF!][!//
@@ -358,18 +398,45 @@ typedef Det_PCConfigType Det_ConfigType;  /**< A structure type is present for d
   SECTION: GLOBAL DATA PROTOTYPES
 **********************************************************************************************************************/
  
-[!IF "($errorHookCount > 0) or ($runtimeCalloutCount > 0) or ($transientCalloutCount > 0)"!][!//
+[!IF "$errorHookCount > 0"!][!//
+/**********************************************************************************************************************
+  Det_ErrorHookTable
+**********************************************************************************************************************/
+/**
+  \var    Det_ErrorHookTable
+  \brief  List of functions to be called by the Default Error Tracer in context of each call of Det_ReportError
+*/
 #define DET_START_SEC_CONST_UNSPECIFIED
 #include "Det_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
-[!IF "$errorHookCount > 0"!][!//
 extern CONST(Det_CalloutTableType, DET_CONST) Det_ErrorHookTable[[!"$errorHookCount"!]];
+#define DET_STOP_SEC_CONST_UNSPECIFIED
+#include "Det_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
 [!ENDIF!][!//
 [!IF "$runtimeCalloutCount > 0"!][!//
+/**********************************************************************************************************************
+  Det_RuntimeErrorCalloutTable
+**********************************************************************************************************************/
+/**
+  \var    Det_RuntimeErrorCalloutTable
+  \brief  List of callout functions for the corresponding runtime error handler.
+*/
+#define DET_START_SEC_CONST_UNSPECIFIED
+#include "Det_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
 extern CONST(Det_CalloutTableType, DET_CONST) Det_RuntimeErrorCalloutTable[[!"$runtimeCalloutCount"!]];
+#define DET_STOP_SEC_CONST_UNSPECIFIED
+#include "Det_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
 [!ENDIF!][!//
 [!IF "$transientCalloutCount > 0"!][!//
+/**********************************************************************************************************************
+  Det_TransientFaultCalloutTable
+**********************************************************************************************************************/
+/**
+  \var    Det_TransientFaultCalloutTable
+  \brief  List of callout functions for the corresponding transient fault handler.
+*/
+#define DET_START_SEC_CONST_UNSPECIFIED
+#include "Det_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
 extern CONST(Det_CalloutTableType, DET_CONST) Det_TransientFaultCalloutTable[[!"$transientCalloutCount"!]];
-[!ENDIF!][!//
 #define DET_STOP_SEC_CONST_UNSPECIFIED
 #include "Det_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
 [!ENDIF!][!//
@@ -388,27 +455,12 @@ extern CONST(Det_CalloutTableType, DET_CONST) Det_TransientFaultCalloutTable[[!"
 #define DET_START_SEC_CODE
 #include "Det_MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
 
-[!IF "node:exists(DetNotification)"!][!//
+[!IF "($errorHookCount > 0) or ($runtimeCalloutCount > 0) or ($transientCalloutCount > 0)"!][!//
 [!VAR "seenCallouts" = "'|'"!][!//
-[!LOOP "DetNotification/DetErrorHook/*"!][!//
-[!VAR "fnName" = "string:trim(node:value(.))"!][!//
-[!IF "string-length($fnName) > 0 and not(contains($seenCallouts, concat('|', $fnName, '|')))"!][!//
-[!VAR "seenCallouts" = "concat($seenCallouts, $fnName, '|')"!][!//
-FUNC(Std_ReturnType, DET_CODE) [!"$fnName"!](uint16 ModuleId, uint8 InstanceId, uint8 ApiId, uint8 ErrorId);
-[!ENDIF!][!//
-[!ENDLOOP!][!//
-[!LOOP "DetNotification/DetReportRuntimeErrorCallout/*"!][!//
-[!VAR "fnName" = "string:trim(node:value(.))"!][!//
-[!IF "string-length($fnName) > 0 and not(contains($seenCallouts, concat('|', $fnName, '|')))"!][!//
-[!VAR "seenCallouts" = "concat($seenCallouts, $fnName, '|')"!][!//
-FUNC(Std_ReturnType, DET_CODE) [!"$fnName"!](uint16 ModuleId, uint8 InstanceId, uint8 ApiId, uint8 ErrorId);
-[!ENDIF!][!//
-[!ENDLOOP!][!//
-[!LOOP "DetNotification/DetReportTransientFaultCallout/*"!][!//
-[!VAR "fnName" = "string:trim(node:value(.))"!][!//
-[!IF "string-length($fnName) > 0 and not(contains($seenCallouts, concat('|', $fnName, '|')))"!][!//
-[!VAR "seenCallouts" = "concat($seenCallouts, $fnName, '|')"!][!//
-FUNC(Std_ReturnType, DET_CODE) [!"$fnName"!](uint16 ModuleId, uint8 InstanceId, uint8 ApiId, uint8 ErrorId);
+[!LOOP "text:order(string:split($calloutNames, '|'))"!][!//
+[!IF "string:length(.) > 0 and not(contains($seenCallouts, concat('|', ., '|')))"!][!//
+[!VAR "seenCallouts" = "concat($seenCallouts, ., '|')"!][!//
+FUNC(Std_ReturnType, DET_CODE) [!"."!]( uint16 ModuleId, uint8 InstanceId, uint8 ApiId, uint8 ErrorId );
 [!ENDIF!][!//
 [!ENDLOOP!][!//
 [!ENDIF!][!//
@@ -421,6 +473,10 @@ FUNC(Std_ReturnType, DET_CODE) [!"$fnName"!](uint16 ModuleId, uint8 InstanceId, 
 
 
 [!IF "node:exists(DetGeneral/DetUserConfigFile) and string-length(string:trim(node:value(DetGeneral/DetUserConfigFile))) > 0"!][!//
+/* -----------------------------------------------------------------------------
+    &&&~ User Config File content
+ ----------------------------------------------------------------------------- */
+
 #include "[!"string:trim(node:value(DetGeneral/DetUserConfigFile))"!]"
 [!ENDIF!][!//
 #endif /* DET_CFG_H */[!ENDSELECT!]

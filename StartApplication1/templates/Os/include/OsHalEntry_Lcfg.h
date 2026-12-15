@@ -1,29 +1,30 @@
-[!SELECT "as:modconf('Os')[1]"!][!//
-/**********************************************************************************************************************
- *  FILE DESCRIPTION
- *  -------------------------------------------------------------------------------------------------------------------
- *              File: OsHalEntry_Lcfg.h
- *            Module: Os
- *         Generator: AUTOSAR BSW Configurator (EB Template - audited via davinci-jar-to-eb-template)
- *********************************************************************************************************************/
-
-#if !defined (OS_HAL_ENTRY_LCFG_H)
+[!INCLUDE "Os_Common.m"!][!//
+[!INCLUDE "Os_Vectors.m"!][!//
+#ifndef OS_HAL_ENTRY_LCFG_H
 # define OS_HAL_ENTRY_LCFG_H
-
-/**********************************************************************************************************************
- *  INCLUDES
- *********************************************************************************************************************/
 # include "Std_Types.h"
 # include "Os_Hal_Core_Types.h"
 # include "Os_Hal_Compiler.h"
-
-/**********************************************************************************************************************
- *  GLOBAL CONSTANT MACROS
- *********************************************************************************************************************/
-
+[!MACRO "VectorLabels", "vec"=""!][!//
+[!CALL "Section", "action"="'START'", "part"="$vec"!][!//
+extern uint8 _OS_[!"$vec"!]_START[];
+extern uint8 _OS_[!"$vec"!]_END[];
+[!CALL "Section", "action"="'STOP'", "part"="$vec"!][!//
+[!ENDMACRO!][!//
+[!LOOP "$cores"!][!//
+[!CALL "Core"!][!//
+[!LOOP "text:split('Exception Vector FiqVector',' ')"!][!//
+[!VAR "type" = "'Vector'"!][!VAR "count" = "$irqCount"!][!VAR "part" = "concat('INTVEC_',$tag,'_CONST_UNSPECIFIED')"!][!//
+[!IF ".='Exception'"!][!VAR "part" = "concat('EXCVEC_',$tag,'_CONST_UNSPECIFIED')"!][!VAR "type" = "'Exception'"!][!VAR "count" = "8"!][!//
+[!ELSEIF ".='FiqVector'"!][!VAR "count" = "32"!][!ENDIF!][!//
+[!CALL "Section", "action"="'START'", "part"="$part"!][!//
+extern CONST(Os_Hal_[!"$type"!]TableEntryType, OS_CONST) OsCfg_Hal_Core_[!"$core"!]_[!"."!]Table[[!"num:i($count)"!]];
+[!CALL "Section", "action"="'STOP'", "part"="$part"!][!//
+[!ENDLOOP!][!//
+[!ENDLOOP!][!//
+[!CALL "VectorLabels", "vec"="'INTVEC_CODE'"!][!//
+[!LOOP "$cores"!][!CALL "Core"!][!//
+[!CALL "VectorLabels", "vec"="concat('EXCVEC_',$tag,'_CODE')"!][!//
+[!CALL "VectorLabels", "vec"="concat('INTVEC_',$tag,'_CODE')"!][!//
+[!ENDLOOP!][!//
 #endif /* OS_HAL_ENTRY_LCFG_H */
-
-/**********************************************************************************************************************
- *  END OF FILE: OsHalEntry_Lcfg.h
- *********************************************************************************************************************/
-[!ENDSELECT!][!//
