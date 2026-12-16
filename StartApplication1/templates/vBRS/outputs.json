@@ -1,0 +1,7 @@
+{
+  "outputs": [
+    {"template": "include/vBrsCfg.h", "output": "vBrsCfg.h"},
+    {"template": "include/vBrs_Lcfg.h", "output": "vBrs_Lcfg.h"},
+    {"template": "src/vBrs_Lcfg.c", "output": "vBrs_Lcfg.c"}
+  ]
+}

@@ -61,12 +61,12 @@
         
 /***** CRC Calculation configuration *********************************************************************************/
 
-# define CRC_8_MODE              ([!"node:value(CrcGeneral/Crc8Mode)"!])
-# define CRC_8H2F_MODE           ([!"node:value(CrcGeneral/Crc8H2FMode)"!])
-# define CRC_16_MODE             ([!"node:value(CrcGeneral/Crc16Mode)"!])
-# define CRC_32_MODE             ([!"node:value(CrcGeneral/Crc32Mode)"!])
-# define CRC_32P4_MODE           ([!"node:value(CrcGeneral/Crc32P4Mode)"!])
-# define CRC_64_MODE             ([!"node:value(CrcGeneral/Crc64Mode)"!])
+# define CRC_8_MODE              ([!IF "node:exists(CrcGeneral/Crc8Mode)"!][!"node:value(CrcGeneral/Crc8Mode)"!][!ELSE!]CRC_8_TABLE[!ENDIF!])
+# define CRC_8H2F_MODE           ([!IF "node:exists(CrcGeneral/Crc8H2FMode)"!][!"node:value(CrcGeneral/Crc8H2FMode)"!][!ELSE!]CRC_8H2F_TABLE[!ENDIF!])
+# define CRC_16_MODE             ([!IF "node:exists(CrcGeneral/Crc16Mode)"!][!"node:value(CrcGeneral/Crc16Mode)"!][!ELSE!]CRC_16_TABLE[!ENDIF!])
+# define CRC_32_MODE             ([!IF "node:exists(CrcGeneral/Crc32Mode)"!][!"node:value(CrcGeneral/Crc32Mode)"!][!ELSE!]CRC_32_TABLE[!ENDIF!])
+# define CRC_32P4_MODE           ([!IF "node:exists(CrcGeneral/Crc32P4Mode)"!][!"node:value(CrcGeneral/Crc32P4Mode)"!][!ELSE!]CRC_32P4_TABLE[!ENDIF!])
+# define CRC_64_MODE             ([!IF "node:exists(CrcGeneral/Crc64Mode)"!][!"node:value(CrcGeneral/Crc64Mode)"!][!ELSE!]CRC_64_TABLE[!ENDIF!])
 
 
 /***** Optional API function *****************************************************************************************/
@@ -80,4 +80,3 @@
 /**********************************************************************************************************************
   END OF FILE: Crc_Cfg.h
 **********************************************************************************************************************/[!ENDSELECT!]
-
