@@ -1,4 +1,22 @@
 [!SELECT "as:modconf('vLinkGen')[1]"!][!//
+[!VAR "cBE" = "'0'"!][!//
+[!VAR "cBO" = "'0'"!][!//
+[!VAR "cBHR" = "'0'"!][!//
+[!VAR "cZE" = "'0'"!][!//
+[!VAR "cZZ" = "'0'"!][!//
+[!VAR "cZO" = "'0'"!][!//
+[!VAR "cZT" = "'0'"!][!//
+[!VAR "cZTH" = "'0'"!][!//
+[!VAR "cZHR" = "'0'"!][!//
+[!VAR "cZPO" = "'0'"!][!//
+[!VAR "cIZ" = "'0'"!][!//
+[!VAR "cIO" = "'0'"!][!//
+[!VAR "cIT" = "'0'"!][!//
+[!VAR "cITH" = "'0'"!][!//
+[!VAR "cIHR" = "'0'"!][!//
+[!VAR "cIPO" = "'0'"!][!//
+[!LOOP "as:modconf('vLinkGen')[1]/vLinkGenMemLayout/vLinkGenLogicalVarGroup/*/vLinkGenVarSectionGroup/*"!][!VAR "gInit" = "node:value(vLinkGenVarSectionGroupInit)"!][!VAR "gStage" = "node:value(vLinkGenVarSectionGroupInitStage)"!][!IF "$gInit = 'ZERO_INIT' and $gStage = 'EARLY'"!][!VAR "cZE" = "num:i($cZE + 1)"!][!ENDIF!][!IF "$gInit = 'ZERO_INIT' and $gStage = 'ZERO'"!][!VAR "cZZ" = "num:i($cZZ + 1)"!][!ENDIF!][!IF "$gInit = 'ZERO_INIT' and $gStage = 'ONE'"!][!VAR "cZO" = "num:i($cZO + 1)"!][!ENDIF!][!IF "$gInit = 'ZERO_INIT' and $gStage = 'TWO'"!][!VAR "cZT" = "num:i($cZT + 1)"!][!ENDIF!][!IF "$gInit = 'ZERO_INIT' and $gStage = 'THREE'"!][!VAR "cZTH" = "num:i($cZTH + 1)"!][!ENDIF!][!IF "$gInit = 'ZERO_INIT' and $gStage = 'HARD_RESET'"!][!VAR "cZHR" = "num:i($cZHR + 1)"!][!ENDIF!][!IF "$gInit = 'ZERO_INIT' and $gStage = 'POWER_ON'"!][!VAR "cZPO" = "num:i($cZPO + 1)"!][!ENDIF!][!IF "$gInit = 'INIT' and $gStage = 'ZERO'"!][!VAR "cIZ" = "num:i($cIZ + 1)"!][!ENDIF!][!IF "$gInit = 'INIT' and $gStage = 'ONE'"!][!VAR "cIO" = "num:i($cIO + 1)"!][!ENDIF!][!IF "$gInit = 'INIT' and $gStage = 'TWO'"!][!VAR "cIT" = "num:i($cIT + 1)"!][!ENDIF!][!IF "$gInit = 'INIT' and $gStage = 'THREE'"!][!VAR "cITH" = "num:i($cITH + 1)"!][!ENDIF!][!IF "$gInit = 'INIT' and $gStage = 'HARD_RESET'"!][!VAR "cIHR" = "num:i($cIHR + 1)"!][!ENDIF!][!IF "$gInit = 'INIT' and $gStage = 'POWER_ON'"!][!VAR "cIPO" = "num:i($cIPO + 1)"!][!ENDIF!][!ENDLOOP!][!//
+[!LOOP "as:modconf('vLinkGen')[1]/vLinkGenMemLayout/vLinkGenMemoryRegion/*/vLinkGenMemoryRegionBlock/*"!][!VAR "bStage" = "node:value(vLinkGenMemoryRegionBlockInitStage)"!][!IF "$bStage = 'EARLY'"!][!VAR "cBE" = "num:i($cBE + 1)"!][!ENDIF!][!IF "$bStage = 'ONE'"!][!VAR "cBO" = "num:i($cBO + 1)"!][!ENDIF!][!IF "$bStage = 'HARD_RESET'"!][!VAR "cBHR" = "num:i($cBHR + 1)"!][!ENDIF!][!ENDLOOP!][!//
 /**********************************************************************************************************************
  *  FILE DESCRIPTION
  *  -------------------------------------------------------------------------------------------------------------------
@@ -7,47 +25,62 @@
  *         Generator: AUTOSAR BSW Configurator (EB Template - audited via davinci-jar-to-eb-template)
  *********************************************************************************************************************/
 
-#if !defined (VLINKGEN_CFG_H)
+#ifndef VLINKGEN_CFG_H
 # define VLINKGEN_CFG_H
 
 /**********************************************************************************************************************
  *  INCLUDES
  *********************************************************************************************************************/
-# include "Std_Types.h"
+
+# include "vBrsCfg.h"
+
+/**********************************************************************************************************************
+ *  USER CONFIG FILE
+ *********************************************************************************************************************/
+
+/* User Config File Start */
+
+/* User Config File End */
+
+
+/**********************************************************************************************************************
+ *  USER CONFIG HEADER FILE
+ *********************************************************************************************************************/
+
+
 
 /**********************************************************************************************************************
  *  GLOBAL CONSTANT MACROS
  *********************************************************************************************************************/
-# define VLINKGEN_CFG_MAJOR_VERSION                    (2u)
-# define VLINKGEN_CFG_MINOR_VERSION                    (13u)
 
-# define VLINKGEN_FILE_GENERATION                         [!IF "node:exists(vLinkGenGeneral/vLinkGenFileGeneration)"!][!"vLinkGenGeneral/vLinkGenFileGeneration"!][!ELSE!]STANDARD[!ENDIF!]
-# define VLINKGEN_64_BIT_MEMORY_MODE                      [!IF "node:exists(vLinkGenGeneral/vLinkGen64BitMemoryMode)"!][!IF "vLinkGenGeneral/vLinkGen64BitMemoryMode = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define VLINKGEN_GENERATION                              [!IF "node:exists(vLinkGenPublishedInformation/vLinkGenGeneration)"!](([!"vLinkGenPublishedInformation/vLinkGenGeneration"!]u))[!ELSE!](0u)[!ENDIF!]
-# define VLINKGEN_DEFAULT_CONST_GROUP_ALIGNMENT           [!IF "node:exists(vLinkGenPublishedInformation/vLinkGenDefaultConstGroupAlignment)"!](([!"vLinkGenPublishedInformation/vLinkGenDefaultConstGroupAlignment"!]u))[!ELSE!](0u)[!ENDIF!]
-# define VLINKGEN_DEFAULT_VAR_GROUP_ALIGNMENT             [!IF "node:exists(vLinkGenPublishedInformation/vLinkGenDefaultVarGroupAlignment)"!](([!"vLinkGenPublishedInformation/vLinkGenDefaultVarGroupAlignment"!]u))[!ELSE!](0u)[!ENDIF!]
-# define VLINKGEN_DUPLICATED_LABELS                       [!IF "node:exists(vLinkGenPublishedInformation/vLinkGenDuplicatedLabels)"!][!IF "vLinkGenPublishedInformation/vLinkGenDuplicatedLabels = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define VLINKGEN_NUM_OF_LINKER_CODE_SECTION              ([!"num:i(count(vLinkGenMemLayout/vLinkGenLinkerSections/vLinkGenLinkerCodeSection/*))"!]u)
-# define VLINKGEN_NUM_OF_LINKER_CONST_SECTION             ([!"num:i(count(vLinkGenMemLayout/vLinkGenLinkerSections/vLinkGenLinkerConstSection/*))"!]u)
-# define VLINKGEN_NUM_OF_LINKER_VAR_SECTION               ([!"num:i(count(vLinkGenMemLayout/vLinkGenLinkerSections/vLinkGenLinkerVarSection/*))"!]u)
-# define VLINKGEN_NUM_OF_LINKER_STACK_SECTION             ([!"num:i(count(vLinkGenMemLayout/vLinkGenLinkerSections/vLinkGenLinkerStackSection/*))"!]u)
-# define VLINKGEN_NUM_OF_LINKER_SPEC_SECTION              ([!"num:i(count(vLinkGenMemLayout/vLinkGenLinkerSections/vLinkGenLinkerSpecSection/*))"!]u)
-# define VLINKGEN_NUM_OF_LOGICAL_CONST_GROUP              ([!"num:i(count(vLinkGenMemLayout/vLinkGenLogicalConstGroup/*))"!]u)
-# define VLINKGEN_NUM_OF_LOGICAL_VAR_GROUP                ([!"num:i(count(vLinkGenMemLayout/vLinkGenLogicalVarGroup/*))"!]u)
-# define VLINKGEN_NUM_OF_LOGICAL_SYMBOL_GROUP             ([!"num:i(count(vLinkGenMemLayout/vLinkGenLogicalSymbolGroup/*))"!]u)
-# define VLINKGEN_NUM_OF_LOGICAL_USER_GROUP               ([!"num:i(count(vLinkGenMemLayout/vLinkGenLogicalUserGroup/*))"!]u)
-# define VLINKGEN_NUM_OF_MEMORY_REGION                    ([!"num:i(count(vLinkGenMemLayout/vLinkGenMemoryRegion/*))"!]u)
-# define VLINKGEN_NUM_OF_REGION_BLOCK_FLAG                ([!"num:i(count(vLinkGenPublishedInformation/vLinkGenRegionBlockFlags/vLinkGenRegionBlockFlag/*))"!]u)
-# define VLINKGEN_NUM_OF_LOGICAL_CONST_GROUP_FLAG         ([!"num:i(count(vLinkGenPublishedInformation/vLinkGenLogicalConstGroupFlags/vLinkGenLogicalConstGroupFlag/*))"!]u)
-# define VLINKGEN_NUM_OF_CONST_GROUP_FLAG                 ([!"num:i(count(vLinkGenPublishedInformation/vLinkGenConstGroupFlags/vLinkGenConstGroupFlag/*))"!]u)
-# define VLINKGEN_NUM_OF_CONST_SECTION_FLAG               ([!"num:i(count(vLinkGenPublishedInformation/vLinkGenConstSectionFlags/vLinkGenConstSectionFlag/*))"!]u)
-# define VLINKGEN_NUM_OF_LOGICAL_VAR_GROUP_FLAG           ([!"num:i(count(vLinkGenPublishedInformation/vLinkGenLogicalVarGroupFlags/vLinkGenLogicalVarGroupFlag/*))"!]u)
-# define VLINKGEN_NUM_OF_VAR_GROUP_FLAG                   ([!"num:i(count(vLinkGenPublishedInformation/vLinkGenVarGroupFlags/vLinkGenVarGroupFlag/*))"!]u)
-# define VLINKGEN_NUM_OF_VAR_SECTION_FLAG                 ([!"num:i(count(vLinkGenPublishedInformation/vLinkGenVarSectionFlags/vLinkGenVarSectionFlag/*))"!]u)
-# define VLINKGEN_NUM_OF_SPEC_SECTION_FLAG                ([!"num:i(count(vLinkGenPublishedInformation/vLinkGenSpecSectionFlags/vLinkGenSpecSectionFlag/*))"!]u)
-# define VLINKGEN_NUM_OF_VARIANT                          ([!"num:i(count(vLinkGenVariantHandling/vLinkGenVariant/*))"!]u)
-# define VLINKGEN_NUM_OF_CONST_CONTENT_TYPE               ([!"num:i(count(vLinkGenContentTypes/vLinkGenConstContentType/*))"!]u)
-# define VLINKGEN_NUM_OF_VAR_CONTENT_TYPE                 ([!"num:i(count(vLinkGenContentTypes/vLinkGenVarContentType/*))"!]u)
+/*! Configuration major version identification. */
+# define VLINKGEN_CFG_MAJOR_VERSION                   2u
+/*! Configuration minor version identification. */
+# define VLINKGEN_CFG_MINOR_VERSION                   19u
+
+[!IF "vLinkGenGeneral/vLinkGen64BitMemoryMode = 'true'"!]#define VLINKGEN_CFG_64BIT_MODE_ENABLED[!ELSE!]/* 64bit support is disabled (#define VLINKGEN_CFG_64BIT_MODE_ENABLED) */[!ENDIF!]
+
+/* Number of entries for different initialization tables */
+# define VLINKGEN_CFG_NUM_ZERO_INIT_EARLY_BLOCKS      [!num:i($cBE + 1)!]u 
+# define VLINKGEN_CFG_NUM_ZERO_INIT_ONE_BLOCKS        [!num:i($cBO + 1)!]u 
+# define VLINKGEN_CFG_NUM_ZERO_INIT_HARD_RESET_BLOCKS [!num:i($cBHR + 1)!]u 
+# define VLINKGEN_CFG_NUM_ZERO_INIT_EARLY_GROUPS      [!num:i($cZE + 1)!]u 
+# define VLINKGEN_CFG_NUM_ZERO_INIT_ZERO_GROUPS       [!num:i($cZZ + 1)!]u 
+# define VLINKGEN_CFG_NUM_ZERO_INIT_ONE_GROUPS        [!num:i($cZO + 1)!]u 
+# define VLINKGEN_CFG_NUM_ZERO_INIT_TWO_GROUPS        [!num:i($cZT + 1)!]u 
+# define VLINKGEN_CFG_NUM_ZERO_INIT_THREE_GROUPS      [!num:i($cZTH + 1)!]u 
+# define VLINKGEN_CFG_NUM_ZERO_INIT_HARD_RESET_GROUPS [!num:i($cZHR + 1)!]u 
+# define VLINKGEN_CFG_NUM_ZERO_INIT_POWER_ON_GROUPS   [!num:i($cZPO + 1)!]u 
+# define VLINKGEN_CFG_NUM_INIT_ZERO_GROUPS            [!num:i($cIZ + 1)!]u 
+# define VLINKGEN_CFG_NUM_INIT_ONE_GROUPS             [!num:i($cIO + 1)!]u 
+# define VLINKGEN_CFG_NUM_INIT_TWO_GROUPS             [!num:i($cIT + 1)!]u 
+# define VLINKGEN_CFG_NUM_INIT_THREE_GROUPS           [!num:i($cITH + 1)!]u 
+# define VLINKGEN_CFG_NUM_INIT_HARD_RESET_GROUPS      [!num:i($cIHR + 1)!]u 
+# define VLINKGEN_CFG_NUM_INIT_POWER_ON_GROUPS        [!num:i($cIPO + 1)!]u 
+
+/**********************************************************************************************************************
+ *  GLOBAL FUNCTION MACROS
+ *********************************************************************************************************************/
 
 #endif /* VLINKGEN_CFG_H */
 

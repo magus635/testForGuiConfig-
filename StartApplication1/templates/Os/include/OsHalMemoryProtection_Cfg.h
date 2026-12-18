@@ -1,27 +1,14 @@
-[!SELECT "as:modconf('Os')[1]"!][!//
-/**********************************************************************************************************************
- *  FILE DESCRIPTION
- *  -------------------------------------------------------------------------------------------------------------------
- *              File: OsHalMemoryProtection_Cfg.h
- *            Module: Os
- *         Generator: AUTOSAR BSW Configurator (EB Template - audited via davinci-jar-to-eb-template)
- *********************************************************************************************************************/
-
-#if !defined (OS_HAL_MEMORYPROTECTION_CFG_H)
+#ifndef OS_HAL_MEMORYPROTECTION_CFG_H
 # define OS_HAL_MEMORYPROTECTION_CFG_H
-
-/**********************************************************************************************************************
- *  INCLUDES
- *********************************************************************************************************************/
-# include "Std_Types.h"
-
-/**********************************************************************************************************************
- *  GLOBAL CONSTANT MACROS
- *********************************************************************************************************************/
-
+# define OS_HAL_MP_STACK_REGION_NUMBER (0uL)
+# define OS_HAL_MP_STACK_REGION_NUMBER_ASM 0
+# define OS_HAL_MP_STACK_PROTECTION_REGION_0_NUMBER (1)
+# define OS_HAL_MP_STACK_PROTECTION_REGION_1_NUMBER (2)
+# define OS_HAL_ASM_MP_STACK_REGION_NUMBER 0
+# define OS_HAL_ASM_MP_STACK_PROTECTION_REGION_0_NUMBER 1
+# define OS_HAL_ASM_MP_STACK_PROTECTION_REGION_1_NUMBER 2
+[!FOR "i"="0" TO "7"!][!//
+# define OS_HAL_MP_MAIR[!"num:i(floor($i div 4))"!]_ATTR[!"$i"!] (0)
+[!ENDFOR!][!//
+# define OS_HAL_CONTEXT_MP_STACK_ATTRIDX (0)
 #endif /* OS_HAL_MEMORYPROTECTION_CFG_H */
-
-/**********************************************************************************************************************
- *  END OF FILE: OsHalMemoryProtection_Cfg.h
- *********************************************************************************************************************/
-[!ENDSELECT!][!//

@@ -1,52 +1,6 @@
 [!SELECT "as:modconf('CanTrcv')[1]"!][!//
-[!IF "not(node:exists(CanTrcvGeneral))"!][!ERROR "CanTrcvGeneral container is missing in CanTrcv configuration"!][!ENDIF!][!//
-[!IF "not(node:exists(CanTrcvConfigSet))"!][!ERROR "CanTrcvConfigSet container is missing in CanTrcv configuration"!][!ENDIF!][!//
-[!VAR "channelCount" = "num:i(count(CanTrcvConfigSet/CanTrcvChannel/*))"!][!//
-[!VAR "hwPnSupport" = "'STD_OFF'"!][!//
-[!VAR "useIcu" = "'STD_OFF'"!][!//
-[!VAR "useExtendedWuSrc" = "'STD_OFF'"!][!//
-[!VAR "hasAnyWakeupSource" = "'false'"!][!//
-[!VAR "allChSync" = "'true'"!][!//
-[!IF "$channelCount = 0"!][!VAR "allChSync" = "'false'"!][!ENDIF!][!//
-[!LOOP "CanTrcvConfigSet/CanTrcvChannel/*"!][!//
-  [!IF "CanTrcvHwPnSupport = 'true'"!][!//
-    [!VAR "hwPnSupport" = "'STD_ON'"!][!//
-  [!ENDIF!][!//
-  [!IF "node:exists(CanTrcvIcuChannelRef) and node:refvalid(CanTrcvIcuChannelRef)"!][!//
-    [!VAR "useIcu" = "'STD_ON'"!][!//
-  [!ENDIF!][!//
-  [!IF "(node:exists(CanTrcvPorWakeupSourceRef) and node:refvalid(CanTrcvPorWakeupSourceRef)) or (node:exists(CanTrcvSyserrWakeupSourceRef) and node:refvalid(CanTrcvSyserrWakeupSourceRef))"!][!//
-    [!VAR "useExtendedWuSrc" = "'STD_ON'"!][!//
-  [!ENDIF!][!//
-  [!IF "node:exists(CanTrcvWakeupSourceRef) and node:refvalid(CanTrcvWakeupSourceRef)"!][!//
-    [!VAR "hasAnyWakeupSource" = "'true'"!][!//
-  [!ENDIF!][!//
-  [!VAR "chSync" = "'false'"!][!//
-  [!IF "node:exists(CanTrcvAccess/CanTrcvSpiSequence)"!][!//
-    [!IF "CanTrcvAccess/CanTrcvSpiSequence/CanTrcvSpiAccessSynchronous = 'true'"!][!//
-      [!VAR "chSync" = "'true'"!][!//
-    [!ENDIF!][!//
-    [!VAR "seqAccCount" = "num:i(count(CanTrcvAccess/CanTrcvSpiSequence/CanTrcvSpiSequenceAccess/*))"!][!//
-    [!IF "$seqAccCount > 0"!][!//
-      [!VAR "anySeqAsync" = "'false'"!][!//
-      [!LOOP "CanTrcvAccess/CanTrcvSpiSequence/CanTrcvSpiSequenceAccess/*"!][!//
-        [!IF "CanTrcvSpiAccessSynchronous != 'true'"!][!//
-          [!VAR "anySeqAsync" = "'true'"!][!//
-        [!ENDIF!][!//
-      [!ENDLOOP!][!//
-      [!IF "$anySeqAsync = 'true'"!][!//
-        [!VAR "chSync" = "'false'"!][!//
-      [!ELSE!][!//
-        [!VAR "chSync" = "'true'"!][!//
-      [!ENDIF!][!//
-    [!ENDIF!][!//
-  [!ENDIF!][!//
-  [!IF "$chSync != 'true'"!][!//
-    [!VAR "allChSync" = "'false'"!][!//
-  [!ENDIF!][!//
-[!ENDLOOP!][!//
-[!VAR "spiAccessSync" = "'STD_OFF'"!][!//
-[!IF "$allChSync = 'true'"!][!VAR "spiAccessSync" = "'STD_ON'"!][!ENDIF!][!//
+[!INCLUDE "CanTrcv_Tle9255_Common.m"!][!//
+[!INCLUDE "CanTrcv_Tle9255_Spi.m"!][!//
 /**********************************************************************************************************************
  *  FILE DESCRIPTION
  *  -------------------------------------------------------------------------------------------------------------------
@@ -92,7 +46,7 @@
 /* PRQA S 5087 1 */ /* MD_MSR_19.1 */
 #include "MemMap.h"
 
-[!LOOP "node:order(CanTrcvConfigSet/CanTrcvChannel/*, 'CanTrcvChannelId')"!][!//
+[!LOOP "$channels"!][!//
 FUNC(void, CANTRCV_30_TLE9255_CODE) CanTrcv_30_Tle9255_SpiIndicationN_[!"node:name(.)"!](void)
 {
   CanTrcv_30_Tle9255_SpiIndication(CanTrcv_30_Tle9255_[!"node:name(.)"!]);
@@ -166,12 +120,12 @@ FUNC(void, CANTRCV_30_TLE9255_CODE) CanTrcv_30_Tle9255_SpiIndicationL_[!"node:na
 CONST(CanTrcv_30_Tle9255_ChannelType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_Channel[[!"$channelCount"!]] = {  /* PRQA S 1514, 1533 */  /* MD_CSL_ObjectOnlyAccessedOnce */
   /* Index     IcuChannelOfChannel                 IcuChannelSetOfChannel */
 [!VAR "chIdx" = "num:i(0)"!][!//
-[!LOOP "node:order(CanTrcvConfigSet/CanTrcvChannel/*, 'CanTrcvChannelId')"!][!//
-  [!IF "node:exists(CanTrcvIcuChannelRef) and node:refvalid(CanTrcvIcuChannelRef)"!][!//
+[!LOOP "$channels"!][!//
+  [!IF "node:exists(CanTrcvIcuChannelRef) and node:refvalid(CanTrcvIcuChannelRef) = 'true'"!][!//
     [!VAR "icuSym" = "concat('IcuConf_IcuChannel_', node:name(node:ref(CanTrcvIcuChannelRef)))"!][!//
     [!VAR "icuSet" = "'TRUE'"!][!//
   [!ELSE!][!//
-    [!VAR "icuSym" = "'0u'"!][!//
+  [!VAR "icuSym" = "'(Icu_ChannelType) 0xFFFFFFFFu'"!][!//
     [!VAR "icuSet" = "'FALSE'"!][!//
   [!ENDIF!][!//
   { /* [!"$chIdx"!] */ [!"$icuSym"!], [!"$icuSet"!] }[!IF "$chIdx < ($channelCount - 1)"!],[!ENDIF!]
@@ -194,7 +148,7 @@ CONST(CanTrcv_30_Tle9255_ChannelType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle92
 CONST(CanTrcv_30_Tle9255_ChannelUsedType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_ChannelUsed[[!"$channelCount"!]] = {  /* PRQA S 1514, 1533 */  /* MD_CSL_ObjectOnlyAccessedOnce */
   /* Index     ChannelUsed  */
 [!VAR "chIdx" = "num:i(0)"!][!//
-[!LOOP "node:order(CanTrcvConfigSet/CanTrcvChannel/*, 'CanTrcvChannelId')"!][!//
+[!LOOP "$channels"!][!//
   /* [!"$chIdx"!] */ [!IF "CanTrcvChannelUsed = 'false'"!]FALSE[!ELSE!]TRUE[!ENDIF!][!IF "$chIdx < ($channelCount - 1)"!],[!ENDIF!]
 [!VAR "chIdx" = "num:i($chIdx + 1)"!][!//
 [!ENDLOOP!][!//
@@ -229,7 +183,7 @@ CONST(CanTrcv_30_Tle9255_ChannelUsedType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_T
 CONST(CanTrcv_30_Tle9255_PnCfgType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_PnCfg[[!"$channelCount"!]] = {  /* PRQA S 1514, 1533 */  /* MD_CSL_ObjectOnlyAccessedOnce */
     /* Index    Baudrate                       CanId0                               CanId1  CanId2  CanId3  CanIdMask0                            CanIdMask1  CanIdMask2  CanIdMask3  DlcControl */
 [!VAR "chIdx" = "num:i(0)"!][!//
-[!LOOP "node:order(CanTrcvConfigSet/CanTrcvChannel/*, 'CanTrcvChannelId')"!][!//
+[!LOOP "$channels"!][!//
   [!VAR "baudKbps" = "num:i(500)"!][!//
   [!VAR "baudCode" = "num:i(4)"!][!//
   [!VAR "isExt" = "'false'"!][!//
@@ -244,6 +198,7 @@ CONST(CanTrcv_30_Tle9255_PnCfgType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255
     [!ELSEIF "$baudKbps = 250"!][!VAR "baudCode" = "num:i(3)"!][!//
     [!ELSEIF "$baudKbps = 500"!][!VAR "baudCode" = "num:i(4)"!][!//
     [!ELSEIF "$baudKbps = 1000"!][!VAR "baudCode" = "num:i(5)"!][!//
+    [!ELSE!][!ERROR!]Unsupported TLE9255 PN baudrate [!"$baudKbps"!] kbit/s on [!"node:name(.)"!][!ENDERROR!][!//
     [!ENDIF!][!//
     [!IF "CanTrcvPartialNetwork/CanTrcvPnCanIdIsExtended = 'true'"!][!//
       [!VAR "isExt" = "'true'"!][!//
@@ -303,7 +258,7 @@ CONST(CanTrcv_30_Tle9255_PnCfgType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255
 CONST(CanTrcv_30_Tle9255_PnEnabledType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_PnEnabled[[!"$channelCount"!]] = {  /* PRQA S 1514, 1533 */  /* MD_CSL_ObjectOnlyAccessedOnce */
   /* Index     PnEnabled  */
 [!VAR "chIdx" = "num:i(0)"!][!//
-[!LOOP "node:order(CanTrcvConfigSet/CanTrcvChannel/*, 'CanTrcvChannelId')"!][!//
+[!LOOP "$channels"!][!//
   /* [!"$chIdx"!] */ [!IF "node:exists(CanTrcvPartialNetwork) and CanTrcvPartialNetwork/CanTrcvPnEnabled = 'true'"!]TRUE[!ELSE!]FALSE[!ENDIF!][!IF "$chIdx < ($channelCount - 1)"!],[!ENDIF!]
 [!VAR "chIdx" = "num:i($chIdx + 1)"!][!//
 [!ENDLOOP!][!//
@@ -337,7 +292,7 @@ CONST(CanTrcv_30_Tle9255_PnEnabledType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle
 CONST(CanTrcv_30_Tle9255_PnPayloadCfgType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_PnPayloadCfg[[!"$channelCount"!]] = {  /* PRQA S 1514, 1533 */  /* MD_CSL_ObjectOnlyAccessedOnce */
     /* Index    DataMask0  DataMask1  DataMask2  DataMask3  DataMask4  DataMask5  DataMask6  DataMask7 */
 [!VAR "chIdx" = "num:i(0)"!][!//
-[!LOOP "node:order(CanTrcvConfigSet/CanTrcvChannel/*, 'CanTrcvChannelId')"!][!//
+[!LOOP "$channels"!][!//
   [!VAR "dm0" = "num:i(0)"!][!VAR "dm1" = "num:i(0)"!][!VAR "dm2" = "num:i(0)"!][!VAR "dm3" = "num:i(0)"!][!//
   [!VAR "dm4" = "num:i(0)"!][!VAR "dm5" = "num:i(0)"!][!VAR "dm6" = "num:i(0)"!][!VAR "dm7" = "num:i(0)"!][!//
   [!LOOP "CanTrcvPartialNetwork/CanTrcvPnFrameDataMaskSpec/*"!][!//
@@ -380,32 +335,19 @@ CONST(CanTrcv_30_Tle9255_PnPayloadCfgType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_
 CONST(CanTrcv_30_Tle9255_SpiChannelCfgType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_SpiChannelCfg[[!"$channelCount"!]] = {  /* PRQA S 1514, 1533 */  /* MD_CSL_ObjectOnlyAccessedOnce */
     /* Index    CanTrcvSpiChRWData_0             CanTrcvSpiChRWData_1             CanTrcvSpiChRWData_2            */
 [!VAR "chIdx" = "num:i(0)"!][!//
-[!LOOP "node:order(CanTrcvConfigSet/CanTrcvChannel/*, 'CanTrcvChannelId')"!][!//
-  [!VAR "spiCh0" = "'0xFFu'"!][!VAR "spiCh1" = "'0xFFu'"!][!VAR "spiCh2" = "'0xFFu'"!][!//
-  [!VAR "foundLarge" = "'false'"!][!//
-  [!LOOP "CanTrcvAccess/CanTrcvSpiSequence/CanTrcvSpiSequenceAccess/*"!][!//
-    [!IF "$foundLarge = 'false' and (CanTrcvSpiSequenceIdentifier = 'SeqRWDataLarge' or node:name(.) = 'SeqRWDataLarge')"!][!//
-      [!VAR "foundLarge" = "'true'"!][!//
-      [!IF "node:exists(CanTrcvSpiSequenceName) and node:refvalid(CanTrcvSpiSequenceName)"!][!//
-        [!VAR "spiChIdx" = "num:i(0)"!][!//
-        [!LOOP "node:ref(CanTrcvSpiSequenceName)/SpiJobAssignment/*"!][!//
-          [!IF "node:refvalid(.)"!][!//
-            [!LOOP "node:order(node:ref(.)/SpiChannelList/*, 'SpiChannelIndex')"!][!//
-              [!IF "node:exists(SpiChannelAssignment) and node:refvalid(SpiChannelAssignment)"!][!//
-                [!VAR "spiChSym" = "concat('SpiConf_SpiChannel_', node:name(node:ref(SpiChannelAssignment)))"!][!//
-                [!IF "$spiChIdx = 0"!][!VAR "spiCh0" = "$spiChSym"!][!//
-                [!ELSEIF "$spiChIdx = 1"!][!VAR "spiCh1" = "$spiChSym"!][!//
-                [!ELSEIF "$spiChIdx = 2"!][!VAR "spiCh2" = "$spiChSym"!][!//
-                [!ENDIF!][!//
-                [!VAR "spiChIdx" = "num:i($spiChIdx + 1)"!][!//
-              [!ENDIF!][!//
-            [!ENDLOOP!][!//
-          [!ENDIF!][!//
-        [!ENDLOOP!][!//
-      [!ENDIF!][!//
-    [!ENDIF!][!//
-  [!ENDLOOP!][!//
-  { /* [!"$chIdx"!] */ [!"$spiCh0"!], [!"$spiCh1"!], [!"$spiCh2"!] }[!IF "$chIdx < ($channelCount - 1)"!],[!ENDIF!]
+[!LOOP "$channels"!][!//
+  [!CALL "CanTrcv_ReadSpiChannels", "role" = "'SeqRWDataLarge'", "expectedJobs" = "3"!][!//
+  [!VAR "largeSpiChannelPaths" = "$spiChannelPaths"!][!//
+  [!VAR "largeSpiChannelSymbols" = "$spiChannelSymbols"!][!//
+  [!CALL "CanTrcv_ReadSpiChannels", "role" = "'SeqRWDataMedium'", "expectedJobs" = "2"!][!//
+  [!IF "not(starts-with($largeSpiChannelPaths, $spiChannelPaths))"!][!//
+    [!ERROR!]SeqRWDataMedium must use the first two SPI channels of SeqRWDataLarge on [!"node:name(.)"!][!ENDERROR!][!//
+  [!ENDIF!][!//
+  [!CALL "CanTrcv_ReadSpiChannels", "role" = "'SeqRWDataNormal'", "expectedJobs" = "1"!][!//
+  [!IF "not(starts-with($largeSpiChannelPaths, $spiChannelPaths))"!][!//
+    [!ERROR!]SeqRWDataNormal must use the first SPI channel of SeqRWDataLarge on [!"node:name(.)"!][!ENDERROR!][!//
+  [!ENDIF!][!//
+  { /* [!"$chIdx"!] */ [!"$largeSpiChannelSymbols"!] }[!IF "$chIdx < ($channelCount - 1)"!],[!ENDIF!]
 [!VAR "chIdx" = "num:i($chIdx + 1)"!][!//
 [!ENDLOOP!][!//
 };
@@ -432,20 +374,13 @@ CONST(CanTrcv_30_Tle9255_SpiChannelCfgType, CANTRCV_30_TLE9255_CONST) CanTrcv_30
 CONST(CanTrcv_30_Tle9255_SpiSequenceCfgType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_SpiSequenceCfg[[!"$channelCount"!]] = {  /* PRQA S 1514, 1533 */  /* MD_CSL_ObjectOnlyAccessedOnce */
     /* Index    CanTrcvSeqRWDataLarge                  CanTrcvSeqRWDataMedium                  CanTrcvSeqRWDataNormal                 */
 [!VAR "chIdx" = "num:i(0)"!][!//
-[!LOOP "node:order(CanTrcvConfigSet/CanTrcvChannel/*, 'CanTrcvChannelId')"!][!//
-  [!VAR "seqL" = "'0xFFu'"!][!VAR "seqM" = "'0xFFu'"!][!VAR "seqN" = "'0xFFu'"!][!//
-  [!LOOP "CanTrcvAccess/CanTrcvSpiSequence/CanTrcvSpiSequenceAccess/*"!][!//
-    [!VAR "seqId" = "node:value(CanTrcvSpiSequenceIdentifier)"!][!//
-    [!IF "string-length(string($seqId)) = 0"!][!VAR "seqId" = "node:name(.)"!][!ENDIF!][!//
-    [!IF "node:exists(CanTrcvSpiSequenceName) and node:refvalid(CanTrcvSpiSequenceName)"!][!//
-      [!VAR "seqSym" = "concat('SpiConf_SpiSequence_', node:name(node:ref(CanTrcvSpiSequenceName)))"!][!//
-      [!IF "$seqId = 'SeqRWDataLarge'"!][!VAR "seqL" = "$seqSym"!][!//
-      [!ELSEIF "$seqId = 'SeqRWDataMedium'"!][!VAR "seqM" = "$seqSym"!][!//
-      [!ELSEIF "$seqId = 'SeqRWDataNormal'"!][!VAR "seqN" = "$seqSym"!][!//
-      [!ENDIF!][!//
-    [!ENDIF!][!//
-  [!ENDLOOP!][!//
-  { /* [!"$chIdx"!] */ [!"$seqL"!], [!"$seqM"!], [!"$seqN"!] }[!IF "$chIdx < ($channelCount - 1)"!],[!ENDIF!]
+[!LOOP "$channels"!][!//
+  [!SELECT "CanTrcvAccess/CanTrcvSpiSequence"!][!//
+    [!VAR "seqL" = "node:ref(CanTrcvSpiSequenceAccess/*[CanTrcvSpiSequenceIdentifier = 'SeqRWDataLarge']/CanTrcvSpiSequenceName)"!][!//
+    [!VAR "seqM" = "node:ref(CanTrcvSpiSequenceAccess/*[CanTrcvSpiSequenceIdentifier = 'SeqRWDataMedium']/CanTrcvSpiSequenceName)"!][!//
+    [!VAR "seqN" = "node:ref(CanTrcvSpiSequenceAccess/*[CanTrcvSpiSequenceIdentifier = 'SeqRWDataNormal']/CanTrcvSpiSequenceName)"!][!//
+  [!ENDSELECT!][!//
+  { /* [!"$chIdx"!] */ SpiConf_SpiSequence_[!"node:name($seqL)"!], SpiConf_SpiSequence_[!"node:name($seqM)"!], SpiConf_SpiSequence_[!"node:name($seqN)"!] }[!IF "$chIdx < ($channelCount - 1)"!],[!ENDIF!]
 [!VAR "chIdx" = "num:i($chIdx + 1)"!][!//
 [!ENDLOOP!][!//
 };
@@ -464,7 +399,7 @@ CONST(CanTrcv_30_Tle9255_SpiSequenceCfgType, CANTRCV_30_TLE9255_CONST) CanTrcv_3
 CONST(CanTrcv_30_Tle9255_WakeupByBusUsedType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_WakeupByBusUsed[[!"$channelCount"!]] = {  /* PRQA S 1514, 1533 */  /* MD_CSL_ObjectOnlyAccessedOnce */
   /* Index     WakeupByBusUsed  */
 [!VAR "chIdx" = "num:i(0)"!][!//
-[!LOOP "node:order(CanTrcvConfigSet/CanTrcvChannel/*, 'CanTrcvChannelId')"!][!//
+[!LOOP "$channels"!][!//
   /* [!"$chIdx"!] */ [!IF "CanTrcvWakeupByBusUsed = 'true'"!]TRUE[!ELSE!]FALSE[!ENDIF!][!IF "$chIdx < ($channelCount - 1)"!],[!ENDIF!]
 [!VAR "chIdx" = "num:i($chIdx + 1)"!][!//
 [!ENDLOOP!][!//
@@ -477,27 +412,21 @@ CONST(CanTrcv_30_Tle9255_WakeupByBusUsedType, CANTRCV_30_TLE9255_CONST) CanTrcv_
 /**********************************************************************************************************************
   CanTrcv_30_Tle9255_WakeupSource
 **********************************************************************************************************************/
-[!IF "$hasAnyWakeupSource = 'true'"!][!//
-#define CANTRCV_30_TLE9255_START_SEC_CONST_UNSPECIFIED
-[!ELSE!][!//
-#define CANTRCV_30_TLE9255_START_SEC_CONST_8BIT
-[!ENDIF!][!//
+#define CANTRCV_30_TLE9255_START_SEC_CONST_[!"$busWakeupBits"!]BIT
 /*lint -save -esym(961, 19.1) */
 #include "MemMap.h"  /* PRQA S 5087 */  /* MD_MSR_MemMap */
 /*lint -restore */
 CONST(CanTrcv_30_Tle9255_WakeupSourceType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_WakeupSource[[!"$channelCount"!]] = {  /* PRQA S 1514, 1533 */  /* MD_CSL_ObjectOnlyAccessedOnce */
   /* Index     WakeupSource  */
 [!VAR "chIdx" = "num:i(0)"!][!//
-[!LOOP "node:order(CanTrcvConfigSet/CanTrcvChannel/*, 'CanTrcvChannelId')"!][!//
-  /* [!"$chIdx"!] */ [!IF "node:exists(CanTrcvWakeupSourceRef) and node:refvalid(CanTrcvWakeupSourceRef)"!]((EcuM_WakeupSourceType)1u << EcuMConf_EcuMWakeupSource_[!"node:name(node:ref(CanTrcvWakeupSourceRef))"!])[!ELSE!]0x00u[!ENDIF!][!IF "$chIdx < ($channelCount - 1)"!],[!ENDIF!]
+[!LOOP "$channels"!][!//
+  [!CALL "CanTrcv_WakeupMask", "source" = "node:ref(CanTrcvWakeupSourceRef)",
+    "required" = "CanTrcvWakeupByBusUsed = 'true' or CanTrcvHwPnSupport = 'true'", "refName" = "'CanTrcvWakeupSourceRef'"!][!//
+  /* [!"$chIdx"!] */ 0x[!"text:toupper(substring-after(num:inttohex($wakeMask, num:i($busWakeupBits div 4)), '0x'))"!]u[!IF "$chIdx < ($channelCount - 1)"!],[!ENDIF!]
 [!VAR "chIdx" = "num:i($chIdx + 1)"!][!//
 [!ENDLOOP!][!//
 };
-[!IF "$hasAnyWakeupSource = 'true'"!][!//
-#define CANTRCV_30_TLE9255_STOP_SEC_CONST_UNSPECIFIED
-[!ELSE!][!//
-#define CANTRCV_30_TLE9255_STOP_SEC_CONST_8BIT
-[!ENDIF!][!//
+#define CANTRCV_30_TLE9255_STOP_SEC_CONST_[!"$busWakeupBits"!]BIT
 /*lint -save -esym(961, 19.1) */
 #include "MemMap.h"  /* PRQA S 5087 */  /* MD_MSR_MemMap */
 /*lint -restore */
@@ -506,19 +435,21 @@ CONST(CanTrcv_30_Tle9255_WakeupSourceType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_
 /**********************************************************************************************************************
   CanTrcv_30_Tle9255_WuSrcPor
 **********************************************************************************************************************/
-#define CANTRCV_30_TLE9255_START_SEC_CONST_UNSPECIFIED
+#define CANTRCV_30_TLE9255_START_SEC_CONST_[!"$porWakeupBits"!]BIT
 /*lint -save -esym(961, 19.1) */
 #include "MemMap.h"  /* PRQA S 5087 */  /* MD_MSR_MemMap */
 /*lint -restore */
 CONST(CanTrcv_30_Tle9255_WuSrcPorType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_WuSrcPor[[!"$channelCount"!]] = {  /* PRQA S 1514, 1533 */  /* MD_CSL_ObjectOnlyAccessedOnce */
   /* Index     WuSrcPor  */
 [!VAR "chIdx" = "num:i(0)"!][!//
-[!LOOP "node:order(CanTrcvConfigSet/CanTrcvChannel/*, 'CanTrcvChannelId')"!][!//
-  /* [!"$chIdx"!] */ [!IF "node:exists(CanTrcvPorWakeupSourceRef) and node:refvalid(CanTrcvPorWakeupSourceRef)"!]((EcuM_WakeupSourceType)1u << EcuMConf_EcuMWakeupSource_[!"node:name(node:ref(CanTrcvPorWakeupSourceRef))"!])[!ELSE!]((EcuM_WakeupSourceType)0x00u)[!ENDIF!][!IF "$chIdx < ($channelCount - 1)"!],[!ENDIF!]
+[!LOOP "$channels"!][!//
+  [!CALL "CanTrcv_WakeupMask", "source" = "node:ref(CanTrcvPorWakeupSourceRef)",
+    "required" = "'true'", "refName" = "'CanTrcvPorWakeupSourceRef'"!][!//
+  /* [!"$chIdx"!] */ 0x[!"text:toupper(substring-after(num:inttohex($wakeMask, num:i($porWakeupBits div 4)), '0x'))"!]u[!IF "$chIdx < ($channelCount - 1)"!],[!ENDIF!]
 [!VAR "chIdx" = "num:i($chIdx + 1)"!][!//
 [!ENDLOOP!][!//
 };
-#define CANTRCV_30_TLE9255_STOP_SEC_CONST_UNSPECIFIED
+#define CANTRCV_30_TLE9255_STOP_SEC_CONST_[!"$porWakeupBits"!]BIT
 /*lint -save -esym(961, 19.1) */
 #include "MemMap.h"  /* PRQA S 5087 */  /* MD_MSR_MemMap */
 /*lint -restore */
@@ -526,19 +457,21 @@ CONST(CanTrcv_30_Tle9255_WuSrcPorType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9
 /**********************************************************************************************************************
   CanTrcv_30_Tle9255_WuSrcSyserr
 **********************************************************************************************************************/
-#define CANTRCV_30_TLE9255_START_SEC_CONST_UNSPECIFIED
+#define CANTRCV_30_TLE9255_START_SEC_CONST_[!"$syserrWakeupBits"!]BIT
 /*lint -save -esym(961, 19.1) */
 #include "MemMap.h"  /* PRQA S 5087 */  /* MD_MSR_MemMap */
 /*lint -restore */
 CONST(CanTrcv_30_Tle9255_WuSrcSyserrType, CANTRCV_30_TLE9255_CONST) CanTrcv_30_Tle9255_WuSrcSyserr[[!"$channelCount"!]] = {  /* PRQA S 1514, 1533 */  /* MD_CSL_ObjectOnlyAccessedOnce */
   /* Index     WuSrcSyserr  */
 [!VAR "chIdx" = "num:i(0)"!][!//
-[!LOOP "node:order(CanTrcvConfigSet/CanTrcvChannel/*, 'CanTrcvChannelId')"!][!//
-  /* [!"$chIdx"!] */ [!IF "node:exists(CanTrcvSyserrWakeupSourceRef) and node:refvalid(CanTrcvSyserrWakeupSourceRef)"!]((EcuM_WakeupSourceType)1u << EcuMConf_EcuMWakeupSource_[!"node:name(node:ref(CanTrcvSyserrWakeupSourceRef))"!])[!ELSE!]((EcuM_WakeupSourceType)0x00u)[!ENDIF!][!IF "$chIdx < ($channelCount - 1)"!],[!ENDIF!]
+[!LOOP "$channels"!][!//
+  [!CALL "CanTrcv_WakeupMask", "source" = "node:ref(CanTrcvSyserrWakeupSourceRef)",
+    "required" = "'true'", "refName" = "'CanTrcvSyserrWakeupSourceRef'"!][!//
+  /* [!"$chIdx"!] */ 0x[!"text:toupper(substring-after(num:inttohex($wakeMask, num:i($syserrWakeupBits div 4)), '0x'))"!]u[!IF "$chIdx < ($channelCount - 1)"!],[!ENDIF!]
 [!VAR "chIdx" = "num:i($chIdx + 1)"!][!//
 [!ENDLOOP!][!//
 };
-#define CANTRCV_30_TLE9255_STOP_SEC_CONST_UNSPECIFIED
+#define CANTRCV_30_TLE9255_STOP_SEC_CONST_[!"$syserrWakeupBits"!]BIT
 /*lint -save -esym(961, 19.1) */
 #include "MemMap.h"  /* PRQA S 5087 */  /* MD_MSR_MemMap */
 /*lint -restore */
