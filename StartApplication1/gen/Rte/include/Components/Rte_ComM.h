@@ -81,14 +81,8 @@ FUNC(Std_ReturnType, ComM_CODE) ComM_GetMaxComMode(ComM_UserHandleType parg0, P2
 #  ifndef RTE_E_ComM_UserRequest_E_MODE_LIMITATION
 #   define RTE_E_ComM_UserRequest_E_MODE_LIMITATION (2U)
 #  endif
-#  ifndef RTE_E_ComM_UserRequest_E_MULTIPLE_PNC_ASSIGNED
-#   define RTE_E_ComM_UserRequest_E_MULTIPLE_PNC_ASSIGNED (3U)
-#  endif
 #  ifndef RTE_E_ComM_UserRequest_E_NOT_OK
 #   define RTE_E_ComM_UserRequest_E_NOT_OK (1U)
-#  endif
-#  ifndef RTE_E_ComM_UserRequest_E_NO_PNC_ASSIGNED
-#   define RTE_E_ComM_UserRequest_E_NO_PNC_ASSIGNED (4U)
 #  endif
 # endif /* !defined(RTE_CORE) */
 

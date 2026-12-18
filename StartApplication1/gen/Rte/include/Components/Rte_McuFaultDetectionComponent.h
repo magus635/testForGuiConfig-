@@ -126,18 +126,6 @@ FUNC(void, McuFaultDetectionComponent_CODE) ComCbkTout_MinIndicatedTorqWhl_0x123
 
 # ifndef RTE_CORE
 /* Application errors */
-#  ifndef RTE_E_DiagnosticMonitor_DEM_BUFFER_TOO_SMALL
-#   define RTE_E_DiagnosticMonitor_DEM_BUFFER_TOO_SMALL (21U)
-#  endif
-#  ifndef RTE_E_DiagnosticMonitor_DEM_E_NO_DTC_AVAILABLE
-#   define RTE_E_DiagnosticMonitor_DEM_E_NO_DTC_AVAILABLE (10U)
-#  endif
-#  ifndef RTE_E_DiagnosticMonitor_DEM_E_NO_FDC_AVAILABLE
-#   define RTE_E_DiagnosticMonitor_DEM_E_NO_FDC_AVAILABLE (14U)
-#  endif
-#  ifndef RTE_E_DiagnosticMonitor_DEM_NO_SUCH_ELEMENT
-#   define RTE_E_DiagnosticMonitor_DEM_NO_SUCH_ELEMENT (48U)
-#  endif
 #  ifndef RTE_E_DiagnosticMonitor_E_NOT_OK
 #   define RTE_E_DiagnosticMonitor_E_NOT_OK (1U)
 #  endif

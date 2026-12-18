@@ -15,7 +15,6 @@
 #include "Os.h"
 #include "Com.h"
 #include "SchM_BswM.h"
-#include "SchM_Can.h"
 #include "SchM_CanIf.h"
 #include "SchM_CanSM.h"
 #include "SchM_CanTp.h"

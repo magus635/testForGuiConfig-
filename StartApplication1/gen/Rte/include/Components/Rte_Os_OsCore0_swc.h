@@ -52,14 +52,8 @@ FUNC(Std_ReturnType, Os_OsCore0_swc_CODE) GetElapsedValue(CounterType parg0, P2V
 #  ifndef RTE_E_Os_Service_E_OK
 #   define RTE_E_Os_Service_E_OK (0U)
 #  endif
-#  ifndef RTE_E_Os_Service_E_OS_ACCESS
-#   define RTE_E_Os_Service_E_OS_ACCESS (1U)
-#  endif
 #  ifndef RTE_E_Os_Service_E_OS_ID
 #   define RTE_E_Os_Service_E_OS_ID (3U)
-#  endif
-#  ifndef RTE_E_Os_Service_E_OS_STATE
-#   define RTE_E_Os_Service_E_OS_STATE (7U)
 #  endif
 #  ifndef RTE_E_Os_Service_E_OS_VALUE
 #   define RTE_E_Os_Service_E_OS_VALUE (8U)

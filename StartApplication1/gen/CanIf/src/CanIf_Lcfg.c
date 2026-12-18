@@ -9,7 +9,7 @@
  *  FILE DESCRIPTION
  *  -------------------------------------------------------------------------------------------------------------------
  *              File: CanIf_Lcfg.c
- *   Generation Time: 2026-12-12 15:20:53
+ *   Generation Time: 2026-12-18 22:10:59
  *            Module: CanIf
  *         Generator: AUTOSAR Configurator EB Template Engine
  *

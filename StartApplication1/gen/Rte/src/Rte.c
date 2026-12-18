@@ -21,7 +21,6 @@
 #include "Rte_Cbk.h"
 #include "Rte_Type.h"
 #include "SchM_BswM.h"
-#include "SchM_Can.h"
 #include "SchM_CanIf.h"
 #include "SchM_CanSM.h"
 #include "SchM_CanTp.h"

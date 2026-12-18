@@ -52,6 +52,18 @@ extern "C" {
 #  ifndef Sig_AppDataType_MCU_TempCurrCoolant_adt_UpperLimit
 #   define Sig_AppDataType_MCU_TempCurrCoolant_adt_UpperLimit (255U)
 #  endif
+#  ifndef Sig_AppDataType_VCU_Motor_Spd_REQ_adt_LowerLimit
+#   define Sig_AppDataType_VCU_Motor_Spd_REQ_adt_LowerLimit (20000U)
+#  endif
+#  ifndef Sig_AppDataType_VCU_Motor_Spd_REQ_adt_UpperLimit
+#   define Sig_AppDataType_VCU_Motor_Spd_REQ_adt_UpperLimit (60000U)
+#  endif
+#  ifndef Sig_AppDataType_VCU_Motor_Trq_REQ_adt_LowerLimit
+#   define Sig_AppDataType_VCU_Motor_Trq_REQ_adt_LowerLimit (20000U)
+#  endif
+#  ifndef Sig_AppDataType_VCU_Motor_Trq_REQ_adt_UpperLimit
+#   define Sig_AppDataType_VCU_Motor_Trq_REQ_adt_UpperLimit (65535U)
+#  endif
 # endif /* RTE_CORE */
 
 # ifdef __cplusplus

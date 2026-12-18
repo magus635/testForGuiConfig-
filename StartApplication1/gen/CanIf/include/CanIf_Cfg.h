@@ -9,7 +9,7 @@
  *  FILE DESCRIPTION
  *  -------------------------------------------------------------------------------------------------------------------
  *              File: CanIf_Cfg.h
- *   Generation Time: 2026-12-12 15:20:50
+ *   Generation Time: 2026-12-18 22:10:58
  *            Module: CanIf
  *         Generator: AUTOSAR Configurator EB Template Engine
  *

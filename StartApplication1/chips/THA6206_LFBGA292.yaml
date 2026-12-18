@@ -838,7 +838,7 @@ resources:
   eth_controller:
   - {resource_id: ETH0, display_name: Ethernet Controller 0, properties: {controller_id: 0, max_speed: 1000, supports_rgmii: true}}
 metadata:
-  cpu_frequency: 120000000
+  cpu_frequency: 400000000
   flash_size: 1MB
   ram_size: 128KB
   vendor: ChipowerTech

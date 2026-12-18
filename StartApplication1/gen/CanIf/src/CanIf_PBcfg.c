@@ -9,7 +9,7 @@
  *  FILE DESCRIPTION
  *  -------------------------------------------------------------------------------------------------------------------
  *              File: CanIf_PBcfg.c
- *   Generation Time: 2026-12-12 15:20:55
+ *   Generation Time: 2026-12-18 22:11:03
  *            Module: CanIf
  *         Generator: AUTOSAR Configurator EB Template Engine
  *
