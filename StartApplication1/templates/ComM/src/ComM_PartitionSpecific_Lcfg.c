@@ -14,11 +14,19 @@
  *********************************************************************************************************************/
 #include "ComM_Private_Cfg.h"
 #include "ComM_Util.h"
+[!IF "count(ComMConfigSet/ComMChannel/*[ComMBusType = 'COMM_BUS_TYPE_CAN']) > 0"!][!//
 #include "CanSM_ComM.h"
 #include "CanSM.h"
+[!ENDIF!][!//
+[!IF "count(ComMConfigSet/ComMChannel/*[ComMBusType = 'COMM_BUS_TYPE_LIN']) > 0"!][!//
 #include "LinSM.h"
+[!ENDIF!][!//
+[!IF "count(ComMConfigSet/ComMChannel/*[ComMBusType = 'COMM_BUS_TYPE_FR']) > 0"!][!//
 #include "FrSM.h"
+[!ENDIF!][!//
+[!IF "count(ComMConfigSet/ComMChannel/*[ComMBusType = 'COMM_BUS_TYPE_ETH']) > 0"!][!//
 #include "EthSM.h"
+[!ENDIF!][!//
 #include "ComM_BusSM.h"
 #include "Det.h"
 

@@ -1,12 +1,10 @@
 [!NOCODE!][!//
 [!VAR "unit" = "'mcal'"!][!//
 [!IF "$device='RDC'"!][!VAR "unit" = "'sdk'"!][!ENDIF!][!//
-[!/* These START calls are disabled in the project's supplied driver
-     headers. The public symbols and the STOP operations remain active. */!]
-[!VAR "omitStart" = "'|SEC_CODE_ASIL_D_GLOBAL|'"!][!//
-[!IF "$device='DSADC'"!][!//
-[!VAR "omitStart" = "concat($omitStart,'SEC_CONFIG_DATA_ASIL_D_GLOBAL_UNSPECIFIED|SEC_CONST_ASIL_D_GLOBAL_UNSPECIFIED|SEC_VAR_CLEARED_ASIL_D_GLOBAL_UNSPECIFIED_NO_CACHEABLE|SEC_VAR_CLEARED_ASIL_D_CORE0_UNSPECIFIED|SEC_CONFIG_DATA_ASIL_D_CORE1_UNSPECIFIED|SEC_VAR_CLEARED_ASIL_D_CORE1_UNSPECIFIED|')"!][!//
-[!ENDIF!][!//
+[!/* Formal project policy: emit explicit MEMMAP_START_* pragmas paired with
+     every MEMMAP_STOP_* so ASIL, multi-core, and non-cacheable attributes are
+     preserved in the generated MemMap headers (see doc/memmap_omitstart_issue_record.md). */!]
+[!VAR "omitStart" = "'|'"!][!//
 [!MACRO "DriverPragma", "opening"=""!][!//
 [!IF "$opening='true'"!][!//
 [!IF "not(contains($omitStart,concat('|',$suffix,'|')))"!][!//

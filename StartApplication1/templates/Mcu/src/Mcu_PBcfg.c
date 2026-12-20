@@ -1543,7 +1543,7 @@ const Mcu_ConfigType Mcu_ConfigSet[MCU_CONFIG_COUNT] =
 [!ENDIF!][!//
         /* ModeConfigPtr */
         &Mcu_ModeConfig[0],
-        [!"$McuGtmSourceNum"!]U,
+        [!IF "$McuGtmSourceNum != ''"!][!"num:i($McuGtmSourceNum)"!][!ELSE!]0[!ENDIF!]U,
     }
 };
 

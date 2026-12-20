@@ -22,14 +22,20 @@
 [!ENDIF!][!//
 [!IF "$moduleMode!='NON'"!][!//
 [!IF "$legacyMcal='true'"!][!//
+[!IF "not(contains($ownedFiles,'|Dsadc_MemMap.h|'))"!][!//
 Dsadc_MemMap.h|@driver
+[!ENDIF!][!//
+[!IF "not(contains($ownedFiles,'|Rdc_MemMap.h|'))"!][!//
 Rdc_MemMap.h|@driver
+[!ENDIF!][!//
+[!IF "not(contains($ownedFiles,'|Sdk_MemMap.h|'))"!][!//
 Sdk_MemMap.h|@driver
+[!ENDIF!][!//
 [!ENDIF!][!//
 [!LOOP "as:modconf('MemMapInput')/modules/*"!][!//
 [!VAR "filename" = "concat(.,'_MemMap.h')"!][!//
 [!IF "not(contains('|MemMap|EcuC|vBaseEnv|vLinkGen|',concat('|',.,'|'))) and not(contains($ownedFiles,concat('|',$filename,'|')))"!][!//
-[!IF "not(contains($excludedHeaders,concat('|',text:tolower($filename),'|')))"!][!//
+[!IF "not(contains($excludedHeaders,concat('|',text:tolower($filename),'|'))) and not($legacyMcal='true' and contains('|Dsadc|Rdc|Sdk|',concat('|',.,'|')))"!][!//
 [!"$filename"!]|@companion
 [!ENDIF!][!//
 [!ENDIF!][!//

@@ -36,13 +36,28 @@
 [!ENDIF!][!//
 [!IF "$checkName='true'"!][!//
 #define MEMMAP_ERROR
+[!IF "$FileName='MemMap.h'"!][!//
+/* SchM_Eth.h uses the generic Eth scheduler section names. */
+#ifdef ETH_START_SEC_CODE
+# undef ETH_START_SEC_CODE
+# define START_SEC_CODE
+#endif
+#ifdef ETH_STOP_SEC_CODE
+# undef ETH_STOP_SEC_CODE
+# define STOP_SEC_CODE
+#endif
+[!ENDIF!][!//
 [!IF "contains($passThroughHeaders,concat('|',$FileName,'|'))"!][!//
 # undef MEMMAP_ERROR
 [!ENDIF!][!//
 [!ENDIF!][!//
 [!VAR "branch" = "'if'"!][!//
+[!VAR "emittedKeys" = "'|'"!][!//
 [!LOOP "$ordered"!][!//
 [!CALL "Keywords"!][!//
+[!IF "contains($emittedKeys,concat('|',$start,'|'))"!][!//
+[!ELSE!][!//
+[!VAR "emittedKeys" = "concat($emittedKeys,$start,'|')"!][!//
 [!VAR "opened" = "text:split(.,':')[2]"!][!//
 [!VAR "area" = "text:split(.,':')[3]"!][!//
 [!VAR "target" = "text:split(.,':')[4]"!][!//
@@ -89,6 +104,7 @@
 # undef MEMMAP_ERROR
 
 [!VAR "branch" = "'elif'"!][!//
+[!ENDIF!][!//
 [!ENDLOOP!][!//
 [!IF "$branch='elif'"!][!//
 #endif

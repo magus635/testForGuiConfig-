@@ -10,12 +10,14 @@
 [!LOOP "text:split($mcalDrivers,' ')"!][!//
 [!VAR "driver" = "."!][!//
 [!VAR "adcLayout" = "not(contains('|Can|Gpt|Pwm|Wdg|',concat('|',$driver,'|')))"!][!//
-[!IF "$driver='Can' or $driver='Fls'"!][!//
+[!IF "$driver='Can' or $driver='Fls' or $driver='Spi'"!][!//
 [!CALL "McalSection", "symbol"="'CODE'", "methodName"="'CODE'"!][!//
 [!ENDIF!][!//
 [!CALL "McalSection", "symbol"="'CODE_ASIL_D_GLOBAL'", "methodName"="'CODE'"!][!//
 [!IF "$driver!='Fls'"!][!//
 [!CALL "McalSection", "symbol"="'CONFIG_DATA_ASIL_D_GLOBAL_UNSPECIFIED'", "methodName"="'CONFIG_DATA'"!][!//
+[!ELSE!][!//
+[!CALL "McalSection", "symbol"="'CONST_UNSPECIFIED'", "methodName"="'CONST'"!][!//
 [!ENDIF!][!//
 [!CALL "McalSection", "symbol"="'CONST_ASIL_D_GLOBAL_UNSPECIFIED'", "methodName"="'CONST'"!][!//
 [!LOOP "as:modconf('Os')/OsPublishedInformation/OsDerivativeInformation/*[1]/OsPhysicalCore/*"!][!//

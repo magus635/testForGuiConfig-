@@ -806,10 +806,10 @@ static CONST(Can_ControllerConfigType, CAN_CONST) Can_ControllerCfgSetCore[!"$Co
                 [!IF "$CanFD_Controller_Supported = 1"!][!//
                     (boolean)[!IF "CanFDSupport = 'true'"!]TRUE,[!ELSE!]FALSE,[!ENDIF!][!WS "23"!]/*CanFDSupport*/
                 [!ENDIF!][!//
-                [!VAR "defaultbaudrateref" = "node:path(node:ref(CanControllerDefaultBaudrate))"!][!//
+                [!VAR "defaultbaudratename" = "node:name(node:ref(CanControllerDefaultBaudrate))"!][!//
                 [!VAR "defaultbaudrateindex" = "0"!][!//
                     [!LOOP "CanControllerBaudrateConfig/*"!][!//
-                        [!IF "$defaultbaudrateref = node:path(.)"!][!//
+                        [!IF "$defaultbaudratename = node:name(.)"!][!//
                             (uint8)[!"num:i($defaultbaudrateindex)"!]U,[!WS "28"!]/*DefaultBaudrate*/
                         [!BREAK!][!//
                         [!ENDIF!][!//
