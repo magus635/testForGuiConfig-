@@ -10,27 +10,43 @@
 | CanSM | 已完成 | Compiled |
 | CanTp | 已完成 | Compiled |
 | CanTrcv (CanTrcv_Tle9255) | 已完成 | Compiled |
+| Cdd | 已完成 | — |
 | Com | 已完成 | Compiled |
 | ComM | 已完成 | Compiled |
 | Crc | 已完成 | Compiled |
 | Dcm | 已完成 | Compiled |
-| Dem | 未完成 | — |
+| Dem | 已完成 | — |
 | Det | 已完成 | Compiled |
+| Dlt | 已完成 | — |
 | EcuC | 已完成 | N/A |
 | EcuM | 已完成 | Compiled |
-| Fim | 未完成 | — |
+| EthIf | 已完成 | — |
+| EthSM | 已完成 | — |
+| Fee | 已完成 | — |
+| Fim | 已完成 | — |
+| IoHwAb | 已完成 | — |
+| IpBase | 已完成 | — |
+| LinIf | 已完成 | — |
+| LinSM | 已完成 | — |
+| LinTp | 已完成 | — |
+| MemIf | 已完成 | — |
 | MemMap | 已完成 | Compiled |
 | Nm | 已完成 | N/A |
+| NvM | 已完成 | — |
 | Os | 已完成 | Compiled |
 | PduR | 已完成 | Compiled |
 | Rte | 已完成 | Compiled |
+| SoAd | 已完成 | — |
+| TcpIp | 已完成 | — |
+| UdpNm | 已完成 | — |
 | vBaseEnv | 已完成（无生成物） | N/A |
 | vBRS | 已完成 | Compiled |
 | vLinkGen | 已完成 | Compiled |
 | vSet | 已完成（无生成物） | N/A |
 | VTTMemMap | 未完成 | N/A |
 | VX1000 | 未完成 | — |
-
+| WdgIf | 已完成 | — |
+| Xcp | 已完成 | — |
 ---
 
 ## 附：MemMap 模板文件使用情况（集成工程未使用部分）
