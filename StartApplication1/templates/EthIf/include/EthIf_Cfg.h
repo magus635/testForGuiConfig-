@@ -1,84 +1,189 @@
-[!SELECT "as:modconf('EthIf')[1]"!][!//
+[!INCLUDE "../EthIf_Common.m"!][!//
+[!CALL "EthIf_CollectModel"!][!//
 /**********************************************************************************************************************
  *  FILE DESCRIPTION
  *  -------------------------------------------------------------------------------------------------------------------
  *              File: EthIf_Cfg.h
  *            Module: EthIf
- *         Generator: AUTOSAR BSW Configurator (EB Template - audited via davinci-jar-to-eb-template)
+ *         Generator: Pure EB Template (If_AsrIfEth 18.07.03)
  *********************************************************************************************************************/
 
 #if !defined (ETHIF_CFG_H)
 # define ETHIF_CFG_H
 
 /**********************************************************************************************************************
- *  INCLUDES
+ *  INCLUDE
  *********************************************************************************************************************/
 # include "Std_Types.h"
 
 /**********************************************************************************************************************
- *  GLOBAL CONSTANT MACROS
+ *  GENERAL DEFINES
  *********************************************************************************************************************/
-# define ETHIF_CFG_MAJOR_VERSION                    (18u)
-# define ETHIF_CFG_MINOR_VERSION                    (7u)
+#ifndef ETHIF_USE_DUMMY_STATEMENT
+#define ETHIF_USE_DUMMY_STATEMENT STD_ON /* /MICROSAR/vSet/vSetGeneral/vSetDummyStatementKind */
+#endif
+#ifndef ETHIF_DUMMY_STATEMENT
+#define ETHIF_DUMMY_STATEMENT(v) (v)=(v) /* PRQA S 3453 */ /* MD_MSR_FctLikeMacro */  /* /MICROSAR/vSet/vSetGeneral/vSetDummyStatementKind */
+#endif
+#ifndef ETHIF_DUMMY_STATEMENT_CONST
+#define ETHIF_DUMMY_STATEMENT_CONST(v) (void)(v) /* PRQA S 3453 */ /* MD_MSR_FctLikeMacro */  /* /MICROSAR/vSet/vSetGeneral/vSetDummyStatementKind */
+#endif
+#ifndef ETHIF_ATOMIC_BIT_ACCESS_IN_BITFIELD
+#define ETHIF_ATOMIC_BIT_ACCESS_IN_BITFIELD STD_OFF /* /MICROSAR/EcuC/EcucGeneral/AtomicBitAccessInBitfield */
+#endif
+#ifndef ETHIF_ATOMIC_VARIABLE_ACCESS
+#define ETHIF_ATOMIC_VARIABLE_ACCESS 32u /* /MICROSAR/EcuC/EcucGeneral/AtomicVariableAccess */
+#endif
+#ifndef ETHIF_PROCESSOR_TONGXIN_THA6206
+#define ETHIF_PROCESSOR_TONGXIN_THA6206
+#endif
+#ifndef ETHIF_COMP_LLVMHIGHTEC
+#define ETHIF_COMP_LLVMHIGHTEC
+#endif
+#ifndef ETHIF_GEN_GENERATOR_MSR
+#define ETHIF_GEN_GENERATOR_MSR
+#endif
+#ifndef ETHIF_CPUTYPE_BITORDER_LSB2MSB
+#define ETHIF_CPUTYPE_BITORDER_LSB2MSB /* /MICROSAR/vSet/vSetPlatform/vSetBitOrder */
+#endif
+#ifndef ETHIF_CONFIGURATION_VARIANT_PRECOMPILE
+#define ETHIF_CONFIGURATION_VARIANT_PRECOMPILE 1
+#endif
+#ifndef ETHIF_CONFIGURATION_VARIANT_LINKTIME
+#define ETHIF_CONFIGURATION_VARIANT_LINKTIME 2
+#endif
+#ifndef ETHIF_CONFIGURATION_VARIANT_POSTBUILD_LOADABLE
+#define ETHIF_CONFIGURATION_VARIANT_POSTBUILD_LOADABLE 3
+#endif
+#ifndef ETHIF_CONFIGURATION_VARIANT
+#define ETHIF_CONFIGURATION_VARIANT ETHIF_CONFIGURATION_VARIANT_PRECOMPILE
+#endif
+#ifndef ETHIF_POSTBUILD_VARIANT_SUPPORT
+#define ETHIF_POSTBUILD_VARIANT_SUPPORT STD_OFF
+#endif
 
-# define ETHIF_AR_4_1_1                                   (0u)
-# define ETHIF_AR_4_3_0                                   (1u)
-# define ETHIF_AR_23_11                                   (2u)
-# define ETHIF_DEV_ERROR_DETECT                           [!IF "node:exists(EthIfGeneral/EthIfDevErrorDetect)"!][!IF "EthIfGeneral/EthIfDevErrorDetect = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define ETHIF_DEV_ERROR_REPORT                           [!IF "node:exists(EthIfGeneral/EthIfDevErrorDetect)"!][!IF "EthIfGeneral/EthIfDevErrorDetect = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define ETHIF_ENABLE_RX_INTERRUPT                        [!IF "node:exists(EthIfGeneral/EthIfEnableRxInterrupt)"!][!IF "EthIfGeneral/EthIfEnableRxInterrupt = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define ETHIF_ENABLE_TX_INTERRUPT                        [!IF "node:exists(EthIfGeneral/EthIfEnableTxInterrupt)"!][!IF "EthIfGeneral/EthIfEnableTxInterrupt = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define ETHIF_VERSION_INFO_API                           [!IF "node:exists(EthIfGeneral/EthIfVersionInfoApi)"!][!IF "EthIfGeneral/EthIfVersionInfoApi = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define ETHIF_ENABLE_MAIN_FUNCTION_STATE                 [!IF "node:exists(EthIfGeneral/EthIfEnableMainFunctionState)"!][!IF "EthIfGeneral/EthIfEnableMainFunctionState = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define ETHIF_ENABLE_SIGNAL_QUALITY_API                  [!IF "node:exists(EthIfGeneral/EthIfEnableSignalQualityApi)"!][!IF "EthIfGeneral/EthIfEnableSignalQualityApi = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define ETHIF_ENABLE_ZERO_COPY_EXTENSIONS                [!IF "node:exists(EthIfGeneral/EthIfEnableZeroCopyExtensions)"!][!IF "EthIfGeneral/EthIfEnableZeroCopyExtensions = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define ETHIF_ENABLE_HEADER_ACCESS_API                   [!IF "node:exists(EthIfGeneral/EthIfEnableHeaderAccessApi)"!][!IF "EthIfGeneral/EthIfEnableHeaderAccessApi = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define ETHIF_GLOBAL_TIME_SUPPORT                        [!IF "node:exists(EthIfGeneral/EthIfGlobalTimeSupport)"!][!IF "EthIfGeneral/EthIfGlobalTimeSupport = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define ETHIF_WAKEUP_SUPPORT                             [!IF "node:exists(EthIfGeneral/EthIfWakeupSupport)"!][!IF "EthIfGeneral/EthIfWakeupSupport = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define ETHIF_ENABLE_SECURITY_EVENT_REPORTING            [!IF "node:exists(EthIfGeneral/EthIfEnableSecurityEventReporting)"!][!IF "EthIfGeneral/EthIfEnableSecurityEventReporting = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define ETHIF_AUTOSAR_CALLBACK_SIGNATURE_VERSION         [!IF "node:exists(EthIfGeneral/EthIfAutosarCallbackSignatureVersion)"!][!"EthIfGeneral/EthIfAutosarCallbackSignatureVersion"!][!ELSE!]AR_4_1_1[!ENDIF!]
-# define ETHIF_PHC_SUPPORT                                [!IF "node:exists(EthIfGeneral/EthIfPhcSupport)"!][!IF "EthIfGeneral/EthIfPhcSupport = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define ETHIF_SEV_INVALID                                (0xFFFFu)
-# define ETHIF_MAX_TRCVS_TOTAL                            [!IF "node:exists(EthIfGeneral/EthIfMaxTrcvsTotal)"!](([!"EthIfGeneral/EthIfMaxTrcvsTotal"!]u))[!ELSE!](1u)[!ENDIF!]
-# define ETHIF_MAX_TX_BUFS_TOTAL                          [!IF "node:exists(EthIfGeneral/EthIfMaxTxBufsTotal)"!](([!"EthIfGeneral/EthIfMaxTxBufsTotal"!]u))[!ELSE!](10u)[!ENDIF!]
-# define ETHIF_TRCV_LINK_STATE_CHG_MAIN_RELOAD            [!IF "node:exists(EthIfGeneral/EthIfTrcvLinkStateChgMainReload)"!](([!"EthIfGeneral/EthIfTrcvLinkStateChgMainReload"!]u))[!ELSE!](5u)[!ENDIF!]
-# define ETHIF_MAIN_FUNCTION_PERIOD                       [!IF "node:exists(EthIfGeneral/EthIfMainFunctionPeriod)"!](([!"EthIfGeneral/EthIfMainFunctionPeriod"!]))[!ELSE!](0.005)[!ENDIF!]
-# define ETHIF_MAIN_FUNCTION_RX_TIMEOUT                   [!IF "node:exists(EthIfGeneral/EthIfMainFunctionRxTimeout)"!](([!"EthIfGeneral/EthIfMainFunctionRxTimeout"!]))[!ELSE!](0.005)[!ENDIF!]
-# define ETHIF_RX_INDICATION_ITERATIONS                   [!IF "node:exists(EthIfGeneral/EthIfRxIndicationIterations)"!](([!"EthIfGeneral/EthIfRxIndicationIterations"!]u))[!ELSE!](5u)[!ENDIF!]
-# define ETHIF_UPDATE_PHYS_ADDR_FILTER                    [!IF "node:exists(EthIfGeneral/EthIfUpdatePhysAddrFilter)"!][!IF "EthIfGeneral/EthIfUpdatePhysAddrFilter = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define ETHIF_MAX_EXT_TX_BUFS_TOTAL                      [!IF "node:exists(EthIfGeneral/EthIfMaxExtTxBufsTotal)"!](([!"EthIfGeneral/EthIfMaxExtTxBufsTotal"!]u))[!ELSE!](0u)[!ENDIF!]
-# define ETHIF_GET_TRANSCEIVER_WAKEUP_MODE_API            [!IF "node:exists(EthIfGeneral/EthIfGetTransceiverWakeupModeApi)"!][!IF "EthIfGeneral/EthIfGetTransceiverWakeupModeApi = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define ETHIF_SWITCH_MANAGEMENT_SUPPORT                  [!IF "node:exists(EthIfGeneral/EthIfSwitchManagementSupport)"!][!IF "EthIfGeneral/EthIfSwitchManagementSupport = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define ETHIF_SAFE_BSW_CHECKS                            [!IF "node:exists(EthIfGeneral/EthIfSafeBswChecks)"!][!IF "EthIfGeneral/EthIfSafeBswChecks = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define ETHIF_SIGNAL_QUALITY_CHECK_PERIOD                [!IF "node:exists(EthIfGeneral/EthIfSignalQualityCheckPeriod)"!](([!"EthIfGeneral/EthIfSignalQualityCheckPeriod"!]))[!ELSE!](0.25)[!ENDIF!]
-# define ETHIF_GET_AND_RESET_MEASUREMENT_DATA_API         [!IF "node:exists(EthIfGeneral/EthIfGetAndResetMeasurementDataApi)"!][!IF "EthIfGeneral/EthIfGetAndResetMeasurementDataApi = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define ETHIF_PORT_STARTUP_ACTIVE_TIME                   [!IF "node:exists(EthIfGeneral/EthIfPortStartupActiveTime)"!](([!"EthIfGeneral/EthIfPortStartupActiveTime"!]))[!ELSE!](0.5)[!ENDIF!]
-# define ETHIF_SET_CONTROLLER_MODE_TIMEOUT                [!IF "node:exists(EthIfGeneral/EthIfSetControllerModeTimeout)"!](([!"EthIfGeneral/EthIfSetControllerModeTimeout"!]u))[!ELSE!](1000u)[!ENDIF!]
-# define ETHIF_NUM_OF_FRAME_OWNER_CONFIG                  ([!"num:i(count(EthIfConfigSet/EthIfFrameOwnerConfig/*))"!]u)
-# define ETHIF_NUM_OF_RX_INDICATION_CONFIG                ([!"num:i(count(EthIfConfigSet/EthIfRxIndicationConfig/*))"!]u)
-# define ETHIF_NUM_OF_TRCV_LINK_STATE_CHG_CONFIG          ([!"num:i(count(EthIfConfigSet/EthIfTrcvLinkStateChgConfig/*))"!]u)
-# define ETHIF_NUM_OF_TX_CONFIRMATION_CONFIG              ([!"num:i(count(EthIfConfigSet/EthIfTxConfirmationConfig/*))"!]u)
-# define ETHIF_NUM_OF_CONTROLLER                          ([!"num:i(count(EthIfConfigSet/EthIfController/*))"!]u)
-# define ETHIF_NUM_OF_VLAN_FILTER_CONFIG                  ([!"num:i(count(EthIfConfigSet/EthIfBufFilterConfig/EthIfVlanFilterConfig/*))"!]u)
-# define ETHIF_NUM_OF_ETH_TYPE_FILTER_CONFIG              ([!"num:i(count(EthIfConfigSet/EthIfBufFilterConfig/EthIfEthTypeFilterConfig/*))"!]u)
-# define ETHIF_NUM_OF_SWITCH                              ([!"num:i(count(EthIfConfigSet/EthIfSwitch/*))"!]u)
-# define ETHIF_NUM_OF_WAKEUP_MAP                          ([!"num:i(count(EthIfConfigSet/EthIfWakeupMap/*))"!]u)
-# define ETHIF_NUM_OF_SWITCH_PORT_GROUP                   ([!"num:i(count(EthIfConfigSet/EthIfSwitchPortGroup/*))"!]u)
-# define ETHIF_NUM_OF_PHYS_CONTROLLER                     ([!"num:i(count(EthIfConfigSet/EthIfPhysController/*))"!]u)
-# define ETHIF_NUM_OF_FRAME_CONFIG                        ([!"num:i(count(EthIfConfigSet/EthIfFrameConfig/*))"!]u)
 
-/* Symbolic Name Values */
-[!IF "node:exists(EthIfConfigSet/EthIfController)"!][!//
-[!LOOP "EthIfConfigSet/EthIfController/*"!][!//
-[!IF "node:exists(EthIfVlanId)"!][!//
-# define EthIfConf_EthIfController_[!"@name"!] ([!"EthIfVlanId"!]u)
-[!ENDIF!][!//
+/**********************************************************************************************************************
+ *  SNVS (SYMBOLIC NAME DEFINES) of EthIfControllers
+ *********************************************************************************************************************/
+[!LOOP "as:modconf('EthIf')/EthIfConfigSet/EthIfController/*"!][!//
+#define EthIfConf_EthIfController_[!"node:name(.)"!] ([!"num:i(EthIfCtrlIdx)"!]u)
 [!ENDLOOP!][!//
-[!ENDIF!][!//
+
+/**********************************************************************************************************************
+ *  SNVS (SYMBOLIC NAME DEFINES) of EthIfPhysControllers
+ *********************************************************************************************************************/
+[!LOOP "as:modconf('EthIf')/EthIfConfigSet/EthIfPhysController/*"!][!//
+#define EthIfConf_EthIfPhysController_[!"node:name(.)"!] ([!"num:i(EthIfPhysControllerIdx)"!]u)
+[!ENDLOOP!][!//
+
+/**********************************************************************************************************************
+ *  SNVS (SYMBOLIC NAME DEFINES) of EthIfClkUnits
+ *********************************************************************************************************************/
+[!LOOP "as:modconf('EthIf')/EthIfConfigSet/EthIfClkUnit/*"!][!//
+#define EthIfConf_EthIfClkUnit_[!"node:name(.)"!] ([!"num:i(EthIfClkUnitIdx)"!]u)
+[!ENDLOOP!][!//
+
+/**********************************************************************************************************************
+ *  SNVS (SYMBOLIC NAME DEFINES) of EthIfSwitchs
+ *********************************************************************************************************************/
+[!LOOP "as:modconf('EthIf')/EthIfConfigSet/EthIfSwitch/*"!][!//
+#define EthIfConf_EthIfSwitch_[!"node:name(.)"!] ([!"num:i(EthIfSwitchIdx)"!]u)
+[!ENDLOOP!][!//
+
+/**********************************************************************************************************************
+ *  SNVS (SYMBOLIC NAME DEFINES) of EthIfSwitchPortGroups
+ *********************************************************************************************************************/
+[!LOOP "as:modconf('EthIf')/EthIfConfigSet/EthIfSwitchPortGroup/*"!][!//
+#define EthIfConf_EthIfSwitchPortGroup_[!"node:name(.)"!] ([!"num:i(EthIfSwitchPortGroupIdx)"!]u)
+[!ENDLOOP!][!//
+
+/**********************************************************************************************************************
+ *  SNVS (SYMBOLIC NAME DEFINES) of EthIfFrameOwnerConfigs
+ *********************************************************************************************************************/
+[!LOOP "node:order(as:modconf('EthIf')/EthIfConfigSet/EthIfFrameOwnerConfig/*, 'EthIfOwner')"!][!//
+#define EthIfConf_EthIfFrameOwnerConfig_[!"node:name(.)"!] ([!"num:i(EthIfOwner)"!]u)
+[!ENDLOOP!][!//
+
+/**********************************************************************************************************************
+ *  SNVS (SYMBOLIC NAME DEFINES) of EthIfFrameRxPdus
+ *********************************************************************************************************************/
+[!LOOP "as:modconf('EthIf')/EthIfConfigSet/EthIfFrameRxPdu/*"!][!//
+#define EthIfConf_EthIfFrameRxPdu_[!"node:name(.)"!] ([!"num:i(EthIfFrameRxPduId)"!]u)
+[!ENDLOOP!][!//
+
+/**********************************************************************************************************************
+ *  SNVS (SYMBOLIC NAME DEFINES) of EthIfFrameTxPdus
+ *********************************************************************************************************************/
+[!LOOP "as:modconf('EthIf')/EthIfConfigSet/EthIfFrameTxPdu/*"!][!//
+#define EthIfConf_EthIfFrameTxPdu_[!"node:name(.)"!] ([!"num:i(EthIfFrameTxPduId)"!]u)
+[!ENDLOOP!][!//
+
+/**********************************************************************************************************************
+ *  SNVS (SYMBOLIC NAME DEFINES) of Autosar Version Informations
+ *********************************************************************************************************************/
+# define ETHIF_AR_4_1_1                            (0u)
+# define ETHIF_AR_4_3_0                            (1u)
+# define ETHIF_AR_23_11                            (2u)
+
+/**********************************************************************************************************************
+ *  FEATURE SWITCHES
+ *********************************************************************************************************************/
+# define ETHIF_DEV_ERROR_DETECT                       ([!"$ethif_dev_error_detect"!])
+# define ETHIF_DEV_ERROR_REPORT                       ([!"$ethif_dev_error_report"!])
+# define ETHIF_ENABLE_RX_INTERRUPT                    ([!"$ethif_rx_irq"!])
+# define ETHIF_ENABLE_TX_INTERRUPT                    ([!"$ethif_tx_irq"!])
+# define ETHIF_VERSION_INFO_API                       ([!"$ethif_version_info"!])
+# define ETHIF_ENABLE_UPDATE_PHYS_ADDR_FILTER         ([!"$ethif_upd_phys_filter"!])
+# define ETHIF_ENABLE_MAIN_FUNCTION_STATE             ([!"$ethif_main_fn_state"!])
+# define ETHIF_ENABLE_SIGNAL_QUALITY_API              ([!"$ethif_sigq_api"!])
+# define ETHIF_ENABLE_ZERO_COPY_EXTENSIONS            ([!"$ethif_zc_ext"!])
+# define ETHIF_ENABLE_HEADER_ACCESS_API               ([!"$ethif_hdr_access"!])
+# define ETHIF_GLOBAL_TIME_SUPPORT                    ([!"$ethif_global_time"!])
+# define ETHIF_WAKEUP_SUPPORT                         ([!"$ethif_wakeup"!])
+# define ETHIF_DYNAMIC_TRAFFIC_SHAPING_SUPPORT        ([!"$ethif_dts"!])
+# define ETHIF_SWT_PORT_GROUP_MODE_REQ_SUPPORT        ([!"$ethif_swt_pg_mode"!])
+# define ETHIF_FIREWALL_SUPPORT                       ([!"$ethif_fw"!])
+# define ETHIF_MEASUREMENT_DATA_SUPPORT               ([!"$ethif_meas"!])
+# define ETHIF_EXTENDED_TRAFFIC_HANDLING_TYPE         ETHIF_NO_EXTENDED_TRAFFIC_HANDLING
+# define ETHIF_ENABLE_SECURITY_EVENT_REPORTING        ([!"$ethif_sev"!])
+# define ETHIF_MULTI_CORE_SUPPORT                     ([!"$ethif_mc"!])
+# define ETHIF_ENABLE_MACSEC_API                      ([!"$ethif_macsec"!])
+# define ETHIF_AUTOSAR_CALLBACK_SIGNATURE_VERSION     ETHIF_[!"$ethif_ar_ver"!]
+# define ETHIF_PHC_SUPPORT                            ([!"$ethif_phc"!])
+
+/**********************************************************************************************************************
+ *  ETHERNET TRANSCEIVER DEFINES
+ *********************************************************************************************************************/
+# define ETHIF_ETHTRCV_USED                        ([!IF "$ethif_trcv_cnt > 0"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!])
+
+/**********************************************************************************************************************
+ *  ETHERNET SWITCH DEFINES
+ *********************************************************************************************************************/
+# define ETHIF_ETHSWT_USED                         ([!IF "$ethif_swt_cnt > 0"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!])
+# define ETHIF_STORE_CONFIG_API                    (STD_OFF)
+# define ETHIF_RESET_CONFIG_API                    (STD_OFF)
+# define ETHIF_GET_DROP_COUNT_API                  (STD_OFF)
+# define ETHIF_GET_BUFFER_LEVEL_API                (STD_OFF)
+# define ETHIF_GET_ARL_TABLE_API                   (STD_OFF)
+# define ETHIF_GET_PORT_MAC_ADDR_API               (STD_OFF)
+# define ETHIF_SWITCH_UPDATE_MCAST_PORT_ASSIGN_API (STD_OFF)
+# define ETHIF_ETHSWT_FRAME_MANAGEMENT_SUPPORT     (STD_OFF)
+# define ETHIF_ETHSWT_TIME_STAMP_SUPPORT           (STD_OFF)
+# define ETHIF_SWITCH_ENABLE_VLAN_API              (STD_OFF)
+
+/**********************************************************************************************************************
+ *  References to security events for the IdsM
+ *********************************************************************************************************************/
+# define ETHIF_SEV_INVALID                             (0xFFFFu)
+# define ETHIF_SEV_DROPPED_UNKNOWN_ETHERTYPE_DATAGRAM  ETHIF_SEV_INVALID
+# define ETHIF_SEV_DROPPED_VLAN_DOUBLE_TAG_DATAGRAM    ETHIF_SEV_INVALID
+# define ETHIF_SEV_DROPPED_INVALID_CTRLIDX_DATAGRAM    ETHIF_SEV_INVALID
+# define ETHIF_SEV_ETH_MAC_COLLISION                   ETHIF_SEV_INVALID
+
 
 #endif /* ETHIF_CFG_H */
 
 /**********************************************************************************************************************
  *  END OF FILE: EthIf_Cfg.h
  *********************************************************************************************************************/
-[!ENDSELECT!][!//

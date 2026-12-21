@@ -1,0 +1,14 @@
+{
+  "outputs": [
+    {
+      "template": "src/Dlt_PartitionSpecific_Lcfg.c",
+      "output": "Dlt_PartitionSpecific_Lcfg.c",
+      "split_files": true
+    },
+    {
+      "template": "include/Dlt_PartitionSpecific_Lcfg.h",
+      "output": "Dlt_PartitionSpecific_Lcfg.h",
+      "split_files": true
+    }
+  ]
+}

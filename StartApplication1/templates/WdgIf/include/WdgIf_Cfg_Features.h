@@ -1,36 +1,48 @@
-[!SELECT "as:modconf('WdgIf')[1]"!][!//
+[!INCLUDE "WdgIf_Model.m"!][!//
 /**********************************************************************************************************************
  *  FILE DESCRIPTION
  *  -------------------------------------------------------------------------------------------------------------------
  *              File: WdgIf_Cfg_Features.h
  *            Module: WdgIf
- *         Generator: AUTOSAR BSW Configurator (EB Template - audited via davinci-jar-to-eb-template)
+ *         Generator: AUTOSAR BSW Configurator (EB Template - If_Asr4IfWd 2.03.01)
  *********************************************************************************************************************/
 
 #if !defined (WDGIF_CFG_FEATURES_H)
 # define WDGIF_CFG_FEATURES_H
+ 
+/**********************************************************************************************************************
+ *  VERSION INFORMATION
+ *********************************************************************************************************************/
+# define WDGIF_CFG_FEATURE_MAJOR_VERSION (2u) 
+# define WDGIF_CFG_FEATURE_MINOR_VERSION (3u) 
+# define WDGIF_CFG_FEATURE_PATCH_VERSION (1u) 
+
 
 /**********************************************************************************************************************
- *  INCLUDES
+ *  GENERAL DEFINE BLOCK
  *********************************************************************************************************************/
-# include "Std_Types.h"
+
 
 /**********************************************************************************************************************
- *  GLOBAL CONSTANT MACROS
+ *  CONSTANT MACROS
  *********************************************************************************************************************/
-# define WDGIF_CFG_MAJOR_VERSION                    (5u)
-# define WDGIF_CFG_MINOR_VERSION                    (5u)
+# define WDGIF_VERSION_INFO_API                  [!IF "$g_VersionInfoApi = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!]
+# define WDGIF_DEV_ERROR_DETECT                  [!IF "$g_DevErrorDetect = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!]
+# define WDGIF_USE_STATECOMBINER                 [!IF "$g_UseStateCombiner = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!]
+[!IF "$g_StateCombinerUsed = 'true'"!][!//
+# define WDGIF_STATECOMBINER_USE_OS_SPIN_LOCK    [!IF "$g_ScUseOsSpinlock = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!]
+[!ENDIF!][!//
 
-# define WDGIF_STATECOMBINER_USE_OS_SPIN_LOCK             [!IF "node:exists(WdgIfStateCombiner/WdgIfStateCombinerGeneral/WdgIfStateCombinerUseOsSpinlock)"!][!IF "WdgIfStateCombiner/WdgIfStateCombinerGeneral/WdgIfStateCombinerUseOsSpinlock = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define WDGIF_VERSION_INFO_API                           [!IF "node:exists(WdgIfGeneral/WdgIfVersionInfoApi)"!][!IF "WdgIfGeneral/WdgIfVersionInfoApi = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define WDGIF_DEV_ERROR_DETECT                           [!IF "node:exists(WdgIfGeneral/WdgIfDevErrorDetect)"!][!IF "WdgIfGeneral/WdgIfDevErrorDetect = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define WDGIF_USE_STATECOMBINER                          [!IF "node:exists(WdgIfGeneral/WdgIfUseStateCombiner)"!][!IF "WdgIfGeneral/WdgIfUseStateCombiner = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define WDGIF_STATE_COMBINER_SPINLOCK_ID                 [!IF "node:exists(WdgIfStateCombiner/WdgIfStateCombinerGeneral/WdgIfStateCombinerSpinlockID)"!](([!"WdgIfStateCombiner/WdgIfStateCombinerGeneral/WdgIfStateCombinerSpinlockID"!]u))[!ELSE!](0u)[!ENDIF!]
-# define WDGIF_STATE_COMBINER_START_UP_SYNC_CYCLES        [!IF "node:exists(WdgIfStateCombiner/WdgIfStateCombinerGeneral/WdgIfStateCombinerStartUpSyncCycles)"!](([!"WdgIfStateCombiner/WdgIfStateCombinerGeneral/WdgIfStateCombinerStartUpSyncCycles"!]u))[!ELSE!](0u)[!ENDIF!]
+# if (WDGIF_DEV_ERROR_DETECT == STD_ON)
+/* PRQA S 3453 2 */ /* MD_MSR_FctLikeMacro */
+#  define WdgIf_ReportDet(WdgIf_FunctionId, WdgIf_ErrorCode) \
+     ( (void) Det_ReportError( (WDGIF_MODULE_ID), (WDGIF_INSTANCE_ID), (WdgIf_FunctionId), (WdgIf_ErrorCode)) )
+# else
+#  define WdgIf_ReportDet(WdgIf_FunctionId, WdgIf_ErrorCode)
+# endif /* (WDGIF_DEV_ERROR_DETECT == STD_ON) */
 
-#endif /* WDGIF_CFG_FEATURES_H */
+#endif /* WDGIF_CFG_FEATURES_H*/
 
 /**********************************************************************************************************************
  *  END OF FILE: WdgIf_Cfg_Features.h
  *********************************************************************************************************************/
-[!ENDSELECT!][!//

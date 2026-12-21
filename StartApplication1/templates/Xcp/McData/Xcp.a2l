@@ -1,0 +1,32 @@
+[!INCLUDE "Xcp_Model.m"!][!//
+[!INCLUDE "Xcp_A2l.m"!][!//
+[!CALL "Protocol", "can"="'XCP'"!][!//
+[!IF "$page='true'"!][!//
+/begin PAG
+  1
+[!IF "XcpCmdConfig/XcpPageSwitching/XcpFreezeMode='true'"!][!//
+  FREEZE_SUPPORTED
+[!ENDIF!][!//
+/end PAG
+[!ENDIF!][!//
+[!IF "$pgm='true'"!][!//
+/begin PGM
+  PGM_MODE_ABSOLUTE
+  [!"$sectorCount"!]
+  [!"num:i($cto)"!]
+[!VAR "sector" = "0"!][!//
+[!LOOP "$sectors"!][!//
+  /begin SECTOR
+    Sector_[!"num:i($sector)"!]
+    [!"num:i($sector)"!]
+    [!"num:i(XcpStartAddress)"!]
+    [!"num:i(num:i(XcpEndAddress) - num:i(XcpStartAddress) + 1)"!]
+    0
+    0
+    0
+  /end SECTOR
+[!VAR "sector" = "$sector+1"!][!//
+[!ENDLOOP!][!//
+[!CALL "CommunicationMode"!][!//
+/end PGM
+[!ENDIF!][!//

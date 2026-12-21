@@ -1,0 +1,24 @@
+{
+  "outputs": [
+    {
+      "template": "src/NvM_Cfg.c",
+      "output": "NvM_Cfg.c",
+      "rel_dir": "src"
+    },
+    {
+      "template": "include/NvM_Cfg.h",
+      "output": "NvM_Cfg.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/NvM_PrivateCbk.h",
+      "output": "NvM_PrivateCbk.h",
+      "rel_dir": "include"
+    },
+    {
+      "template": "include/NvM_Private_Cfg.h",
+      "output": "NvM_PrivateCfg.h",
+      "rel_dir": "include"
+    }
+  ]
+}

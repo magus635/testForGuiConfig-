@@ -1,0 +1,50 @@
+{
+  "outputs": [
+    {
+      "template": "include/CanXcp_Cfg.h",
+      "output": "CanXcp_Cfg.h",
+      "skip_empty": true
+    },
+    {
+      "template": "include/CanXcp_Lcfg.h",
+      "output": "CanXcp_Lcfg.h",
+      "skip_empty": true
+    },
+    {
+      "template": "include/CanXcp_PBcfg.h",
+      "output": "CanXcp_PBcfg.h",
+      "skip_empty": true
+    },
+    {
+      "template": "McData/CanXcp.a2l",
+      "output": "CanXcp.a2l",
+      "split_files": true
+    },
+    {
+      "template": "McData/Xcp.a2l",
+      "output": "Xcp.a2l"
+    },
+    {
+      "template": "McData/Xcp_Checksum.a2l",
+      "output": "Xcp_Checksum.a2l"
+    },
+    {
+      "template": "McData/Xcp_daq.a2l",
+      "output": "Xcp_daq.a2l"
+    },
+    {
+      "template": "McData/Xcp_events.a2l",
+      "output": "Xcp_events.a2l"
+    },
+    {
+      "template": "src/CanXcp_Lcfg.c",
+      "output": "CanXcp_Lcfg.c",
+      "skip_empty": true
+    },
+    {
+      "template": "src/CanXcp_PBcfg.c",
+      "output": "CanXcp_PBcfg.c",
+      "skip_empty": true
+    }
+  ]
+}

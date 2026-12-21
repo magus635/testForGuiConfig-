@@ -1,0 +1,57 @@
+[!INCLUDE "Xcp_Model.m"!][!//
+[!INCLUDE "Xcp_A2l.m"!][!//
+[!INCLUDE "CanXcp_Channel.m"!][!//
+[!IF "$canIndex>=0"!][!//
+[!LOOP "$rx"!][!//
+[!CALL "CanPair"!][!//
+[!IF "$canPair='true'"!][!//
+[!VAR "master" = "num:i($busRx/CanIfRxPduCanId)"!][!//
+[!VAR "slave" = "num:i($busTx/CanIfTxPduCanId)"!][!//
+[!IF "starts-with($busRx/CanIfRxPduCanIdType,'EXTENDED')"!][!VAR "master" = "$master+2147483648"!][!ENDIF!][!//
+[!IF "contains($busRx/CanIfRxPduCanIdType,'FD_CAN') or $rxSize>8"!][!VAR "master" = "$master+1073741824"!][!ENDIF!][!//
+[!IF "starts-with($busTx/CanIfTxPduCanIdType,'EXTENDED')"!][!VAR "slave" = "$slave+2147483648"!][!ENDIF!][!//
+[!IF "contains($busTx/CanIfTxPduCanIdType,'FD_CAN')"!][!VAR "slave" = "$slave+1073741824"!][!ENDIF!][!//
+[!VAR "hth" = "node:ref(node:ref($busTx/CanIfTxPduBufferRef)/CanIfBufferHthRef)"!][!//
+[!VAR "ctrl" = "node:ref(node:ref($hth/CanIfHthCanCtrlIdRef)/CanIfCtrlCanCtrlRef)"!][!//
+[!VAR "timing" = "node:ref($ctrl/CanControllerDefaultBaudrate)"!][!//
+[!VAR "fixedDlc" = "as:modconf('Xcp')/XcpConfig/XcpTransportLayer/XcpOnCan/XcpOnCanVariableDlc!='true'"!][!//
+[!VAR "cycles" = "1+num:i($timing/CanControllerSeg1)+num:i($timing/CanControllerPropSeg)+num:i($timing/CanControllerSeg2)"!][!//
+[!IF "string-length(as:name($ctrl))=0"!][!ERROR!]No CAN controller for [!"as:name($busTx)"!].[!ENDERROR!][!ENDIF!]
+@@FILE CanXcp_[!"as:name($ctrl)"!]_[!"num:i($master)"!].a2l
+/begin XCP_ON_CAN
+  0x0104
+  CAN_ID_MASTER [!"num:i($master)"!]
+  CAN_ID_SLAVE [!"num:i($slave)"!]
+  BAUDRATE [!"num:i(1000*$timing/CanControllerBaudRate)"!]
+  SAMPLE_POINT [!"num:i((100*($cycles - num:i($timing/CanControllerSeg2))) div $cycles)"!]
+  SAMPLE_RATE [!IF "$timing/CanSamplingMode='ThreeSamples'"!]TRIPLE[!ELSE!]SINGLE[!ENDIF!]
+  BTL_CYCLES [!"num:i($cycles)"!]
+  SJW [!"num:i($timing/CanControllerSyncJumpWidth)"!]
+[!IF "$fixedDlc='true'"!][!//
+  MAX_DLC_REQUIRED
+[!ENDIF!][!//
+[!IF "node:exists($timing/CanControllerFdBaudrateConfig)"!][!//
+[!SELECT "$timing/CanControllerFdBaudrateConfig"!][!//
+[!VAR "fdCycles" = "1+num:i(CanControllerSeg1)+num:i(CanControllerPropSeg)+num:i(CanControllerSeg2)"!][!//
+[!VAR "rate" = "num:i(CanControllerFdBaudRate*1000)"!][!//
+  /begin CAN_FD
+    MAX_DLC [!IF "$rxSize>$txSize"!][!"$rxSize"!][!ELSE!][!"$txSize"!][!ENDIF!]
+    CAN_FD_DATA_TRANSFER_BAUDRATE [!"$rate"!]
+    SAMPLE_POINT [!"num:i(100*($fdCycles - num:i(CanControllerSeg2)) div $fdCycles)"!]
+    BTL_CYCLES [!"num:i($fdCycles)"!]
+    SJW [!"num:i(CanControllerSyncJumpWidth)"!]
+[!IF "$fixedDlc='true'"!][!//
+    MAX_DLC_REQUIRED
+[!ENDIF!][!//
+    SECONDARY_SAMPLE_POINT [!"num:i(num:i(CanControllerTrcvDelayCompensationOffset)*$rate div 10000000)"!]
+    TRANSCEIVER_DELAY_COMPENSATION [!IF "node:exists(CanControllerTrcvDelayCompensationOffset)"!]ON[!ELSE!]OFF[!ENDIF!]
+  /end CAN_FD
+[!ENDSELECT!][!//
+[!ENDIF!][!//
+[!SELECT "as:modconf('Xcp')[1]"!][!//
+[!CALL "Protocol", "can"="'CAN'"!][!//
+[!ENDSELECT!][!//
+/end XCP_ON_CAN
+[!ENDIF!][!//
+[!ENDLOOP!][!//
+[!ENDIF!][!//

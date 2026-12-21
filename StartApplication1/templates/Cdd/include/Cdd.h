@@ -1,14 +1,10 @@
-[!SELECT "as:modconf('Cdd')[1]"!][!//
-/**********************************************************************************************************************
- *  FILE DESCRIPTION
- *  -------------------------------------------------------------------------------------------------------------------
- *              File: Cdd.h
- *            Module: Cdd
- *         Generator: AUTOSAR BSW Configurator (EB Template - aligned with Cdd_AsrCddCfg5.jar)
- *********************************************************************************************************************/
+[!INCLUDE "Cdd_Common.m"!][!//
+[!CALL "Cdd_InitModel"!][!//
+[!CALL "Cdd_FileHeader", "fileName"="concat($g_Msn, '.h')"!][!//
 
-#if !defined (CDD_H)
-# define CDD_H
+
+#if !defined ([!"$g_MsnUpper"!]_H)
+# define [!"$g_MsnUpper"!]_H
 
 /**********************************************************************************************************************
   INCLUDES
@@ -18,84 +14,109 @@
 /**********************************************************************************************************************
   GLOBAL CONSTANT MACROS
 **********************************************************************************************************************/
-# define CDD_LOWERLAYERCOMIF_TX                     [!IF "node:exists(CddComStackContribution/CddPduRLowerLayerContribution/CddPduRLowerLayerTxPdu) and (count(CddComStackContribution/CddPduRLowerLayerContribution/CddPduRLowerLayerTxPdu/*) > 0)"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!]
-# define CDD_LOWERLAYERCOMIF_CANCELTX               STD_OFF
-# define CDD_LOWERLAYERCOMTP_TX                     STD_OFF
-# define CDD_LOWERLAYERCOMTP_CANCELTX               STD_OFF
-# define CDD_LOWERLAYERCOMTP_RX                     [!IF "node:exists(CddComStackContribution/CddPduRLowerLayerContribution/CddPduRLowerLayerRxPdu) and (count(CddComStackContribution/CddPduRLowerLayerContribution/CddPduRLowerLayerRxPdu/*) > 0)"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!]
-# define CDD_LOWERLAYERCOMTP_CANCELRX               STD_OFF
-# define CDD_LOWERLAYERCOMTP_CHANGERX               STD_OFF
+[!CALL "Cdd_EmitGeneralDefines"!][!//
 
-/* Symbolic Name Values */
-[!IF "node:exists(CddComStackContribution/CddComIfUpperLayerContribution/CddComIfUpperLayerRxPdu)"!][!//
-[!LOOP "CddComStackContribution/CddComIfUpperLayerContribution/CddComIfUpperLayerRxPdu/*"!][!//
-# define CddConf_CddComIfUpperLayerRxPdu_[!"@name"!] ([!"CddComIfHandleId"!]u)
-[!ENDLOOP!][!//
-[!ENDIF!][!//
-[!IF "node:exists(CddComStackContribution/CddComIfUpperLayerContribution/CddComIfUpperLayerTxPdu)"!][!//
-[!LOOP "CddComStackContribution/CddComIfUpperLayerContribution/CddComIfUpperLayerTxPdu/*"!][!//
-# define CddConf_CddComIfUpperLayerTxPdu_[!"@name"!] ([!"CddComIfHandleId"!]u)
-[!ENDLOOP!][!//
-[!ENDIF!][!//
-[!IF "node:exists(CddComStackContribution/CddPduRLowerLayerContribution/CddPduRLowerLayerRxPdu)"!][!//
-[!LOOP "CddComStackContribution/CddPduRLowerLayerContribution/CddPduRLowerLayerRxPdu/*"!][!//
-# define CddConf_CddPduRLowerLayerRxPdu_[!"@name"!] ([!"CddPduRLowerLayerHandleId"!]u)
-[!ENDLOOP!][!//
-[!ENDIF!][!//
-[!IF "node:exists(CddComStackContribution/CddPduRLowerLayerContribution/CddPduRLowerLayerTxPdu)"!][!//
-[!LOOP "CddComStackContribution/CddPduRLowerLayerContribution/CddPduRLowerLayerTxPdu/*"!][!//
-# define CddConf_CddPduRLowerLayerTxPdu_[!"@name"!] ([!"CddPduRLowerLayerHandleId"!]u)
-[!ENDLOOP!][!//
-[!ENDIF!][!//
-[!IF "node:exists(CddComStackContribution/CddPduRUpperLayerContribution/CddPduRUpperLayerRxPdu)"!][!//
-[!LOOP "CddComStackContribution/CddPduRUpperLayerContribution/CddPduRUpperLayerRxPdu/*"!][!//
-# define CddConf_CddPduRUpperLayerRxPdu_[!"@name"!] ([!"CddPduRUpperLayerHandleId"!]u)
-[!ENDLOOP!][!//
-[!ENDIF!][!//
-[!IF "node:exists(CddComStackContribution/CddPduRUpperLayerContribution/CddPduRUpperLayerTxPdu)"!][!//
-[!LOOP "CddComStackContribution/CddPduRUpperLayerContribution/CddPduRUpperLayerTxPdu/*"!][!//
-# define CddConf_CddPduRUpperLayerTxPdu_[!"@name"!] ([!"CddPduRUpperLayerHandleId"!]u)
-[!ENDLOOP!][!//
-[!ENDIF!][!//
-[!IF "node:exists(CddComStackContribution/CddSoAdUpperLayerContribution/CddSoAdUpperLayerRxPdu)"!][!//
-[!LOOP "CddComStackContribution/CddSoAdUpperLayerContribution/CddSoAdUpperLayerRxPdu/*"!][!//
-# define CddConf_CddSoAdUpperLayerRxPdu_[!"@name"!] ([!"CddSoAdUpperLayerHandleId"!]u)
-[!ENDLOOP!][!//
-[!ENDIF!][!//
-[!IF "node:exists(CddComStackContribution/CddSoAdUpperLayerContribution/CddSoAdUpperLayerTxPdu)"!][!//
-[!LOOP "CddComStackContribution/CddSoAdUpperLayerContribution/CddSoAdUpperLayerTxPdu/*"!][!//
-# define CddConf_CddSoAdUpperLayerTxPdu_[!"@name"!] ([!"CddSoAdUpperLayerHandleId"!]u)
-[!ENDLOOP!][!//
-[!ENDIF!][!//
+
+#define [!"$g_MsnUpper"!]_LOWERLAYERCOMIF_TX  [!CALL "Cdd_StdOnOff", "cond"="$g_PduRLlComIfTx"!]
+#define [!"$g_MsnUpper"!]_LOWERLAYERCOMIF_CANCELTX  [!CALL "Cdd_StdOnOff", "cond"="$g_PduRLlIfCancelTx"!]
+
+#define [!"$g_MsnUpper"!]_LOWERLAYERCOMTP_TX  [!CALL "Cdd_StdOnOff", "cond"="$g_PduRLlTpTx"!]
+#define [!"$g_MsnUpper"!]_LOWERLAYERCOMTP_CANCELTX  [!CALL "Cdd_StdOnOff", "cond"="$g_PduRLlTpCancelTx"!]
+#define [!"$g_MsnUpper"!]_LOWERLAYERCOMTP_RX  [!CALL "Cdd_StdOnOff", "cond"="$g_PduRLlTpRx"!]
+#define [!"$g_MsnUpper"!]_LOWERLAYERCOMTP_CANCELRX  [!CALL "Cdd_StdOnOff", "cond"="$g_PduRLlTpCancelRx"!]
+#define [!"$g_MsnUpper"!]_LOWERLAYERCOMTP_CHANGERX  [!CALL "Cdd_StdOnOff", "cond"="$g_PduRLlTpChangeRx"!]
+
+[!CALL "Cdd_EmitSnvGroup", "spaceName"="'PduRLowerLayerRx'", "briefDesc"="'CddPduRLowerLayerContribution Rx PDUs'", "entries"="$g_SnvPduRLlRx"!][!//
+[!CALL "Cdd_EmitSnvGroup", "spaceName"="'PduRLowerLayerTx'", "briefDesc"="'CddPduRLowerLayerContribution Tx PDUs'", "entries"="$g_SnvPduRLlTx"!][!//
+
+/**********************************************************************************************************************
+  GLOBAL FUNCTION MACROS
+**********************************************************************************************************************/
+
+/**********************************************************************************************************************
+  GLOBAL DATA TYPES AND STRUCTURES
+**********************************************************************************************************************/
+
+/**********************************************************************************************************************
+  GLOBAL DATA PROTOTYPES
+**********************************************************************************************************************/
 
 /**********************************************************************************************************************
   GLOBAL FUNCTION PROTOTYPES
 **********************************************************************************************************************/
-# define CDD_START_SEC_CODE
-# include "Cdd_MemMap.h"    /* PRQA S 5087 */       /* MD_MSR_MemMap */
+# define [!"$g_MsnUpper"!]_START_SEC_CODE
+/*lint -save -esym(961, 19.1) */
+# include "[!"$g_Msn"!]_MemMap.h"    /* PRQA S 5087 */       /* MD_MSR_MemMap */
+/*lint -restore */
 
-# if (CDD_LOWERLAYERCOMIF_TX == STD_ON)
-FUNC(Std_ReturnType, CDD_CODE) Cdd_Transmit(PduIdType TxPduId, P2CONST(PduInfoType, AUTOMATIC, CDD_APPL_DATA) PduInfoPtr);
-# endif
+[!IF "$g_HasPduRLlComIf = 'true'"!][!//
+#if ([!"$g_MsnUpper"!]_LOWERLAYERCOMIF_TX == STD_ON)
 
-# if (CDD_LOWERLAYERCOMIF_CANCELTX == STD_ON)
-FUNC(Std_ReturnType, CDD_CODE) Cdd_CancelTransmit(PduIdType id);
-# endif
-
-# if (CDD_LOWERLAYERCOMTP_CANCELRX == STD_ON)
-FUNC(Std_ReturnType, CDD_CODE) Cdd_CancelReceive(PduIdType id);
-# endif
-
-# if (CDD_LOWERLAYERCOMTP_CHANGERX == STD_ON)
-FUNC(Std_ReturnType, CDD_CODE) Cdd_ChangeParameter(PduIdType id, TPParameterType parameter, uint16 value);
-# endif
-
-# define CDD_STOP_SEC_CODE
-# include "Cdd_MemMap.h"    /* PRQA S 5087 */       /* MD_MSR_MemMap */
-
-#endif /* CDD_H */
+/*! \defgroup ProvidedCdd[!"$g_Msn"!]LowerLayerCommunicationInterface Provided [!"$g_Msn"!] lower layer communication interface to the PduR
+    \brief    These services have to be provided by the [!"$g_Msn"!] if the Cdd is implemented as lower layer communication interface module. */
+/*\{*/
 
 /**********************************************************************************************************************
- *  END OF FILE: Cdd.h
- *********************************************************************************************************************/
-[!ENDSELECT!][!//
+  [!"$g_Msn"!]_Transmit
+**********************************************************************************************************************/
+FUNC(Std_ReturnType, [!"$g_MsnUpper"!]_CODE) [!"$g_Msn"!]_Transmit(PduIdType TxPduId, P2CONST(PduInfoType, AUTOMATIC, [!"$g_MsnUpper"!]_APPL_DATA) PduInfoPtr);
+
+#if ([!"$g_MsnUpper"!]_LOWERLAYERCOMIF_CANCELTX == STD_ON)
+/**********************************************************************************************************************
+  [!"$g_Msn"!]_CancelTransmit
+**********************************************************************************************************************/
+FUNC(Std_ReturnType, [!"$g_MsnUpper"!]_CODE) [!"$g_Msn"!]_CancelTransmit(PduIdType id);
+#endif
+/*\}*/
+
+#endif
+[!ENDIF!][!//
+
+[!IF "$g_HasPduRLlComTp = 'true'"!][!//
+#if ([!"$g_MsnUpper"!]_LOWERLAYERCOMTP_TX == STD_ON)
+
+/*! \defgroup ProvidedCdd[!"$g_Msn"!]LowerLayerTransportProtocol Provided [!"$g_Msn"!] lower layer transport protocol interface to the PduR
+    \brief    These services have to be provided by the [!"$g_Msn"!] if the Cdd is implemented as lower layer transport protocol module. */
+/*\{*/
+
+/**********************************************************************************************************************
+  [!"$g_Msn"!]_Transmit
+**********************************************************************************************************************/
+FUNC(Std_ReturnType, [!"$g_MsnUpper"!]_CODE) [!"$g_Msn"!]_Transmit(PduIdType TxPduId, P2CONST(PduInfoType, AUTOMATIC, [!"$g_MsnUpper"!]_APPL_DATA) PduInfoPtr);
+
+# if ([!"$g_MsnUpper"!]_LOWERLAYERCOMTP_CANCELTX == STD_ON)
+/**********************************************************************************************************************
+  [!"$g_Msn"!]_CancelTransmit
+**********************************************************************************************************************/
+FUNC(Std_ReturnType, [!"$g_MsnUpper"!]_CODE) [!"$g_Msn"!]_CancelTransmit(PduIdType id);
+# endif
+#endif /* ([!"$g_MsnUpper"!]_LOWERLAYERCOMTP_TX == STD_ON) */
+
+#if ([!"$g_MsnUpper"!]_LOWERLAYERCOMTP_RX == STD_ON)
+# if ([!"$g_MsnUpper"!]_LOWERLAYERCOMTP_CANCELRX == STD_ON)
+/**********************************************************************************************************************
+  [!"$g_Msn"!]_CancelReceive
+**********************************************************************************************************************/
+FUNC(Std_ReturnType, [!"$g_MsnUpper"!]_CODE) [!"$g_Msn"!]_CancelReceive(PduIdType id);
+# endif
+
+# if ([!"$g_MsnUpper"!]_LOWERLAYERCOMTP_CHANGERX == STD_ON)
+/**********************************************************************************************************************
+  [!"$g_Msn"!]_ChangeParameter
+**********************************************************************************************************************/
+FUNC(Std_ReturnType, [!"$g_MsnUpper"!]_CODE) [!"$g_Msn"!]_ChangeParameter(PduIdType id, TPParameterType parameter, uint16 value);
+# endif
+
+/*\}*/
+#endif
+[!ENDIF!][!//
+
+# define [!"$g_MsnUpper"!]_STOP_SEC_CODE
+/*lint -save -esym(961, 19.1) */
+# include "[!"$g_Msn"!]_MemMap.h"    /* PRQA S 5087 */       /* MD_MSR_MemMap */
+/*lint -restore */
+
+#endif  /* [!"$g_MsnUpper"!]_H */
+/**********************************************************************************************************************
+  END OF FILE: [!"$g_Msn"!].h
+**********************************************************************************************************************/

@@ -1,0 +1,29 @@
+[!INCLUDE "Xcp_Model.m"!][!//
+[!/* XcpDataRep.getEventChannelMap uses this order, independently
+     of the order of literals in the BSWMD enumeration. */!]
+[!LOOP "XcpConfig/XcpEventChannel/*"!][!//
+[!IF "XcpEventChannelTimeUnit='TIMESTAMP_UNIT_1NS'"!][!VAR "unit" = "0"!][!//
+[!ELSEIF "XcpEventChannelTimeUnit='TIMESTAMP_UNIT_10NS'"!][!VAR "unit" = "1"!][!//
+[!ELSEIF "XcpEventChannelTimeUnit='TIMESTAMP_UNIT_100NS'"!][!VAR "unit" = "2"!][!//
+[!ELSEIF "XcpEventChannelTimeUnit='TIMESTAMP_UNIT_1US'"!][!VAR "unit" = "3"!][!//
+[!ELSEIF "XcpEventChannelTimeUnit='TIMESTAMP_UNIT_10US'"!][!VAR "unit" = "4"!][!//
+[!ELSEIF "XcpEventChannelTimeUnit='TIMESTAMP_UNIT_100US'"!][!VAR "unit" = "5"!][!//
+[!ELSEIF "XcpEventChannelTimeUnit='TIMESTAMP_UNIT_1MS'"!][!VAR "unit" = "6"!][!//
+[!ELSEIF "XcpEventChannelTimeUnit='TIMESTAMP_UNIT_10MS'"!][!VAR "unit" = "7"!][!//
+[!ELSEIF "XcpEventChannelTimeUnit='TIMESTAMP_UNIT_100MS'"!][!VAR "unit" = "8"!][!//
+[!ELSEIF "XcpEventChannelTimeUnit='TIMESTAMP_UNIT_1S'"!][!VAR "unit" = "9"!][!//
+[!ELSEIF "XcpEventChannelTimeUnit='TIMESTAMP_UNIT_1PS'"!][!VAR "unit" = "10"!][!//
+[!ELSEIF "XcpEventChannelTimeUnit='TIMESTAMP_UNIT_10PS'"!][!VAR "unit" = "11"!][!//
+[!ELSEIF "XcpEventChannelTimeUnit='TIMESTAMP_UNIT_100PS'"!][!VAR "unit" = "12"!][!//
+[!ELSE!][!ERROR "Unknown Xcp event time unit"!][!ENDIF!][!//
+/begin EVENT
+  [!"as:name(.)"!]
+  [!"substring(as:name(.),1,8)"!]
+  [!"num:i(XcpEventChannelNumber)"!]
+  [!"XcpEventChannelType"!]
+  [!"num:i(XcpEventChannelMaxDaqList)"!]
+  [!"num:i(XcpEventChannelTimeCycle)"!]
+  [!"num:i($unit)"!]
+  0
+/end EVENT
+[!ENDLOOP!][!//

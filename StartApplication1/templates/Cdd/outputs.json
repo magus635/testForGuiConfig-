@@ -1,0 +1,9 @@
+{
+  "outputs": [
+    {
+      "template": "include/Cdd.h",
+      "output": "Cdd.h",
+      "rel_dir": "include"
+    }
+  ]
+}

@@ -1,27 +1,33 @@
-[!SELECT "as:modconf('WdgIf')[1]"!][!//
+[!INCLUDE "WdgIf_Model.m"!][!//
 /**********************************************************************************************************************
  *  FILE DESCRIPTION
  *  -------------------------------------------------------------------------------------------------------------------
  *              File: WdgIf_Lcfg.h
  *            Module: WdgIf
- *         Generator: AUTOSAR BSW Configurator (EB Template - audited via davinci-jar-to-eb-template)
+ *         Generator: AUTOSAR BSW Configurator (EB Template - If_Asr4IfWd 2.03.01)
  *********************************************************************************************************************/
 
 #if !defined (WDGIF_LCFG_H)
 # define WDGIF_LCFG_H
 
 /**********************************************************************************************************************
- *  INCLUDES
+ *  VERSION INFORMATION
  *********************************************************************************************************************/
-# include "Std_Types.h"
+# define WDGIF_LCFG_MAJOR_VERSION (2u) 
+# define WDGIF_LCFG_MINOR_VERSION (3u) 
+# define WDGIF_LCFG_PATCH_VERSION (1u) 
+
 
 /**********************************************************************************************************************
- *  GLOBAL CONSTANT MACROS
+ *  CONSTANT MACROS
  *********************************************************************************************************************/
+[!IF "$g_StateCombinerUsed = 'true'"!][!//
+# define WDGIF_NUMBER_OF_SLAVES              ([!"$g_NumSlaves"!]u)
+[!ENDIF!][!//
+# define WDGIF_NUMBER_OF_WDGIFDEVICES        ([!"$g_NumWdgIfDevices"!]u)
 
-#endif /* WDGIF_LCFG_H */
+#endif /* WDGIF_LCFG_H*/
 
 /**********************************************************************************************************************
  *  END OF FILE: WdgIf_Lcfg.h
  *********************************************************************************************************************/
-[!ENDSELECT!][!//

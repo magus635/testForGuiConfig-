@@ -1,0 +1,8 @@
+[!INCLUDE "Xcp_Model.m"!][!//
+[!IF "$crc='true'"!][!//
+/begin CHECKSUM
+  XCP_[!"XcpCmdConfig/XcpStandard/XcpCRC/XcpCRCCalculationMethod"!]
+  MAX_BLOCK_SIZE [!"num:i(XcpCmdConfig/XcpStandard/XcpCRC/XcpCRCBlockSize)"!]
+  EXTERNAL_FUNCTION ""
+/end CHECKSUM
+[!ENDIF!][!//

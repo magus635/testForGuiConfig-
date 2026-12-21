@@ -1,0 +1,41 @@
+[!INCLUDE "Xcp_Model.m"!][!//
+[!IF "$daq='true'"!][!//
+DYNAMIC
+[!"num:i($sumDaq)"!]
+[!"$eventCount"!]
+0
+OPTIMISATION_TYPE_DEFAULT
+ADDRESS_EXTENSION_FREE
+[!IF "XcpCmdConfig/XcpDaqAndStim/XcpDAQMessageHeader='ODT'"!][!//
+IDENTIFICATION_FIELD_TYPE_ABSOLUTE
+[!ELSE!][!//
+IDENTIFICATION_FIELD_TYPE_RELATIVE_BYTE
+[!ENDIF!][!//
+GRANULARITY_ODT_ENTRY_SIZE_DAQ_BYTE
+7
+[!IF "XcpCmdConfig/XcpDaqAndStim/XcpOverrunIndication='true'"!][!//
+OVERLOAD_INDICATION_PID
+[!ELSE!][!//
+NO_OVERLOAD_INDICATION
+[!ENDIF!][!//
+PRESCALER_SUPPORTED
+[!IF "XcpCmdConfig/XcpDaqAndStim/XcpResumeMode='true'"!][!//
+RESUME_SUPPORTED
+[!ENDIF!][!//
+[!IF "$stim='true'"!][!//
+/begin STIM
+  GRANULARITY_ODT_ENTRY_SIZE_STIM_BYTE
+  7
+/end STIM
+[!ENDIF!][!//
+[!IF "$timestamp!='OFF' and node:exists(XcpGeneral/XcpTimestampType) and $eventCount>0"!][!//
+/begin TIMESTAMP_SUPPORTED
+  [!"num:i(XcpGeneral/XcpTimestampTicks)"!]
+  SIZE_[!"$timestamp"!]
+  [!"substring-after(XcpGeneral/XcpTimestampUnit,'TIMESTAMP_')"!]
+[!IF "XcpCmdConfig/XcpDaqAndStim/XcpFixedTimestamp='true'"!][!//
+  TIMESTAMP_FIXED
+[!ENDIF!][!//
+/end TIMESTAMP_SUPPORTED
+[!ENDIF!][!//
+[!ENDIF!][!//
