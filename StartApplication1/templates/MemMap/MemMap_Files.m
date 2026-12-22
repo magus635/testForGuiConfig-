@@ -11,7 +11,7 @@
 [!INCLUDE "MemMap_Allocation.m"!][!//
 [!/* Exclusions apply to the standalone files only. The compatibility
      header still collects eligible BSW sections from their implementations. */!]
-[!VAR "excludedHeaders" = "text:tolower('|Brs_MemMap.h|CanTrcv_MemMap.h|MemMap_Cfg.h|Os_MemMap.h|Resource_MemMap.h|vBRS_MemMap.h|vSet_MemMap.h|VTTMemMap_MemMap.h|')"!][!//
+[!VAR "excludedHeaders" = "text:tolower('|Brs_MemMap.h|CanTrcv_MemMap.h|Mcall_MemMap.h|MemMap_Cfg.h|Os_MemMap.h|Resource_MemMap.h|vBRS_MemMap.h|vSet_MemMap.h|VTTMemMap_MemMap.h|')"!][!//
 [!INCLUDE "MemMap_Resolve.m"!][!//
 [!INCLUDE "MemMap_Implementations.m"!][!//
 [!CALL "AsrSections"!][!//

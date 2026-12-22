@@ -7,7 +7,7 @@
 [!VAR "legacyMcal" = "'true'"!][!//
 [!/* The Motor MCAL integration lets unrecognised keywords pass through. */!][!//
 [!VAR "passThroughHeaders" = "'|Dio_MemMap.h|Mcu_MemMap.h|Port_MemMap.h|Spi_MemMap.h|'"!][!//
-[!VAR "mcalDrivers" = "'Adc Asi Basetimer Busprot Can Core Cpuwdt Dio Dsadc Fls Gipc Gpt Gtm Itmu Lin Mcall Mcu Port Pwm Pwrc Rcc Sac Safewdt Spi Stm Wdg'"!][!//
+[!VAR "mcalDrivers" = "'Adc Asi Basetimer Busprot Can Core Cpuwdt Dio Dsadc Fls Gipc Gpt Gtm Itmu Lin Mcu Port Pwm Pwrc Rcc Sac Safewdt Spi Stm Wdg'"!][!//
 [!/* The original Fls constant additions were outside the legacy multi-define scan. */!][!//
 [!VAR "standaloneConstants" = "'FLS_START_SEC_CONST_ASIL_D_'"!][!//
 [!/* Set true to retain the original SDK exception handler's leaked START key. */!][!//
