@@ -36,6 +36,7 @@
 | Os | 已完成 | Compiled |
 | PduR | 已完成 | Compiled |
 | Rte | 已完成 | Compiled |
+| Sbc (Sbc_Tlf35584) | 已完成 | — |
 | SoAd | 已完成 | — |
 | TcpIp | 已完成 | — |
 | UdpNm | 已完成 | — |
@@ -44,8 +45,9 @@
 | vLinkGen | 已完成 | Compiled |
 | vSet | 已完成（无生成物） | N/A |
 | VTTMemMap | 未完成 | N/A |
-| VX1000 | 未完成 | — |
+| VX1000 | 已完成 | — |
 | WdgIf | 已完成 | — |
+| Wdg_30_Sbc | 已完成 | — |
 | Xcp | 已完成 | — |
 ---
 
