@@ -1,0 +1,30 @@
+{
+  "outputs": [
+    {
+      "template": "include/WdgM_Cfg_Features.h",
+      "output": "WdgM_Cfg_Features.h"
+    },
+    {
+      "template": "include/WdgM_Cfg.h",
+      "output": "WdgM_Cfg.h"
+    },
+    {
+      "template": "include/WdgM_OsMemMap.h",
+      "output": "WdgM_OsMemMap.h"
+    },
+    {
+      "template": "include/WdgM_Rte_Includes.h",
+      "output": "WdgM_Rte_Includes.h",
+      "skip_empty": true
+    },
+    {
+      "template": "src/WdgM_Cfg.c",
+      "output": "WdgM_Cfg.c"
+    },
+    {
+      "template": "src/WdgM_StatusNotifications.c",
+      "output": "WdgM_StatusNotifications.c",
+      "split_files": true
+    }
+  ]
+}

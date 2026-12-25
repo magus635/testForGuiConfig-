@@ -1,79 +1,287 @@
+[!INCLUDE "WdgM_Common.m"!][!//
 [!SELECT "as:modconf('WdgM')[1]"!][!//
-/**********************************************************************************************************************
- *  FILE DESCRIPTION
- *  -------------------------------------------------------------------------------------------------------------------
- *              File: WdgM_Cfg.h
- *            Module: WdgM
- *         Generator: AUTOSAR BSW Configurator (EB Template - audited via davinci-jar-to-eb-template)
- *********************************************************************************************************************/
-
 #if !defined (WDGM_CFG_H)
 # define WDGM_CFG_H
 
 /**********************************************************************************************************************
  *  INCLUDES
  *********************************************************************************************************************/
-# include "Std_Types.h"
 # include "WdgM_Types.h"
 
+
 /**********************************************************************************************************************
- *  GLOBAL CONSTANT MACROS
+ *  VERSION INFORMATION
  *********************************************************************************************************************/
-# define WDGM_CFG_MAJOR_VERSION                    (6u)
-# define WDGM_CFG_MINOR_VERSION                    (1u)
+# define [!"$wdgmGenModName"!]_CFG_MAJOR_VERSION ([!"num:i($wdgmSwMajor)"!]u)
+# define [!"$wdgmGenModName"!]_CFG_MINOR_VERSION ([!"num:i($wdgmSwMinor)"!]u)
+# define [!"$wdgmGenModName"!]_CFG_PATCH_VERSION ([!"num:i($wdgmSwPatch)"!]u)
 
-# define WDGM_EXPIRED_SUPERVISION_CYCLE_TOL               [!IF "node:exists(WdgMConfigSet/WdgMMode/WdgMExpiredSupervisionCycleTol)"!](([!"WdgMConfigSet/WdgMMode/WdgMExpiredSupervisionCycleTol"!]u))[!ELSE!](0u)[!ENDIF!]
-# define WDGM_MODE_ID                                     [!IF "node:exists(WdgMConfigSet/WdgMMode/WdgMModeId)"!](([!"WdgMConfigSet/WdgMMode/WdgMModeId"!]u))[!ELSE!](0u)[!ENDIF!]
-# define WDGM_SUPERVISION_CYCLE                           [!IF "node:exists(WdgMConfigSet/WdgMMode/WdgMSupervisionCycle)"!](([!"WdgMConfigSet/WdgMMode/WdgMSupervisionCycle"!]))[!ELSE!](0.0)[!ENDIF!]
-# define WDGM_INITIAL_TRIGGER_MODE_ID                     [!IF "node:exists(WdgMConfigSet/WdgMMode/WdgMInitialTriggerModeId)"!](([!"WdgMConfigSet/WdgMMode/WdgMInitialTriggerModeId"!]u))[!ELSE!](0u)[!ENDIF!]
-# define WDGM_MODE_CORE_ASSIGNMENT                        [!IF "node:exists(WdgMConfigSet/WdgMMode/WdgMModeCoreAssignment)"!](([!"WdgMConfigSet/WdgMMode/WdgMModeCoreAssignment"!]u))[!ELSE!](0u)[!ENDIF!]
-# define WDGM_TICKS_PER_SECOND                            [!IF "node:exists(WdgMConfigSet/WdgMMode/WdgMTicksPerSecond)"!](([!"WdgMConfigSet/WdgMMode/WdgMTicksPerSecond"!]u))[!ELSE!](0u)[!ENDIF!]
-# define WDGM_REPORT_STATUS_VIA_RTE                       [!IF "node:exists(WdgMConfigSet/WdgMMode/WdgMReportStatusViaRte)"!][!IF "WdgMConfigSet/WdgMMode/WdgMReportStatusViaRte = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define WDGM_DEV_ERROR_DETECT                            [!IF "node:exists(WdgMGeneral/WdgMDevErrorDetect)"!][!IF "WdgMGeneral/WdgMDevErrorDetect = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define WDGM_DEM_REPORT                                  [!IF "node:exists(WdgMGeneral/WdgMDemReport)"!][!IF "WdgMGeneral/WdgMDemReport = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define WDGM_IMMEDIATE_RESET                             [!IF "node:exists(WdgMGeneral/WdgMImmediateReset)"!][!IF "WdgMGeneral/WdgMImmediateReset = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define WDGM_OFF_MODE_ENABLED                            [!IF "node:exists(WdgMGeneral/WdgMOffModeEnabled)"!][!IF "WdgMGeneral/WdgMOffModeEnabled = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define WDGM_VERSION_INFO_API                            [!IF "node:exists(WdgMGeneral/WdgMVersionInfoApi)"!][!IF "WdgMGeneral/WdgMVersionInfoApi = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define WDGM_DEFENSIVE_BEHAVIOR                          [!IF "node:exists(WdgMGeneral/WdgMDefensiveBehavior)"!][!IF "WdgMGeneral/WdgMDefensiveBehavior = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define WDGM_USE_RTE                                     [!IF "node:exists(WdgMGeneral/WdgMUseRte)"!][!IF "WdgMGeneral/WdgMUseRte = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define WDGM_DEM_SUPERVISION_REPORT                      [!IF "node:exists(WdgMGeneral/WdgMDemSupervisionReport)"!][!IF "WdgMGeneral/WdgMDemSupervisionReport = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define WDGM_FIRST_CYCLE_ALIVE_COUNTER_RESET             [!IF "node:exists(WdgMGeneral/WdgMFirstCycleAliveCounterReset)"!][!IF "WdgMGeneral/WdgMFirstCycleAliveCounterReset = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define WDGM_AUTOSAR_DEBUGGING                           [!IF "node:exists(WdgMGeneral/WdgMAutosarDebugging)"!][!IF "WdgMGeneral/WdgMAutosarDebugging = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define WDGM_USE_OS_SUSPEND_INTERRUPT                    [!IF "node:exists(WdgMGeneral/WdgMUseOsSuspendInterrupt)"!][!IF "WdgMGeneral/WdgMUseOsSuspendInterrupt = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define WDGM_TIMEBASE_SOURCE                             [!IF "node:exists(WdgMGeneral/WdgMTimebaseSource)"!][!"WdgMGeneral/WdgMTimebaseSource"!][!ELSE!]WDGM_INTERNAL_SOFTWARE_TICK[!ENDIF!]
-# define WDGM_SECOND_RESET_PATH                           [!IF "node:exists(WdgMGeneral/WdgMSecondResetPath)"!][!IF "WdgMGeneral/WdgMSecondResetPath = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define WDGM_TICK_OVERRUN_CORRECTION                     [!IF "node:exists(WdgMGeneral/WdgMTickOverrunCorrection)"!][!IF "WdgMGeneral/WdgMTickOverrunCorrection = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define WDGM_ENTITY_DEACTIVATION_ENABLED                 [!IF "node:exists(WdgMGeneral/WdgMEntityDeactivationEnabled)"!][!IF "WdgMGeneral/WdgMEntityDeactivationEnabled = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define WDGM_USE_OS_CORE_IDENTIFICATION                  [!IF "node:exists(WdgMGeneral/WdgMUseOsCoreIdentification)"!][!IF "WdgMGeneral/WdgMUseOsCoreIdentification = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_ON[!ENDIF!]
-# define WDGM_GENERATE_CP_ID_AS_PORT_DEFINED_ARGUMENT     [!IF "node:exists(WdgMGeneral/WdgMGenerateCPIdAsPortDefinedArgument)"!][!IF "WdgMGeneral/WdgMGenerateCPIdAsPortDefinedArgument = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define WDGM_STATUS_REPORTING_MECHANISM                  [!IF "node:exists(WdgMGeneral/WdgMStatusReportingMechanism)"!][!"WdgMGeneral/WdgMStatusReportingMechanism"!][!ELSE!]WDGM_USE_MODE_SWITCH_PORTS[!ENDIF!]
-# define WDGM_NOTIFY_DETECTED_VIOLATIONS                  [!IF "node:exists(WdgMGeneral/WdgMNotifyDetectedViolations)"!][!IF "WdgMGeneral/WdgMNotifyDetectedViolations = 'true'"!]STD_ON[!ELSE!]STD_OFF[!ENDIF!][!ELSE!]STD_OFF[!ENDIF!]
-# define WDGM_CALLER_ID                                   [!IF "node:exists(WdgMGeneral/WdgMCallerIds/WdgMCallerId)"!](([!"WdgMGeneral/WdgMCallerIds/WdgMCallerId"!]u))[!ELSE!](0u)[!ENDIF!]
-# define WDGM_NUM_OF_ALIVE_SUPERVISION                    ([!"num:i(count(WdgMConfigSet/WdgMMode/WdgMAliveSupervision/*))"!]u)
-# define WDGM_NUM_OF_DEADLINE_SUPERVISION                 ([!"num:i(count(WdgMConfigSet/WdgMMode/WdgMDeadlineSupervision/*))"!]u)
-# define WDGM_NUM_OF_EXTERNAL_TRANSITION                  ([!"num:i(count(WdgMConfigSet/WdgMMode/WdgMExternalLogicalSupervision/WdgMExternalTransition/*))"!]u)
-# define WDGM_NUM_OF_TRIGGER                              ([!"num:i(count(WdgMConfigSet/WdgMMode/WdgMTrigger/*))"!]u)
-# define WDGM_NUM_OF_LOCAL_STATUS_PARAMS                  ([!"num:i(count(WdgMConfigSet/WdgMMode/WdgMLocalStatusParams/*))"!]u)
-# define WDGM_NUM_OF_SUPERVISED_ENTITY                    ([!"num:i(count(WdgMGeneral/WdgMSupervisedEntity/*))"!]u)
-# define WDGM_NUM_OF_WATCHDOG                             ([!"num:i(count(WdgMGeneral/WdgMWatchdog/*))"!]u)
 
-/* Symbolic Name Values */
-[!IF "node:exists(WdgMConfigSet/WdgMMode/WdgMTrigger)"!][!//
-[!LOOP "WdgMConfigSet/WdgMMode/WdgMTrigger/*"!][!//
-[!IF "node:exists(WdgMTriggerModeId)"!][!//
-# define WdgMConf_WdgMTrigger_[!"@name"!] ([!"WdgMTriggerModeId"!]u)
+/* Module specific general defines */
+#ifndef WDGM_USE_DUMMY_STATEMENT
+#define WDGM_USE_DUMMY_STATEMENT STD_ON /* /MICROSAR/vSet/vSetGeneral/vSetDummyStatementKind */
+#endif
+#ifndef WDGM_DUMMY_STATEMENT
+#define WDGM_DUMMY_STATEMENT(v) (void)(v) /* PRQA S 3453 */ /* MD_MSR_FctLikeMacro */  /* /MICROSAR/vSet/vSetGeneral/vSetDummyStatementKind */
+#endif
+#ifndef WDGM_DUMMY_STATEMENT_CONST
+#define WDGM_DUMMY_STATEMENT_CONST(v) (void)(v) /* PRQA S 3453 */ /* MD_MSR_FctLikeMacro */  /* /MICROSAR/vSet/vSetGeneral/vSetDummyStatementKind */
+#endif
+#ifndef WDGM_ATOMIC_BIT_ACCESS_IN_BITFIELD
+#define WDGM_ATOMIC_BIT_ACCESS_IN_BITFIELD STD_OFF /* /MICROSAR/EcuC/EcucGeneral/AtomicBitAccessInBitfield */
+#endif
+#ifndef WDGM_ATOMIC_VARIABLE_ACCESS
+#define WDGM_ATOMIC_VARIABLE_ACCESS 32u /* /MICROSAR/EcuC/EcucGeneral/AtomicVariableAccess */
+#endif
+#ifndef WDGM_PROCESSOR_GENERIC
+#define WDGM_PROCESSOR_GENERIC
+#endif
+#ifndef WDGM_COMP_ARM
+#define WDGM_COMP_ARM
+#endif
+#ifndef WDGM_GEN_GENERATOR_MSR
+#define WDGM_GEN_GENERATOR_MSR
+#endif
+#ifndef WDGM_CPUTYPE_BITORDER_LSB2MSB
+#define WDGM_CPUTYPE_BITORDER_LSB2MSB /* /MICROSAR/EcuC/EcucGeneral/BitOrder */
+#endif
+#ifndef WDGM_CONFIGURATION_VARIANT_PRECOMPILE
+#define WDGM_CONFIGURATION_VARIANT_PRECOMPILE 1
+#endif
+#ifndef WDGM_CONFIGURATION_VARIANT_LINKTIME
+#define WDGM_CONFIGURATION_VARIANT_LINKTIME 2
+#endif
+#ifndef WDGM_CONFIGURATION_VARIANT_POSTBUILD_LOADABLE
+#define WDGM_CONFIGURATION_VARIANT_POSTBUILD_LOADABLE 3
+#endif
+#ifndef WDGM_CONFIGURATION_VARIANT
+#define WDGM_CONFIGURATION_VARIANT WDGM_CONFIGURATION_VARIANT_PRECOMPILE
+#endif
+#ifndef WDGM_POSTBUILD_VARIANT_SUPPORT
+#define WDGM_POSTBUILD_VARIANT_SUPPORT STD_OFF
+#endif
+
+/* Module config related defines */
+# define WDGM_NR_OF_CHECKPOINTS           ([!"num:i($wdgmNrOfCheckpoints)"!]u)
+# define WDGM_NR_OF_ENTITIES              ([!"num:i($wdgmNrOfEntities)"!]u)
+# define WDGM_NR_OF_ALLOWED_CALLERS       ([!"num:i($wdgmNrOfAllowedCallers)"!]u)
+# define WDGM_NR_OF_GLOBAL_TRANSITIONS    ([!"num:i($wdgmNrOfGlobalTransitions)"!]u)
+# define WDGM_NR_OF_LOCAL_TRANSITIONS     ([!"num:i($wdgmNrOfLocalTransitions)"!]u)
+[!LOOP "node:order(WdgMConfigSet/*, 'num:i(WdgMMode/WdgMModeCoreAssignment)')"!][!//
+[!VAR "_coreId" = "num:i(WdgMMode/WdgMModeCoreAssignment)"!][!//
+[!CALL "WdgM_CalcCoreWatchdogs", "modePath"="node:path(WdgMMode)"!][!//
+# define WDGM_NR_OF_WATCHDOGS_CORE[!"$_coreId"!]       ([!"num:i($wdgmCoreWdgCount)"!]u)
+[!IF "$wdgmCoreWdgCount > 0"!][!//
+# define WDGM_NR_OF_TRIGGER_MODES_CORE[!"$_coreId"!]   ([!"num:i($wdgmCoreTrigModeCount)"!]u)
 [!ENDIF!][!//
 [!ENDLOOP!][!//
-[!ENDIF!][!//
-[!IF "node:exists(WdgMGeneral/WdgMSupervisedEntity)"!][!//
-[!LOOP "WdgMGeneral/WdgMSupervisedEntity/*"!][!//
-[!IF "node:exists(WdgMSupervisedEntityId)"!][!//
-# define WdgMConf_WdgMSupervisedEntity_[!"@name"!] ([!"WdgMSupervisedEntityId"!]u)
+
+[!LOOP "node:order(WdgMConfigSet/*, 'num:i(WdgMMode/WdgMModeCoreAssignment)')"!][!//
+[!VAR "_coreId" = "num:i(WdgMMode/WdgMModeCoreAssignment)"!][!//
+[!VAR "_coreSePaths" = "'|'"!][!//
+[!LOOP "WdgMMode/WdgMLocalStatusParams/*"!][!//
+[!IF "node:exists(WdgMLocalStatusSupervisedEntityRef) and (string-length(string(WdgMLocalStatusSupervisedEntityRef)) > 0)"!][!//
+[!VAR "_coreSePaths" = "concat($_coreSePaths, node:path(node:ref(WdgMLocalStatusSupervisedEntityRef)), '|')"!][!//
 [!ENDIF!][!//
 [!ENDLOOP!][!//
+[!IF "$wdgmIsMulticore"!][!//
+/* Checkpoints for core [!"$_coreId"!] */
+[!ENDIF!][!//
+[!LOOP "node:order(as:modconf('WdgM')[1]/WdgMGeneral/WdgMSupervisedEntity/*, 'num:i(WdgMSupervisedEntityId)')"!][!//
+[!IF "contains($_coreSePaths, concat('|', node:path(.), '|'))"!][!//
+/* Checkpoints for supervised entity '[!"node:name(.)"!]' */
+[!LOOP "node:order(WdgMCheckpoint/*, 'num:i(WdgMCheckpointId)')"!][!//
+# define WdgMConf_WdgMCheckpoint_[!"node:name(.)"!] ([!"num:i(WdgMCheckpointId)"!]u)
+[!ENDLOOP!][!//
+[!ENDIF!][!//
+[!ENDLOOP!][!//
+
+[!ENDLOOP!][!//
+[!LOOP "node:order(WdgMConfigSet/*, 'num:i(WdgMMode/WdgMModeCoreAssignment)')"!][!//
+[!VAR "_coreId" = "num:i(WdgMMode/WdgMModeCoreAssignment)"!][!//
+[!VAR "_coreSePaths" = "'|'"!][!//
+[!LOOP "WdgMMode/WdgMLocalStatusParams/*"!][!//
+[!IF "node:exists(WdgMLocalStatusSupervisedEntityRef) and (string-length(string(WdgMLocalStatusSupervisedEntityRef)) > 0)"!][!//
+[!VAR "_coreSePaths" = "concat($_coreSePaths, node:path(node:ref(WdgMLocalStatusSupervisedEntityRef)), '|')"!][!//
+[!ENDIF!][!//
+[!ENDLOOP!][!//
+[!IF "$wdgmIsMulticore"!][!//
+/* Supervised entities for core [!"$_coreId"!] */
+[!ENDIF!][!//
+[!LOOP "node:order(as:modconf('WdgM')[1]/WdgMGeneral/WdgMSupervisedEntity/*, 'num:i(WdgMSupervisedEntityId)')"!][!//
+[!IF "contains($_coreSePaths, concat('|', node:path(.), '|'))"!][!//
+# define WdgMConf_WdgMSupervisedEntity_[!"node:name(.)"!] ([!"num:i(WdgMSupervisedEntityId)"!]u)
+[!ENDIF!][!//
+[!ENDLOOP!][!//
+[!ENDLOOP!][!//
+
+[!IF "$wdgmNotifyDetectedViolations"!][!//
+/**********************************************************************************************************************
+ *  Type definitions
+ *********************************************************************************************************************/
+typedef struct
+{
+  /* General Information */
+  WdgM_SupervisedEntityIdType supervisedEntityId;
+  WdgM_ApplicationType osApplication;
+#if (WDGM_MULTICORE_USAGE == STD_ON)
+  WdgM_CoreIdType entityCoreId;
+#endif
+
+  /* ProgramFlowSupervision status */
+  WdgM_SupervisedCycCntType programFlowViolationCount;
+  WdgM_SupervisedCycCntType failedProgramFlowRefCycles;
+  WdgM_RefCycleType failedProgramFlowRefCycleTol;
+
+  /* DeadlineSupervision status */
+  WdgM_SupervisedCycCntType deadlineViolationCnt;
+  WdgM_SupervisedCycCntType FailedDeadlineRefCycles;
+  WdgM_RefCycleType FailedDeadlineRefCycleTol;
+
+  /* AliveSupervision status */
+  WdgM_SupervisedCycCntType FailedSupervisionRefCycles;
+  WdgM_RefCycleType FailedSupervisionRefCycleTol;
+} WdgM_NotifyDetectedViolationsType;
 [!ENDIF!][!//
 
-#endif /* WDGM_CFG_H */
+#define WDGM_START_SEC_CONST_UNSPECIFIED
+#include "MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
+
+[!LOOP "node:order(WdgMConfigSet/*, 'num:i(WdgMMode/WdgMModeCoreAssignment)')"!][!//
+extern CONST(WdgM_ConfigType, WDGM_CONST) WdgMConfig_Mode[!"num:i(WdgMMode/WdgMModeId)"!]_core[!"num:i(WdgMMode/WdgMModeCoreAssignment)"!];
+[!ENDLOOP!][!//
+
+#define WDGM_STOP_SEC_CONST_UNSPECIFIED
+#include "MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
+
+[!IF "$wdgmStatusMechanism != 'WDGM_USE_NO_STATUS_REPORTING'"!][!//
+/*
+ * Status reporting (WdgMStatusReportingMechanism) configured to [!"$wdgmStatusMechanism"!]
+ */
+[!ENDIF!][!//
+[!IF "$wdgmStatusMechanism = 'WDGM_USE_NOTIFICATIONS'"!][!//
+[!VAR "_globParamType" = "'WdgM_GlobalStatusType'"!][!//
+[!VAR "_locParamType" = "'WdgM_LocalStatusType'"!][!//
+[!ELSE!][!//
+[!VAR "_globParamType" = "'WdgMMode'"!][!//
+[!VAR "_locParamType" = "'WdgMMode'"!][!//
+[!ENDIF!][!//
+[!IF "$wdgmStatusMechanism = 'WDGM_USE_NOTIFICATIONS'"!][!//
+#define WDGM_START_SEC_APPL_CODE
+#include "MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
+[!LOOP "node:order(WdgMConfigSet/*, 'num:i(WdgMMode/WdgMModeCoreAssignment)')"!][!//
+[!VAR "_coreId" = "num:i(WdgMMode/WdgMModeCoreAssignment)"!][!//
+[!VAR "_coreSePaths" = "'|'"!][!//
+[!LOOP "WdgMMode/WdgMLocalStatusParams/*"!][!//
+[!IF "node:exists(WdgMLocalStatusSupervisedEntityRef) and (string-length(string(WdgMLocalStatusSupervisedEntityRef)) > 0)"!][!//
+[!VAR "_coreSePaths" = "concat($_coreSePaths, node:path(node:ref(WdgMLocalStatusSupervisedEntityRef)), '|')"!][!//
+[!ENDIF!][!//
+[!ENDLOOP!][!//
+[!VAR "_printedLocalHdr" = "false()"!][!//
+[!LOOP "node:order(as:modconf('WdgM')[1]/WdgMGeneral/WdgMSupervisedEntity/*, 'num:i(WdgMSupervisedEntityId)')"!][!//
+[!IF "contains($_coreSePaths, concat('|', node:path(.), '|'))"!][!//
+[!IF "node:exists(WdgMLocalStateChangeCbk)"!][!//
+[!IF "string-length(normalize-space(string(WdgMLocalStateChangeCbk))) > 0"!][!//
+[!IF "$_printedLocalHdr"!][!ELSE!][!//
+[!VAR "_printedLocalHdr" = "true()"!][!//
+
+/*
+ * Local user callback routines for core [!"$_coreId"!]
+ */
+[!ENDIF!][!//
+/* Local state callback for supervised entity '[!"node:name(.)"!]' */
+FUNC(void, WDGM_APPL_CODE) [!"normalize-space(string(WdgMLocalStateChangeCbk))"!](WdgM_LocalStatusType Status);
+[!ENDIF!][!//
+[!ENDIF!][!//
+[!ENDIF!][!//
+[!ENDLOOP!][!//
+[!IF "node:exists(WdgMMode/WdgMGlobalStateChangeCbk)"!][!//
+[!IF "string-length(normalize-space(string(WdgMMode/WdgMGlobalStateChangeCbk))) > 0"!][!//
+
+/*
+ * Global user callback routine for core [!"$_coreId"!]
+ */
+FUNC(void, WDGM_APPL_CODE) [!"normalize-space(string(WdgMMode/WdgMGlobalStateChangeCbk))"!](WdgM_GlobalStatusType Status);
+[!ENDIF!][!//
+[!ENDIF!][!//
+[!ENDLOOP!][!//
+
+#define WDGM_STOP_SEC_APPL_CODE
+#include "MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
+[!ELSEIF "$wdgmStatusMechanism = 'WDGM_USE_NO_STATUS_REPORTING'"!][!//
+/*
+ * No status reporting enabled.
+ *
+ * WdgMStatusReportingMechanism is configured to WDGM_USE_NO_STATUS_REPORTING.
+ *
+ * To enable status reporting set WdgMStatusReportingMechanism to WDGM_USE_NOTIFICATIONS or WDGM_USE_MODE_SWITCH_PORTS.
+ */
+[!ENDIF!][!//
+
+[!IF "($wdgmStatusMechanism != 'WDGM_USE_NO_STATUS_REPORTING') and $wdgmUseRte"!][!//
+#define WDGM_START_SEC_CODE
+#include "MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
+[!LOOP "node:order(WdgMConfigSet/*, 'num:i(WdgMMode/WdgMModeCoreAssignment)')"!][!//
+[!VAR "_coreId" = "num:i(WdgMMode/WdgMModeCoreAssignment)"!][!//
+[!VAR "_coreSePaths" = "'|'"!][!//
+[!LOOP "WdgMMode/WdgMLocalStatusParams/*"!][!//
+[!IF "node:exists(WdgMLocalStatusSupervisedEntityRef) and (string-length(string(WdgMLocalStatusSupervisedEntityRef)) > 0)"!][!//
+[!VAR "_coreSePaths" = "concat($_coreSePaths, node:path(node:ref(WdgMLocalStatusSupervisedEntityRef)), '|')"!][!//
+[!ENDIF!][!//
+[!ENDLOOP!][!//
+[!VAR "_printedRteLocalHdr" = "false()"!][!//
+[!LOOP "node:order(as:modconf('WdgM')[1]/WdgMGeneral/WdgMSupervisedEntity/*, 'num:i(WdgMSupervisedEntityId)')"!][!//
+[!IF "contains($_coreSePaths, concat('|', node:path(.), '|'))"!][!//
+[!CALL "WdgM_HasNonEmptyParam", "paramName"="'WdgMLocalStateChangeCbk'"!][!//
+[!IF "$wdgmHasNonEmpty"!][!ELSE!][!//
+[!IF "WdgMReportStatusViaRte = 'true'"!][!//
+[!IF "$_printedRteLocalHdr"!][!ELSE!][!//
+[!VAR "_printedRteLocalHdr" = "true()"!][!//
+
+/*
+ * Local callback routines for mode switch ports of core [!"$_coreId"!]
+ */
+[!ENDIF!][!//
+/* Local state callback for supervised entity '[!"node:name(.)"!]' */
+FUNC(void, WDGM_CODE) WdgM_LocalStatusChangeNotificationSE[!"num:i(WdgMSupervisedEntityId)"!]([!"$_locParamType"!] Status); /* PRQA S 0777 */ /* MD_MSR_Rule5.1 */
+[!ENDIF!][!//
+[!ENDIF!][!//
+[!ENDIF!][!//
+[!ENDLOOP!][!//
+[!SELECT "WdgMMode"!][!//
+[!CALL "WdgM_HasNonEmptyParam", "paramName"="'WdgMGlobalStateChangeCbk'"!][!//
+[!IF "$wdgmHasNonEmpty"!][!ELSE!][!//
+[!IF "WdgMReportStatusViaRte = 'true'"!][!//
+
+/*
+ * Global callback routine for mode switch ports of core[!"$_coreId"!]
+ */
+FUNC(void, WDGM_CODE) WdgM_GlobalStatusChangeNotificationCore[!"$_coreId"!]([!"$_globParamType"!] Status); /* PRQA S 0777 */ /* MD_MSR_Rule5.1 */
+[!ENDIF!][!//
+[!ENDIF!][!//
+[!ENDSELECT!][!//
+[!ENDLOOP!][!//
+
+#define WDGM_STOP_SEC_CODE
+#include "MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
+[!ENDIF!][!//
+
+[!IF "$wdgmNotifyDetectedViolations"!][!//
+#define WDGM_START_SEC_APPL_CODE
+#include "MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
+
+/*
+ * Notification routine for detected violations (WdgMNotifyDetectedViolations).
+ * note: Must be implemented in integration code.
+ */
+FUNC(void, WDGM_APPL_CODE) WdgM_NotifyDetectedViolations(const WdgM_NotifyDetectedViolationsType* infoPtr);
+
+#define WDGM_STOP_SEC_APPL_CODE
+#include "MemMap.h" /* PRQA S 5087 */ /* MD_MSR_MemMap */
+[!ENDIF!][!//
+
+
+#endif /* WDGM_CFG_H*/
 
 /**********************************************************************************************************************
  *  END OF FILE: WdgM_Cfg.h
